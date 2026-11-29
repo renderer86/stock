@@ -345,6 +345,6 @@ class OriginalReportStore:
         result=original_metric(payload,as_of,is_reit=is_reit,documents=documents,supplements=load('valuation_original_supplements'))
         if result:
             result['sources']=[f'{folder}/{ticker}.json.gz' for folder in ['valuation_original_facts','valuation_original_documents',
-                'valuation_original_supplements','valuation_original_prospectuses','valuation_original_external_audits'] if (self.data_dir/folder/f'{ticker}.json.gz').exists()]
+                'valuation_original_supplements','valuation_original_prospectuses','valuation_original_external_audits','valuation_original_parent_balances'] if (self.data_dir/folder/f'{ticker}.json.gz').exists()]
         self.cache[key]=result
         return result

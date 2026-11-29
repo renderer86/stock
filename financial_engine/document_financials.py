@@ -57,12 +57,13 @@ def scale_of(table):
 
 
 def column_dates(table,ncols):
+    out={}
     for row in table['rows'][:8]:
         matches=[dates(cell) for cell in row]
         if sum(bool(v) for v in matches)>=2:
             shift=1 if len(row)==ncols-1 and matches[0] else 0
-            return {i+shift:v[-1] for i,v in enumerate(matches) if v}
-    out={}
+            out={i+shift:v[-1] for i,v in enumerate(matches) if v}
+            break
     for row in table['rows'][:3]:
         for i,cell in enumerate(row[1:],1):
             year=re.search(r'(20\d{2})\s*년',cell)
@@ -70,8 +71,7 @@ def column_dates(table,ncols):
                 quarter=re.search(r'([1-4])\s*분기',cell)
                 explicit_month=re.search(r'20\d{2}\s*년\s*(\d{1,2})\s*월',cell)
                 month=int(explicit_month[1]) if explicit_month else int(quarter[1])*3 if quarter else 6 if '반기' in cell else 12
-                y=int(year[1]);out[i]=date(y,month,calendar.monthrange(y,month)[1]).isoformat()
-    if out:return out
+                y=int(year[1]);out.setdefault(i,date(y,month,calendar.monthrange(y,month)[1]).isoformat())
     # Primary statement date lines precede the table rather than its cells.
     context=table.get('context','')
     headings=list(re.finditer(r'재\s*무\s*상\s*태\s*표',context))
@@ -79,9 +79,11 @@ def column_dates(table,ncols):
         context_dates=dates(context[headings[-1].end():])
         columns=period_columns(table)
         labels=list(dict.fromkeys(columns.values()))
-        if labels and len(context_dates)==len(labels):return {col:context_dates[labels.index(label)] for col,label in columns.items()}
-        if len(context_dates)>=ncols-1:return dict(enumerate(context_dates[-(ncols-1):],1))
-    return {}
+        if labels and len(context_dates)==len(labels):
+            for col,label in columns.items():out.setdefault(col,context_dates[labels.index(label)])
+        elif not out and len(context_dates)>=ncols-1:
+            out=dict(enumerate(context_dates[-(ncols-1):],1))
+    return out
 
 
 def period_columns(table):
