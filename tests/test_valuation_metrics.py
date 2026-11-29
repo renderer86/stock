@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from build_valuation_metrics import RawReports, build_metrics, company_due_period, parse_report, report_period_end, standardized
-from financial_engine.valuation import evaluate_returns, trailing_income
+from financial_engine.valuation import evaluate_returns, trailing_income, component_identity_issues
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,12 +104,93 @@ class ValuationMetricTests(unittest.TestCase):
             (2025, "11014"): {("000001", "CFS"): report("2025-08-31", report_code="11014", fiscal_year=2025)},
             (2026, "11014"): {("000001", "CFS"): report("2026-08-31", report_code="11014", fiscal_year=2026)},
         })
+        store.period_metadata = {"000001:2025:11011:CFS": {"duration_days": 365,
+            "period_start": "2024-12-01", "period_end": "2025-11-30"}}
         result = self.build(store, panel=panel)
         self.assertTrue(result["eligible"])
         self.assertEqual(result["period_end"], "2026-08-31")
         self.assertEqual(result["period_start"], "2025-09-01")
         self.assertEqual(result["required_period_end"], "2026-08-31")
         self.assertAlmostEqual(result["roe_pct"], 100 / 900 * 100, places=4)
+
+    def test_sce_capital_and_explicit_minority_reconcile_parent_equity(self):
+        rows = [{"sj_div": "BS", "account_id": "ifrs-full_Equity", "thstrm_amount": "1200"},
+                {"sj_div": "SCE", "account_id": "ifrs-full_Equity", "account_detail": "자본|지배기업의 소유주에게 귀속되는 지분", "thstrm_amount": "1000"},
+                {"sj_div": "SCE", "account_id": "ifrs-full_Equity", "account_detail": "자본|비지배지분", "thstrm_amount": "200"}]
+        self.assertEqual(standardized(rows, "CFS")["owners_equity"], 1000)
+        self.assertEqual(standardized([rows[0], rows[2]], "CFS")["owners_equity"], 1000)
+        self.assertNotIn("owners_equity", standardized(rows[:1], "CFS"))
+
+    def test_latest_interim_can_seed_an_issuer_absent_from_annual_panel(self):
+        store = MemoryReports({
+            (2025, "11011"): {("000001", "CFS"): report("2025-12-31")},
+            (2025, "11014"): {("000001", "CFS"): report("2025-09-30")},
+            (2026, "11014"): {("000001", "CFS"): report("2026-09-30")}})
+        store.period_metadata = {"000001:2025:11011:CFS": {"duration_days": 365, "period_start": "2025-01-01", "period_end": "2025-12-31"}}
+        result = self.build(store, panel={"observations": []}, interim={"companies": {"000001": {
+            "corp_code": "00000001", "basis": "CFS", "status": "ok", "period_end": "2026-09-30",
+            "fiscal_year": 2026, "report_code": "11014"}}})
+        self.assertTrue(result["eligible"])
+
+    def test_six_month_annual_profit_cannot_be_used_as_one_year_ttm(self):
+        store = MemoryReports({
+            (2025, "11011"): {("000001", "CFS"): report("2025-12-31")},
+            (2025, "11014"): {("000001", "CFS"): report("2025-09-30")},
+            (2026, "11014"): {("000001", "CFS"): report("2026-09-30")}})
+        store.period_metadata = {"000001:2025:11011:CFS": {"duration_days": 184,
+            "period_start": "2025-07-01", "period_end": "2025-12-31"}}
+        panel = {"observations": []}
+        result = self.build(store, panel=panel, interim={"companies": {"000001": {
+            "corp_code": "00000001", "basis": "CFS", "status": "ok", "period_end": "2026-09-30",
+            "fiscal_year": 2026, "report_code": "11014"}}})
+        self.assertFalse(result["eligible"])
+        self.assertIn("non_annual_reporting_period", result["quality_reasons"])
+        self.assertIsNone(result["roe_pct"])
+        self.assertIsNone(result["eps"])
+
+    def test_material_reported_component_conflicts_are_detected(self):
+        a = {"net_income": 100_000_000, "owners_net_income": 80_000_000,
+             "_reported_noncontrolling_net_income": 20_000_000,
+             "continuing_net_income": 90_000_000, "discontinued_net_income": 10_000_000}
+        self.assertEqual(component_identity_issues(a), [])
+        self.assertEqual(len(component_identity_issues({**a, "_reported_noncontrolling_net_income": 0})), 1)
+        # A secondary SCE allocation is not a primary IS disclosure.
+        self.assertEqual(component_identity_issues({**a, "_reported_noncontrolling_net_income": None, "noncontrolling_net_income": 0}), [])
+
+    def test_conflicting_issuer_tags_require_a_reconciled_explicit_sce_split(self):
+        rows = [
+            {"sj_div": "IS", "account_id": "ifrs-full_ProfitLoss", "thstrm_amount": "120000000"},
+            {"sj_div": "IS", "account_id": "ifrs-full_ProfitLossAttributableToOwnersOfParent", "thstrm_amount": "80000000"},
+            {"sj_div": "IS", "account_id": "ifrs-full_ProfitLossAttributableToNoncontrollingInterests", "thstrm_amount": "0"},
+            {"sj_div": "SCE", "account_id": "ifrs-full_ProfitLoss", "account_detail": "자본|지배기업의 소유주에게 귀속되는 지분", "thstrm_amount": "120000000"},
+            {"sj_div": "SCE", "account_id": "ifrs-full_ProfitLoss", "account_detail": "자본|비지배지분", "thstrm_amount": "0"},
+        ]
+        result = standardized(rows, "CFS")
+        self.assertEqual(result["owners_net_income"], 120000000)
+        self.assertEqual(component_identity_issues(result), [])
+        self.assertEqual(result["_account_repairs"][0]["before"]["owners_net_income"], 80000000)
+        # An SCE amount that fails to match the IS total cannot repair the tag.
+        invalid = standardized([*rows[:3], {**rows[3], "thstrm_amount": "99000000"}, rows[4]], "CFS")
+        self.assertEqual(invalid["owners_net_income"], 80000000)
+        self.assertTrue(component_identity_issues(invalid))
+
+    def test_primary_alias_is_not_replaced_by_a_secondary_sce_standard_tag(self):
+        result = standardized([
+            {"sj_div": "IS", "account_id": "issuer_net", "account_nm": "당기순이익", "thstrm_amount": "120"},
+            {"sj_div": "IS", "account_id": "issuer_owner", "account_nm": "지배기업소유주지분순이익손실", "thstrm_amount": "100"},
+            {"sj_div": "SCE", "account_id": "ifrs-full_ProfitLoss", "account_detail": "자본|지배기업의 소유주에게 귀속되는 지분", "thstrm_amount": "99"},
+        ], "CFS")
+        self.assertEqual(result["owners_net_income"], 100)
+
+    def test_different_prior_balance_date_cannot_produce_a_roe(self):
+        store = MemoryReports({
+            (2025, "11011"): {("000001", "CFS"): report("2025-12-31")},
+            (2025, "11014"): {("000001", "CFS"): report("2025-06-30")},
+            (2026, "11014"): {("000001", "CFS"): report("2026-09-30")}})
+        result = self.build(store)
+        self.assertFalse(result["eligible"])
+        self.assertIn("balance_period_mismatch", result["quality_reasons"])
+        self.assertIsNone(result["roe_pct"])
 
     def test_consolidated_profit_and_equity_do_not_replace_parent_amounts(self):
         rows = [{"sj_div": "IS", "account_id": "ifrs-full_ProfitLoss", "thstrm_amount": "120"}]

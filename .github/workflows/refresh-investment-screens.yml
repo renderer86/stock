@@ -106,7 +106,9 @@ jobs:
 
       - name: Fill valuation input gaps from complete statements
         if: inputs.bulk_mode != 'only'
-        run: python -u crawler_valuation_gaps.py
+        run: |
+          python -u crawler_valuation_gaps.py
+          python -u crawler_valuation_periods.py
 
       - name: Apply available quarterly data to screens
         run: |
@@ -130,6 +132,9 @@ jobs:
             data/data_manifest.json
           if [[ -f data/valuation_gap_progress.json ]]; then
             git add data/valuation_gap_progress.json
+          fi
+          if [[ -f data/valuation_report_periods.json ]]; then
+            git add data/valuation_report_periods.json
           fi
           if [[ -f data/dart_financial_interim.json ]]; then
             git add data/dart_financial_interim.json

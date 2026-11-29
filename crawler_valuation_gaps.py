@@ -27,13 +27,15 @@ def collect(data_dir, as_of, key, *, max_requests=600, codes=None, timeout=45, f
     panel = load_financial_panel(data_dir / "dart_financial_panel.json")
     market = read_json(data_dir / "market_sum.json")
     interim = read_json(data_dir / "dart_financial_interim.json")
+    corp_lookup = read_json(data_dir / "dart_corp_codes.json").get("companies", {})
     store = RawReports(data_dir)
-    metrics = build_metrics(panel, market, interim, store, as_of)["metrics"]
+    metrics = build_metrics(panel, market, interim, store, as_of, corp_lookup)["metrics"]
     latest = {}
     for row in sorted(panel.get("observations", []), key=lambda r: r["fiscal_year"]):
         latest[row["ticker"]] = row
     targets = {m.get("financial_ticker", t): m for t, m in metrics.items()
-               if ("missing_income" in m["quality_reasons"] or m.get("fiscal_month", 12) != 12)
+               if (set(m["quality_reasons"]) & {"missing_income", "missing_capital", "unverified_discontinued_operations", "stale_report", "missing_latest_report", "unreconciled_financial_components"}
+                   or m.get("fiscal_month", 12) != 12)
                and (not codes or m.get("financial_ticker", t) in codes)}
     progress_path = data_dir / "valuation_gap_progress.json"
     progress = read_json(progress_path)
@@ -53,15 +55,15 @@ def collect(data_dir, as_of, key, *, max_requests=600, codes=None, timeout=45, f
                                   "targets": len(targets), "outcomes": outcomes})
         atomic_write_json(progress_path, progress, compact=True)
 
-    def report(ticker, year, code, basis, corp, month, fields, comparisons=None):
+    def report(ticker, year, code, basis, corp, month, fields, comparisons=None, verify_existing=False):
         nonlocal requests_used, exhausted
         result = get_report(store, year, code, ticker, basis, corp, month) or {}
         amounts = {**result.get("current", {}), **{k: v for k, v in (comparisons or {}).items() if k in INCOME}}
-        if all(amounts.get(f) is not None for f in fields):
+        if not verify_existing and all(amounts.get(f) is not None for f in fields):
             return result
         identity = f"{ticker}:{year}:{code}:{basis}"
         prior = records.get(identity, {})
-        if prior.get("checked_at_utc") and not force:
+        if prior.get("checked_at_utc") and not force and (not verify_existing or prior.get("integrity_checked")):
             age = (datetime.now(timezone.utc) - datetime.fromisoformat(prior["checked_at_utc"])).total_seconds()
             if age < (7 * 86400 if prior.get("status") == "000" else 86400):
                 outcomes["cached"] += 1
@@ -82,7 +84,7 @@ def collect(data_dir, as_of, key, *, max_requests=600, codes=None, timeout=45, f
             corp_code=corp, basis=basis, endpoint=ENDPOINT, request_parameters=params,
             response_status=status, rows=rows)
         records[identity] = {"checked_at_utc": utc_now_iso(), "status": status,
-                             "raw_ref": reference, "row_count": len(rows)}
+                             "raw_ref": reference, "row_count": len(rows), "integrity_checked": verify_existing}
         if status == "000" and rows and all(r.get("currency") == "KRW" and r.get("corp_code") == corp
                 and r.get("bsns_year") == str(year) and r.get("reprt_code") == code for r in rows):
             result = parse_report(rows, basis, report_period_end(year, code, month), [reference], code, year)
@@ -102,20 +104,26 @@ def collect(data_dir, as_of, key, *, max_requests=600, codes=None, timeout=45, f
     try:
         for ticker, metric in sorted(targets.items()):
             row = latest.get(ticker, {})
-            corp = row.get("corp_code")
-            basis = row.get("detail_basis") or row.get("statement_basis")
+            corp = metric.get("corp_code") or row.get("corp_code") or corp_lookup.get(ticker, {}).get("corp_code")
+            basis = metric.get("basis") or row.get("detail_basis") or row.get("statement_basis")
+            unknown_basis = not basis
+            basis = basis or "CFS"
             if not corp or not basis:
                 continue
             month = metric.get("fiscal_month", 12)
             year, code, due_end = company_due_period(as_of, month)
             if metric.get("period_end") == due_end and metric.get("report_code"):
                 code, year = metric["report_code"], metric["fiscal_year"]
-            current = report(ticker, year, code, basis, corp, month, CAPITAL | INCOME)
+            verify_integrity = "unreconciled_financial_components" in metric["quality_reasons"]
+            current = report(ticker, year, code, basis, corp, month, CAPITAL | INCOME, verify_existing=verify_integrity)
+            if unknown_basis and not current:
+                basis = "OFS"
+                current = report(ticker, year, code, basis, corp, month, CAPITAL | INCOME)
             if code != "11011":
                 annual_year = year if report_period_end(year, "11011", month) < due_end else year - 1
-                report(ticker, annual_year, "11011", basis, corp, month, INCOME)
+                report(ticker, annual_year, "11011", basis, corp, month, INCOME, verify_existing=verify_integrity)
             report(ticker, year - 1, code, basis, corp, month,
-                   CAPITAL | (set() if code == "11011" else INCOME), current.get("previous"))
+                   CAPITAL | (set() if code == "11011" else INCOME), current.get("previous"), verify_existing=verify_integrity)
             save()
             if exhausted:
                 break

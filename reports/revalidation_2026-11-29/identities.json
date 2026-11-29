@@ -1,0 +1,600 @@
+{
+  "checked": 18581,
+  "failures": [
+    {
+      "ticker": "001940",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -23193674600,
+        -18243214919,
+        -5214223000
+      ],
+      "difference": 263763319,
+      "eligible": false
+    },
+    {
+      "ticker": "012320",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "continuing_net_income",
+        "discontinued_net_income"
+      ],
+      "values": [
+        1923037354,
+        2002242909,
+        -108287
+      ],
+      "difference": -79097268,
+      "eligible": true
+    },
+    {
+      "ticker": "009320",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        4869650757,
+        4692841325,
+        0
+      ],
+      "difference": 176809432,
+      "eligible": true
+    },
+    {
+      "ticker": "293490",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "continuing_net_income",
+        "discontinued_net_income"
+      ],
+      "values": [
+        -32400011801,
+        -37812601868,
+        -5412590067
+      ],
+      "difference": 10825180134,
+      "eligible": false
+    },
+    {
+      "ticker": "052710",
+      "year": 2026,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -4127807346,
+        -6614334319,
+        0
+      ],
+      "difference": 2486526973,
+      "eligible": false
+    },
+    {
+      "ticker": "080160",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        12023619062,
+        6486276927,
+        2669076
+      ],
+      "difference": 5534673059,
+      "eligible": true
+    },
+    {
+      "ticker": "080160",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        14479086684,
+        8810568031,
+        -22599052
+      ],
+      "difference": 5691117705,
+      "eligible": true
+    },
+    {
+      "ticker": "451760",
+      "year": 2026,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        2942462241,
+        8085148468,
+        -3935574142
+      ],
+      "difference": -1207112085,
+      "eligible": false
+    },
+    {
+      "ticker": "065680",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "equity",
+        "owners_equity",
+        "noncontrolling_equity"
+      ],
+      "values": [
+        255989226905,
+        4967110000,
+        47763263
+      ],
+      "difference": 250974353642,
+      "eligible": false
+    },
+    {
+      "ticker": "049630",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        1520459459,
+        1723502088,
+        0
+      ],
+      "difference": -203042629,
+      "eligible": true
+    },
+    {
+      "ticker": "049630",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        8454000769,
+        10574034380,
+        0
+      ],
+      "difference": -2120033611,
+      "eligible": true
+    },
+    {
+      "ticker": "039560",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "continuing_net_income",
+        "discontinued_net_income"
+      ],
+      "values": [
+        37667103105,
+        9639699744,
+        887455334
+      ],
+      "difference": 27139948027,
+      "eligible": false
+    },
+    {
+      "ticker": "014950",
+      "year": 2026,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        929382925,
+        907046029,
+        0
+      ],
+      "difference": 22336896,
+      "eligible": false
+    },
+    {
+      "ticker": "014950",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        2841565409,
+        2586028736,
+        0
+      ],
+      "difference": 255536673,
+      "eligible": false
+    },
+    {
+      "ticker": "014950",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -754888317,
+        -789104967,
+        0
+      ],
+      "difference": 34216650,
+      "eligible": false
+    },
+    {
+      "ticker": "246960",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -1532003034,
+        -1532003034,
+        -1531642488
+      ],
+      "difference": 1531642488,
+      "eligible": false
+    },
+    {
+      "ticker": "402490",
+      "year": 2026,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        3582901213,
+        3869318849,
+        286417636
+      ],
+      "difference": -572835272,
+      "eligible": true
+    },
+    {
+      "ticker": "357880",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -15069950433,
+        14832029049,
+        237921384
+      ],
+      "difference": -30139900866,
+      "eligible": false
+    },
+    {
+      "ticker": "199550",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -10743980996,
+        10743980996,
+        0
+      ],
+      "difference": -21487961992,
+      "eligible": false
+    },
+    {
+      "ticker": "022220",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -11527550132,
+        -11329010090,
+        0
+      ],
+      "difference": -198540042,
+      "eligible": false
+    },
+    {
+      "ticker": "019990",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -4132294288,
+        -4428336788,
+        0
+      ],
+      "difference": 296042500,
+      "eligible": false
+    },
+    {
+      "ticker": "286750",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "equity",
+        "owners_equity",
+        "noncontrolling_equity"
+      ],
+      "values": [
+        27420315152,
+        16345270555,
+        0
+      ],
+      "difference": 11075044597,
+      "eligible": false
+    },
+    {
+      "ticker": "286750",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -5563397400,
+        0,
+        0
+      ],
+      "difference": -5563397400,
+      "eligible": false
+    },
+    {
+      "ticker": "196450",
+      "year": 2026,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        1842212082,
+        -1660643592,
+        -931354014
+      ],
+      "difference": 4434209688,
+      "eligible": true
+    },
+    {
+      "ticker": "196450",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        2867024375,
+        -1251883644,
+        -648024286
+      ],
+      "difference": 4766932305,
+      "eligible": true
+    },
+    {
+      "ticker": "196450",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        2714886428,
+        860964250,
+        -684749623
+      ],
+      "difference": 2538671801,
+      "eligible": true
+    },
+    {
+      "ticker": "200350",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -1662285206,
+        -1541136726,
+        -1908
+      ],
+      "difference": -121146572,
+      "eligible": false
+    },
+    {
+      "ticker": "080520",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        28168961,
+        107894063,
+        0
+      ],
+      "difference": -79725102,
+      "eligible": false
+    },
+    {
+      "ticker": "058110",
+      "year": 2026,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        2836340002,
+        2651027474,
+        121069464
+      ],
+      "difference": 64243064,
+      "eligible": false
+    },
+    {
+      "ticker": "058110",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        -2704437075,
+        -2587994828,
+        -169957861
+      ],
+      "difference": 53515614,
+      "eligible": false
+    },
+    {
+      "ticker": "032800",
+      "year": 2026,
+      "report": "11013",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        131269220,
+        -34107141,
+        8692304
+      ],
+      "difference": 156684057,
+      "eligible": false
+    },
+    {
+      "ticker": "113810",
+      "year": 2025,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "continuing_net_income",
+        "discontinued_net_income"
+      ],
+      "values": [
+        1937304898,
+        3327475,
+        194908422
+      ],
+      "difference": 1739069001,
+      "eligible": true
+    },
+    {
+      "ticker": "363260",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "owners_net_income",
+        "noncontrolling_net_income"
+      ],
+      "values": [
+        3096401239,
+        2668778954,
+        77988635
+      ],
+      "difference": 349633650,
+      "eligible": true
+    },
+    {
+      "ticker": "206400",
+      "year": 2026,
+      "report": "11014",
+      "equation": [
+        "net_income",
+        "continuing_net_income",
+        "discontinued_net_income"
+      ],
+      "values": [
+        -9486370425,
+        -8775836015,
+        -562344689
+      ],
+      "difference": -148189721,
+      "eligible": false
+    },
+    {
+      "ticker": "123840",
+      "year": 2025,
+      "report": "11011",
+      "equation": [
+        "net_income",
+        "continuing_net_income",
+        "discontinued_net_income"
+      ],
+      "values": [
+        -38807779737,
+        0,
+        -120138256
+      ],
+      "difference": -38687641481,
+      "eligible": false
+    }
+  ]
+}

@@ -14,6 +14,22 @@ def number(value):
     return value if isinstance(value, (int, float)) and math.isfinite(value) else None
 
 
+def component_identity_issues(accounts, *, capital_only=False):
+    """Check reported allocations, without treating SCE fallback zeros as primary facts."""
+    equations = [("equity", "owners_equity", "_reported_noncontrolling_equity")] if capital_only else [
+        ("net_income", "owners_net_income", "_reported_noncontrolling_net_income"),
+        ("net_income", "continuing_net_income", "discontinued_net_income")]
+    issues = []
+    for total, left, right in equations:
+        values = [number(accounts.get(key)) for key in (total, left, right)]
+        if any(value is None for value in values):
+            continue
+        difference = values[0] - values[1] - values[2]
+        if abs(difference) > max(1_000_000, abs(values[0]) * .01):
+            issues.append({"fields": [total, left, right], "values": values, "difference": difference})
+    return issues
+
+
 def capital_reasons(accounts: dict) -> list[str]:
     equity = number(accounts.get("owners_equity"))
     total = number(accounts.get("equity"))

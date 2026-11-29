@@ -2381,6 +2381,13 @@ function standardDeviation(values) {
 }
 
 const VALUATION_REASON_LABELS = {
+  not_corporate_security: "기업 재무평가 미적용(ETF·ETN 등)",
+  unsupported_currency: "외화 재무제표의 원화 주당가치 환산 미지원",
+  unverified_reporting_period: "연간 손익 기간 원문 미확인",
+  non_annual_reporting_period: "사업보고서가 12개월 실적이 아니므로 기간 재구성 필요",
+  report_period_mismatch: "사용한 연간 실적과 공시 원문 기준일 불일치",
+  balance_period_mismatch: "평균 자본·자산의 기초·기말이 정확히 1년 간격이 아님",
+  unreconciled_financial_components: "공시 손익·자본 구성항목의 합계 불일치",
   missing_latest_report: "최신 재무제표 미확보",
   stale_report: "최신 기준기간 자료 부족",
   missing_capital: "같은 기간의 지배주주 자본·자산 부족",
@@ -2464,6 +2471,11 @@ function valuationPeriodLabel(stock) {
 }
 
 function valuationQualityLabel(stock) {
+  const missingCapital = Object.values(stock.valuationMetrics?.capital_inputs || {}).flatMap((input) => {
+    const fields = [["assets", "자산총계"], ["equity", "자본총계"], ["owners_equity", "지배주주 자본"]]
+      .filter(([key]) => !Number.isFinite(input[key])).map(([, label]) => label);
+    return fields.length ? [`${input.expected_period_end || input.period_end || "기간 미확인"}: ${fields.join("·")}`] : [];
+  });
   const missing = Object.entries(stock.valuationMetrics?.income_inputs || {}).flatMap(([phase, input]) => {
     const fields = [["net_income", "전체 순이익"], ["owners_net_income", "지배주주 순이익"],
       ["continuing_net_income", "계속영업 손익"], ["discontinued_net_income", "중단영업 손익"]]
@@ -2473,7 +2485,12 @@ function valuationQualityLabel(stock) {
   return stock.valuationEligible ? "왜곡 검증 통과"
     : (stock.valuationMetrics?.quality_reasons || ["missing_latest_report"])
       .map((reason) => reason === "missing_income" && missing.length
-        ? `실적 항목 미확인 (${missing.join(" / ")})` : VALUATION_REASON_LABELS[reason] || reason).join(" · ");
+        ? `실적 항목 미확인 (${missing.join(" / ")})`
+        : reason === "missing_capital" && missingCapital.length
+          ? `자본·자산 항목 미확인 (${missingCapital.join(" / ")})`
+        : reason === "non_annual_reporting_period" && stock.valuationMetrics?.reporting_period_issue
+          ? `12개월 실적 재구성 필요 (${stock.valuationMetrics.reporting_period_issue.period_start}~${stock.valuationMetrics.reporting_period_issue.period_end}, ${stock.valuationMetrics.reporting_period_issue.duration_days}일 실적)`
+          : VALUATION_REASON_LABELS[reason] || reason).join(" · ");
 }
 
 function valuationPriceDate() {

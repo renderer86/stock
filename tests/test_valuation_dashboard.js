@@ -45,6 +45,14 @@ assert.equal(pharma.valuationEligible, true);
 assert.ok(filtered.some(stock => stock.code === "214450"));
 assert.equal(pharma.roe, 23.139);
 assert.ok(api.enrichStock(pharma).fairPriceBase > 0);
+for (const stock of api.state.rawStocks) {
+  if (!stock.valuationMetrics?.reporting_period_issues?.length) continue;
+  assert.equal(stock.valuationEligible, false, stock.code);
+  const enriched = api.enrichStock(stock);
+  assert.equal(enriched.fairPriceBase, null, stock.code);
+  assert.equal(enriched.fairPriceConservative, null, stock.code);
+  assert.equal(enriched.fairPriceOptimistic, null, stock.code);
+}
 
 const elements = new Map();
 context.document = { getElementById(id) {

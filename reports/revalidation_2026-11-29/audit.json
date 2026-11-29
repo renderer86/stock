@@ -1,0 +1,2714 @@
+{
+  "as_of": "2026-11-29",
+  "generated_at_utc": "2026-11-29T01:54:29.048474+00:00",
+  "before_summary": {
+    "company_count": 4324,
+    "eligible_count": 1448,
+    "excluded_by_reason": {
+      "continuing_loss": 1007,
+      "owners_loss": 1015,
+      "missing_latest_report": 1684,
+      "material_discontinued_profit": 59,
+      "recent_capital_impairment": 133,
+      "thin_equity": 20,
+      "missing_capital": 105,
+      "capital_impairment": 111,
+      "stale_report": 45,
+      "nonpositive_equity": 17,
+      "unverified_discontinued_operations": 10,
+      "missing_income": 2
+    }
+  },
+  "after_summary": {
+    "company_count": 4324,
+    "eligible_count": 1500,
+    "excluded_by_reason": {
+      "continuing_loss": 1020,
+      "owners_loss": 1026,
+      "not_corporate_security": 1554,
+      "material_discontinued_profit": 60,
+      "missing_capital": 118,
+      "missing_income": 62,
+      "unverified_discontinued_operations": 69,
+      "non_annual_reporting_period": 33,
+      "recent_capital_impairment": 135,
+      "unsupported_currency": 22,
+      "thin_equity": 19,
+      "capital_impairment": 114,
+      "stale_report": 19,
+      "balance_period_mismatch": 9,
+      "unverified_reporting_period": 54,
+      "nonpositive_equity": 18,
+      "missing_latest_report": 7,
+      "unreconciled_financial_components": 6
+    }
+  },
+  "eligible_arithmetic_and_date_checks_passed": 1500,
+  "unverified_input_suppression_checks_passed": 93,
+  "source_references_verified": 136,
+  "original_problem_cohorts": {
+    "missing_capital": {
+      "before": 105,
+      "reason_resolved": 68,
+      "remaining": 37,
+      "now_eligible": 39,
+      "remaining_tickers": [
+        "082740",
+        "462870",
+        "000540",
+        "234080",
+        "000545",
+        "491000",
+        "490470",
+        "489460",
+        "394800",
+        "493280",
+        "488900",
+        "217730",
+        "098070",
+        "314930",
+        "179290",
+        "053350",
+        "090850",
+        "474650",
+        "460940",
+        "365330",
+        "380550",
+        "039010",
+        "394420",
+        "464490",
+        "261520",
+        "413640",
+        "408470",
+        "320000",
+        "417860",
+        "458350",
+        "088290",
+        "417180",
+        "083470",
+        "466690",
+        "488060",
+        "455180",
+        "070300"
+      ]
+    },
+    "missing_income": {
+      "before": 2,
+      "reason_resolved": 0,
+      "remaining": 2,
+      "now_eligible": 0,
+      "remaining_tickers": [
+        "466100",
+        "417860"
+      ]
+    },
+    "missing_latest_report": {
+      "before": 1684,
+      "reason_resolved": 1677,
+      "remaining": 7,
+      "now_eligible": 9,
+      "remaining_tickers": [
+        "0030R0",
+        "0120X0",
+        "0106J0",
+        "950260",
+        "0001A0",
+        "950250",
+        "498150"
+      ]
+    },
+    "stale_report": {
+      "before": 45,
+      "reason_resolved": 26,
+      "remaining": 19,
+      "now_eligible": 9,
+      "remaining_tickers": [
+        "395400",
+        "330590",
+        "451800",
+        "293940",
+        "001570",
+        "448730",
+        "334890",
+        "432320",
+        "377190",
+        "400760",
+        "481850",
+        "396690",
+        "357430",
+        "459510",
+        "393970",
+        "252500",
+        "241820",
+        "398120",
+        "305090"
+      ]
+    },
+    "unverified_discontinued_operations": {
+      "before": 10,
+      "reason_resolved": 0,
+      "remaining": 10,
+      "now_eligible": 0,
+      "remaining_tickers": [
+        "000300",
+        "466100",
+        "217730",
+        "102940",
+        "310200",
+        "234300",
+        "307870",
+        "177900",
+        "096630",
+        "050090"
+      ]
+    }
+  },
+  "original196": {
+    "count": 196,
+    "income_gap_resolved": 194,
+    "now_eligible": 92,
+    "still_missing_income": [
+      {
+        "ticker": "466100",
+        "name": "클로봇",
+        "eligible": false,
+        "before_reasons": [
+          "missing_income",
+          "unverified_discontinued_operations",
+          "continuing_loss",
+          "owners_loss"
+        ],
+        "after_reasons": [
+          "missing_income",
+          "unverified_discontinued_operations",
+          "continuing_loss",
+          "owners_loss"
+        ],
+        "basis": "CFS",
+        "required_period_end": "2026-09-30",
+        "latest_available_period_end": "2026-09-30",
+        "missing_fields_by_period": {
+          "annual:2025-12-31": [
+            "net_income",
+            "discontinued_net_income"
+          ]
+        },
+        "period_issues": [],
+        "source_files": [
+          "dart_financial_raw/2025/api/valuation_11011_CFS_4.json.gz",
+          "dart_financial_raw/2025/bulk/11014_BS_CFS_4.json.gz",
+          "dart_financial_raw/2025/bulk/11014_PL_CFS_4.json.gz",
+          "dart_financial_raw/2026/api/valuation_11014_CFS_4.json.gz"
+        ]
+      },
+      {
+        "ticker": "417860",
+        "name": "오브젠",
+        "eligible": false,
+        "before_reasons": [
+          "missing_capital",
+          "missing_income"
+        ],
+        "after_reasons": [
+          "missing_capital",
+          "missing_income"
+        ],
+        "basis": "CFS",
+        "required_period_end": "2026-09-30",
+        "latest_available_period_end": "2026-09-30",
+        "missing_fields_by_period": {
+          "previous_ytd:2025-09-30": [
+            "owners_net_income"
+          ],
+          "start:None": [
+            "assets",
+            "equity",
+            "owners_equity"
+          ]
+        },
+        "period_issues": [],
+        "source_files": [
+          "dart_financial_raw/2025/api/valuation_11011_CFS_4.json.gz",
+          "dart_financial_raw/2026/bulk/11014_BS_CFS_4.json.gz",
+          "dart_financial_raw/2026/bulk/11014_PL_CFS_4.json.gz"
+        ]
+      }
+    ]
+  },
+  "pharmaresearch": {
+    "eligible": true,
+    "roe_pct": 23.139,
+    "roa_pct": 16.331,
+    "basis": "CFS",
+    "corp_code": "00970453",
+    "quality_reasons": [],
+    "required_period_end": "2026-09-30",
+    "fiscal_month": 12,
+    "latest_available_period_end": "2026-09-30",
+    "method": "ttm",
+    "period_end": "2026-09-30",
+    "period_start": "2025-10-01",
+    "balance_start": "2025-09-30",
+    "balance_end": "2026-09-30",
+    "owners_net_income": 166670004807,
+    "net_income": 174540853599,
+    "continuing_net_income": 174540853599,
+    "discontinued_net_income": 0,
+    "owners_equity": 779611818044,
+    "sources": [
+      "dart_financial_raw/2025/bulk/11014_BS_CFS_2.json.gz",
+      "dart_financial_raw/2025/bulk/11014_PL_CFS_2.json.gz",
+      "dart_financial_raw/2025/bulk/BS_CFS_2.json.gz",
+      "dart_financial_raw/2025/bulk/PL_CFS_2.json.gz",
+      "dart_financial_raw/2026/bulk/11014_BS_CFS_2.json.gz",
+      "dart_financial_raw/2026/bulk/11014_PL_CFS_2.json.gz"
+    ],
+    "report_code": "11014",
+    "fiscal_year": 2026,
+    "start_owners_equity": 660986700678,
+    "start_assets": 988303303817,
+    "capital_inputs": {
+      "start": {
+        "period_end": "2025-09-30",
+        "expected_period_end": "2025-09-30",
+        "assets": 988303303817,
+        "equity": 688775854917,
+        "owners_equity": 660986700678
+      },
+      "end": {
+        "period_end": "2026-09-30",
+        "expected_period_end": "2026-09-30",
+        "assets": 1149240146443,
+        "equity": 814902972978,
+        "owners_equity": 779611818044
+      }
+    },
+    "income_inputs": {
+      "annual": {
+        "period_end": "2025-12-31",
+        "net_income": 168255434874,
+        "owners_net_income": 165120956459,
+        "continuing_net_income": 168255434874,
+        "discontinued_net_income": 0
+      },
+      "current_ytd": {
+        "period_end": "2026-09-30",
+        "net_income": 135210012408,
+        "owners_net_income": 134099083875,
+        "continuing_net_income": 135210012408,
+        "discontinued_net_income": 0
+      },
+      "previous_ytd": {
+        "period_end": "2025-09-30",
+        "net_income": 128924593683,
+        "owners_net_income": 132550035527,
+        "continuing_net_income": 128924593683,
+        "discontinued_net_income": 0
+      }
+    },
+    "financials": {
+      "source": "OpenDART",
+      "period_end": "2026-09-30",
+      "basis": "CFS",
+      "assets": 1149240146443,
+      "liabilities": 334337173465,
+      "revenue_ytd": 496347154830,
+      "operating_income_ytd": 186389299055,
+      "revenue_yoy_pct": 26.315,
+      "operating_income_yoy_pct": 14.7139
+    },
+    "share_count_as_of": "2026-11-28T17:05:05.959595+00:00",
+    "bps": 75037.36585147062,
+    "eps": 16041.929890887544,
+    "share_count_basis": "exact",
+    "share_count_includes_preferred": false,
+    "clean_roe_history": [
+      {
+        "period": "2024-12-31",
+        "roe": 18.9291
+      },
+      {
+        "period": "2025-12-31",
+        "roe": 26.8766
+      }
+    ],
+    "ticker": "214450",
+    "financial_ticker": "214450"
+  },
+  "newly_eligible_count": 58,
+  "newly_eligible": [
+    {
+      "ticker": "022100",
+      "name": "포스코DX",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "062040",
+      "name": "산일전기",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "003690",
+      "name": "코리안리",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "281820",
+      "name": "케이씨텍",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_2.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "001060",
+      "name": "JW중외제약",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "002840",
+      "name": "미원상사",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "123890",
+      "name": "한국자산신탁",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_1.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_CFS_1.json.gz"
+      ]
+    },
+    {
+      "ticker": "001460",
+      "name": "BYC",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "053210",
+      "name": "스카이라이프",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "008350",
+      "name": "남선알미늄",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "267290",
+      "name": "경동도시가스",
+      "eligible": true,
+      "before_reasons": [
+        "stale_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_OFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_OFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "003720",
+      "name": "삼영",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "009180",
+      "name": "한솔로지스틱스",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "37550L",
+      "name": "DL이앤씨2우(전환)",
+      "eligible": true,
+      "before_reasons": [
+        "missing_latest_report"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_3.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_3.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_3.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_3.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_CFS_3.json.gz"
+      ]
+    },
+    {
+      "ticker": "011150",
+      "name": "CJ씨푸드",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_0.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "001465",
+      "name": "BYC우",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "007815",
+      "name": "코리아써우",
+      "eligible": true,
+      "before_reasons": [
+        "missing_latest_report"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "001067",
+      "name": "JW중외제약2우B",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "001065",
+      "name": "JW중외제약우",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "008355",
+      "name": "남선알미우",
+      "eligible": true,
+      "before_reasons": [
+        "missing_latest_report"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "257720",
+      "name": "실리콘투",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_2.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "0009K0",
+      "name": "에임드바이오",
+      "eligible": true,
+      "before_reasons": [
+        "missing_latest_report"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "100790",
+      "name": "미래에셋벤처투자",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_1.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_1.json.gz"
+      ]
+    },
+    {
+      "ticker": "253590",
+      "name": "네오셈",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_2.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_2.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_CFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "383310",
+      "name": "에코프로에이치엔",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_3.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_3.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_3.json.gz"
+      ]
+    },
+    {
+      "ticker": "388210",
+      "name": "씨엠티엑스",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_3.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_3.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_3.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_CFS_3.json.gz"
+      ]
+    },
+    {
+      "ticker": "092730",
+      "name": "네오팜",
+      "eligible": true,
+      "before_reasons": [
+        "stale_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_OFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_OFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "475830",
+      "name": "오름테라퓨틱",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_4.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_4.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_4.json.gz"
+      ]
+    },
+    {
+      "ticker": "159010",
+      "name": "아스플로",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_1.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_1.json.gz"
+      ]
+    },
+    {
+      "ticker": "069510",
+      "name": "에스텍",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "023760",
+      "name": "한국캐피탈",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_0.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "016790",
+      "name": "현대사료",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_0.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "194700",
+      "name": "노바렉스",
+      "eligible": true,
+      "before_reasons": [
+        "stale_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_1.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_OFS_1.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_OFS_1.json.gz"
+      ]
+    },
+    {
+      "ticker": "403850",
+      "name": "더핑크퐁컴퍼니",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_4.json.gz"
+      ]
+    },
+    {
+      "ticker": "012210",
+      "name": "삼미금속",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_0.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_OFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "382800",
+      "name": "지앤비에스 에코",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_3.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_3.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_3.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_3.json.gz"
+      ]
+    },
+    {
+      "ticker": "041920",
+      "name": "메디아나",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "067290",
+      "name": "JW신약",
+      "eligible": true,
+      "before_reasons": [
+        "stale_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_OFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_OFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "187870",
+      "name": "디바이스",
+      "eligible": true,
+      "before_reasons": [
+        "stale_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_1.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_OFS_1.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_OFS_1.json.gz"
+      ]
+    },
+    {
+      "ticker": "049720",
+      "name": "고려신용정보",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_0.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "0015G0",
+      "name": "그린광학",
+      "eligible": true,
+      "before_reasons": [
+        "missing_latest_report"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "266690",
+      "name": "덕산넵코어스",
+      "eligible": true,
+      "before_reasons": [
+        "missing_latest_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_OFS_2.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_OFS_2.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_OFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "259630",
+      "name": "엠플러스",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "033290",
+      "name": "로젠",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "137080",
+      "name": "나래나노텍",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_1.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_1.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_1.json.gz"
+      ]
+    },
+    {
+      "ticker": "493330",
+      "name": "지에프아이",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_4.json.gz"
+      ]
+    },
+    {
+      "ticker": "100030",
+      "name": "인지소프트",
+      "eligible": true,
+      "before_reasons": [
+        "stale_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_1.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_1.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_OFS_1.json.gz"
+      ]
+    },
+    {
+      "ticker": "439580",
+      "name": "블루엠텍",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_4.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_4.json.gz"
+      ]
+    },
+    {
+      "ticker": "052790",
+      "name": "액토즈소프트",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "417970",
+      "name": "모델솔루션",
+      "eligible": true,
+      "before_reasons": [
+        "stale_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_OFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_OFS_4.json.gz"
+      ]
+    },
+    {
+      "ticker": "250030",
+      "name": "진코스텍",
+      "eligible": true,
+      "before_reasons": [
+        "missing_latest_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_OFS_2.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_OFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_OFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_OFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "220180",
+      "name": "폴라리스AI핸디",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "0010V0",
+      "name": "제이피아이헬스케어",
+      "eligible": true,
+      "before_reasons": [
+        "missing_latest_report"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_CFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "465480",
+      "name": "인스피언",
+      "eligible": true,
+      "before_reasons": [
+        "stale_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_4.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_OFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_OFS_4.json.gz"
+      ]
+    },
+    {
+      "ticker": "258830",
+      "name": "세종메디칼",
+      "eligible": true,
+      "before_reasons": [
+        "stale_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_2.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_BS_OFS_2.json.gz",
+        "dart_financial_raw/2026/bulk/11014_PL_OFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "148930",
+      "name": "에이치와이티씨",
+      "eligible": true,
+      "before_reasons": [
+        "missing_capital"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_1.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_1.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_1.json.gz"
+      ]
+    },
+    {
+      "ticker": "058110",
+      "name": "멕아이씨에스",
+      "eligible": true,
+      "before_reasons": [
+        "owners_loss"
+      ],
+      "after_reasons": [],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_0.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "0004Y0",
+      "name": "디비금융제14호스팩",
+      "eligible": true,
+      "before_reasons": [
+        "missing_latest_report"
+      ],
+      "after_reasons": [],
+      "basis": "OFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [],
+      "source_files": [
+        "dart_financial_raw/2025/bulk/11014_BS_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/11014_PL_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/BS_OFS_0.json.gz",
+        "dart_financial_raw/2025/bulk/PL_OFS_0.json.gz",
+        "dart_financial_raw/2026/api/interim_11014_OFS_0.json.gz"
+      ]
+    }
+  ],
+  "newly_excluded_count": 6,
+  "newly_excluded": [
+    {
+      "ticker": "357120",
+      "name": "코람코라이프인프라리츠",
+      "eligible": false,
+      "before_reasons": [],
+      "after_reasons": [
+        "non_annual_reporting_period",
+        "balance_period_mismatch"
+      ],
+      "basis": "OFS",
+      "required_period_end": "2026-08-31",
+      "latest_available_period_end": "2026-08-31",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "non_annual_reporting_period",
+          "annual_input_end": "2026-05-31",
+          "status": "000",
+          "checked_at_utc": "2026-11-29T01:34:07.889762+00:00",
+          "raw_ref": "dart_financial_raw/2026/api/valuation_period_11011_OFS_3.json.gz",
+          "period_start": "2025-12-01",
+          "period_end": "2026-05-31",
+          "duration_days": 182
+        },
+        {
+          "reason": "balance_period_mismatch",
+          "actual_start": "2025-11-30",
+          "expected_start": "2025-08-31",
+          "actual_end": "2026-08-31"
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11012_OFS_3.json.gz",
+        "dart_financial_raw/2026/api/valuation_11011_OFS_3.json.gz",
+        "dart_financial_raw/2026/bulk/11012_BS_OFS_3.json.gz",
+        "dart_financial_raw/2026/bulk/11012_PL_OFS_3.json.gz"
+      ]
+    },
+    {
+      "ticker": "404990",
+      "name": "신한서부티엔디리츠",
+      "eligible": false,
+      "before_reasons": [],
+      "after_reasons": [
+        "non_annual_reporting_period",
+        "balance_period_mismatch"
+      ],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "non_annual_reporting_period",
+          "annual_input_end": "2026-06-30",
+          "status": "000",
+          "checked_at_utc": "2026-11-29T01:34:09.372352+00:00",
+          "raw_ref": "dart_financial_raw/2026/api/valuation_period_11011_CFS_4.json.gz",
+          "period_start": "2026-01-01",
+          "period_end": "2026-06-30",
+          "duration_days": 181
+        },
+        {
+          "reason": "balance_period_mismatch",
+          "actual_start": "2025-12-31",
+          "expected_start": "2025-09-30",
+          "actual_end": "2026-09-30"
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11012_CFS_4.json.gz",
+        "dart_financial_raw/2026/api/valuation_11011_CFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11012_BS_CFS_4.json.gz",
+        "dart_financial_raw/2026/bulk/11012_PL_CFS_4.json.gz"
+      ]
+    },
+    {
+      "ticker": "088260",
+      "name": "이리츠코크렙",
+      "eligible": false,
+      "before_reasons": [],
+      "after_reasons": [
+        "non_annual_reporting_period",
+        "balance_period_mismatch"
+      ],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "non_annual_reporting_period",
+          "annual_input_end": "2026-06-30",
+          "status": "000",
+          "checked_at_utc": "2026-11-29T01:34:04.682923+00:00",
+          "raw_ref": "dart_financial_raw/2026/api/valuation_period_11011_CFS_0.json.gz",
+          "period_start": "2026-01-01",
+          "period_end": "2026-06-30",
+          "duration_days": 181
+        },
+        {
+          "reason": "balance_period_mismatch",
+          "actual_start": "2025-12-31",
+          "expected_start": "2025-09-30",
+          "actual_end": "2026-09-30"
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11012_CFS_0.json.gz",
+        "dart_financial_raw/2026/api/valuation_11011_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11012_BS_CFS_0.json.gz",
+        "dart_financial_raw/2026/bulk/11012_PL_CFS_0.json.gz"
+      ]
+    },
+    {
+      "ticker": "350520",
+      "name": "이지스레지던스리츠",
+      "eligible": false,
+      "before_reasons": [],
+      "after_reasons": [
+        "non_annual_reporting_period",
+        "balance_period_mismatch"
+      ],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "non_annual_reporting_period",
+          "annual_input_end": "2026-06-30",
+          "status": "000",
+          "checked_at_utc": "2026-11-29T01:34:07.768114+00:00",
+          "raw_ref": "dart_financial_raw/2026/api/valuation_period_11011_CFS_3.json.gz",
+          "period_start": "2026-01-01",
+          "period_end": "2026-06-30",
+          "duration_days": 181
+        },
+        {
+          "reason": "balance_period_mismatch",
+          "actual_start": "2025-12-31",
+          "expected_start": "2025-09-30",
+          "actual_end": "2026-09-30"
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11012_CFS_3.json.gz",
+        "dart_financial_raw/2026/api/valuation_11011_CFS_3.json.gz",
+        "dart_financial_raw/2026/bulk/11012_BS_CFS_3.json.gz",
+        "dart_financial_raw/2026/bulk/11012_PL_CFS_3.json.gz"
+      ]
+    },
+    {
+      "ticker": "338100",
+      "name": "NH프라임리츠",
+      "eligible": false,
+      "before_reasons": [],
+      "after_reasons": [
+        "non_annual_reporting_period",
+        "balance_period_mismatch"
+      ],
+      "basis": "OFS",
+      "required_period_end": "2026-08-31",
+      "latest_available_period_end": "2026-08-31",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "non_annual_reporting_period",
+          "annual_input_end": "2026-05-31",
+          "status": "000",
+          "checked_at_utc": "2026-11-29T01:34:07.386185+00:00",
+          "raw_ref": "dart_financial_raw/2026/api/valuation_period_11011_OFS_3.json.gz",
+          "period_start": "2025-12-01",
+          "period_end": "2026-05-31",
+          "duration_days": 182
+        },
+        {
+          "reason": "balance_period_mismatch",
+          "actual_start": "2025-11-30",
+          "expected_start": "2025-08-31",
+          "actual_end": "2026-08-31"
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11012_OFS_3.json.gz",
+        "dart_financial_raw/2026/api/valuation_11011_OFS_3.json.gz",
+        "dart_financial_raw/2026/bulk/11012_BS_OFS_3.json.gz",
+        "dart_financial_raw/2026/bulk/11012_PL_OFS_3.json.gz"
+      ]
+    },
+    {
+      "ticker": "357250",
+      "name": "미래에셋맵스리츠",
+      "eligible": false,
+      "before_reasons": [],
+      "after_reasons": [
+        "non_annual_reporting_period",
+        "balance_period_mismatch"
+      ],
+      "basis": "OFS",
+      "required_period_end": "2026-08-31",
+      "latest_available_period_end": "2026-08-31",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "non_annual_reporting_period",
+          "annual_input_end": "2026-05-31",
+          "status": "000",
+          "checked_at_utc": "2026-11-29T01:34:08.017931+00:00",
+          "raw_ref": "dart_financial_raw/2026/api/valuation_period_11011_OFS_3.json.gz",
+          "period_start": "2025-12-01",
+          "period_end": "2026-05-31",
+          "duration_days": 182
+        },
+        {
+          "reason": "balance_period_mismatch",
+          "actual_start": "2025-11-30",
+          "expected_start": "2025-08-31",
+          "actual_end": "2026-08-31"
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11012_OFS_3.json.gz",
+        "dart_financial_raw/2026/api/valuation_11011_OFS_3.json.gz",
+        "dart_financial_raw/2026/bulk/11012_BS_OFS_3.json.gz",
+        "dart_financial_raw/2026/bulk/11012_PL_OFS_3.json.gz"
+      ]
+    }
+  ],
+  "technical_or_method_pending_count": 176,
+  "technical_or_method_pending_reasons": {
+    "missing_capital": 118,
+    "missing_income": 62,
+    "unverified_discontinued_operations": 69,
+    "non_annual_reporting_period": 33,
+    "stale_report": 19,
+    "balance_period_mismatch": 9,
+    "unverified_reporting_period": 54,
+    "missing_latest_report": 7,
+    "unreconciled_financial_components": 6
+  },
+  "reconciled_input_companies": [
+    {
+      "ticker": "001940",
+      "name": "KISCO홀딩스",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2025-12-31",
+          "total_field": "net_income",
+          "total": -23193674600,
+          "before": {
+            "owners_net_income": -18243214919,
+            "noncontrolling_net_income": -5214223000
+          },
+          "after": {
+            "owners_net_income": -18243214919,
+            "noncontrolling_net_income": -4950459681
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "091580",
+      "name": "상신이디피",
+      "repairs": [
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": 1322474039,
+          "before": {
+            "owners_net_income": 2278765539,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": 1322474039,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": -2742991157,
+          "before": {
+            "owners_net_income": -498954803,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": -2742991157,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "052710",
+      "name": "아모텍",
+      "repairs": [
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": -4127807346,
+          "before": {
+            "owners_net_income": -6614334319,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": -4127807346,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": 9460630403,
+          "before": {
+            "owners_net_income": 6199828710,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": 9460630403,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "080160",
+      "name": "모두투어",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2025-12-31",
+          "total_field": "net_income",
+          "total": 14479086684,
+          "before": {
+            "owners_net_income": 8810568031,
+            "noncontrolling_net_income": -22599052
+          },
+          "after": {
+            "owners_net_income": 14501685736,
+            "noncontrolling_net_income": -22599052
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": 12023619062,
+          "before": {
+            "owners_net_income": 6486276927,
+            "noncontrolling_net_income": 2669076
+          },
+          "after": {
+            "owners_net_income": 12020949986,
+            "noncontrolling_net_income": 2669076
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "451760",
+      "name": "컨텍",
+      "repairs": [
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": 2942462241,
+          "before": {
+            "owners_net_income": 8085148468,
+            "noncontrolling_net_income": -3935574142
+          },
+          "after": {
+            "owners_net_income": 7173111296,
+            "noncontrolling_net_income": -4230649055
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": -15845309687,
+          "before": {
+            "owners_net_income": -9699696031,
+            "noncontrolling_net_income": -2296272274
+          },
+          "after": {
+            "owners_net_income": -12009300860,
+            "noncontrolling_net_income": -3836008827
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "065680",
+      "name": "우주일렉트로",
+      "repairs": [
+        {
+          "scope": "start_capital",
+          "period_end": "2025-09-30",
+          "total_field": "equity",
+          "total": 255989226905,
+          "before": {
+            "owners_equity": 4967110000,
+            "noncontrolling_equity": 47763263
+          },
+          "after": {
+            "owners_equity": 255941463642,
+            "noncontrolling_equity": 47763263
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "049630",
+      "name": "재영솔루텍",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2025-12-31",
+          "total_field": "net_income",
+          "total": 8454000769,
+          "before": {
+            "owners_net_income": 10574034380,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": 8454000769,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": 1520459459,
+          "before": {
+            "owners_net_income": 1723502088,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": 1520459459,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "458650",
+      "name": "성우",
+      "repairs": [
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": 1303146835,
+          "before": {
+            "owners_net_income": 1303146835,
+            "noncontrolling_net_income": 1283968634
+          },
+          "after": {
+            "owners_net_income": 1283968634,
+            "noncontrolling_net_income": 19178201
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "014950",
+      "name": "삼익제약",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2025-12-31",
+          "total_field": "net_income",
+          "total": -754888317,
+          "before": {
+            "owners_net_income": -789104967,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": -754888317,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": 929382925,
+          "before": {
+            "owners_net_income": 907046029,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": 929382925,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": 2841565409,
+          "before": {
+            "owners_net_income": 2586028736,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": 2841565409,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "402490",
+      "name": "그린리소스",
+      "repairs": [
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": 3582901213,
+          "before": {
+            "owners_net_income": 3869318849,
+            "noncontrolling_net_income": 286417636
+          },
+          "after": {
+            "owners_net_income": 3869318849,
+            "noncontrolling_net_income": -286417636
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "058820",
+      "name": "CMG제약",
+      "repairs": [
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": -6744155349,
+          "before": {
+            "owners_net_income": -6326253384,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": -6744155349,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "022220",
+      "name": "티케이지애강",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2025-12-31",
+          "total_field": "net_income",
+          "total": -11527550132,
+          "before": {
+            "owners_net_income": -11329010090,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": -11527550132,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": -10778251596,
+          "before": {
+            "owners_net_income": -10836817540,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": -10778251596,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": -5810710836,
+          "before": {
+            "owners_net_income": -5852822212,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": -5810710836,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "019990",
+      "name": "에너토크",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2025-12-31",
+          "total_field": "net_income",
+          "total": -4132294288,
+          "before": {
+            "owners_net_income": -4428336788,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": -4132294288,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "196450",
+      "name": "코아시아씨엠",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2025-12-31",
+          "total_field": "net_income",
+          "total": 2714886428,
+          "before": {
+            "owners_net_income": 860964250,
+            "noncontrolling_net_income": -684749623
+          },
+          "after": {
+            "owners_net_income": 3232168635,
+            "noncontrolling_net_income": -517282207
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": 1842212082,
+          "before": {
+            "owners_net_income": -1660643592,
+            "noncontrolling_net_income": -931354014
+          },
+          "after": {
+            "owners_net_income": 2496106649,
+            "noncontrolling_net_income": -653894567
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": 2867024375,
+          "before": {
+            "owners_net_income": -1251883644,
+            "noncontrolling_net_income": -648024286
+          },
+          "after": {
+            "owners_net_income": 3202994750,
+            "noncontrolling_net_income": -335970375
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "058110",
+      "name": "멕아이씨에스",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2025-12-31",
+          "total_field": "net_income",
+          "total": -2704437075,
+          "before": {
+            "owners_net_income": -2587994828,
+            "noncontrolling_net_income": -169957861
+          },
+          "after": {
+            "owners_net_income": -2539506441,
+            "noncontrolling_net_income": -164930634
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": 2836340002,
+          "before": {
+            "owners_net_income": 2651027474,
+            "noncontrolling_net_income": 121069464
+          },
+          "after": {
+            "owners_net_income": 2705858834,
+            "noncontrolling_net_income": 130481168
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": -3040299284,
+          "before": {
+            "owners_net_income": 2935960787,
+            "noncontrolling_net_income": 101983557
+          },
+          "after": {
+            "owners_net_income": -2942780023,
+            "noncontrolling_net_income": -97519261
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "032800",
+      "name": "판타지오",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2026-06-30",
+          "total_field": "net_income",
+          "total": -11843000085,
+          "before": {
+            "owners_net_income": -12358615260,
+            "noncontrolling_net_income": -18350632
+          },
+          "after": {
+            "owners_net_income": -11824649453,
+            "noncontrolling_net_income": -18350632
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": 131269220,
+          "before": {
+            "owners_net_income": -34107141,
+            "noncontrolling_net_income": 8692304
+          },
+          "after": {
+            "owners_net_income": 122576916,
+            "noncontrolling_net_income": 8692304
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": -1172228854,
+          "before": {
+            "owners_net_income": -1194926428,
+            "noncontrolling_net_income": -2118588
+          },
+          "after": {
+            "owners_net_income": -1170110266,
+            "noncontrolling_net_income": -2118588
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "066910",
+      "name": "손오공",
+      "repairs": [
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": -7171347618,
+          "before": {
+            "owners_net_income": -7057296376,
+            "noncontrolling_net_income": -162655096
+          },
+          "after": {
+            "owners_net_income": -7008692522,
+            "noncontrolling_net_income": -162655096
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "363260",
+      "name": "모비데이즈",
+      "repairs": [
+        {
+          "scope": "annual",
+          "period_end": "2025-12-31",
+          "total_field": "net_income",
+          "total": 3096401239,
+          "before": {
+            "owners_net_income": 2668778954,
+            "noncontrolling_net_income": 73615959
+          },
+          "after": {
+            "owners_net_income": 3018412604,
+            "noncontrolling_net_income": 77988635
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "current_ytd",
+          "period_end": "2026-09-30",
+          "total_field": "net_income",
+          "total": 3007554646,
+          "before": {
+            "owners_net_income": 1964838709,
+            "noncontrolling_net_income": 1039199216
+          },
+          "after": {
+            "owners_net_income": 1967300414,
+            "noncontrolling_net_income": 1040254232
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        },
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": 3988568897,
+          "before": {
+            "owners_net_income": 3811675539,
+            "noncontrolling_net_income": 184059856
+          },
+          "after": {
+            "owners_net_income": 3806658991,
+            "noncontrolling_net_income": 181909906
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    },
+    {
+      "ticker": "148780",
+      "name": "비큐AI",
+      "repairs": [
+        {
+          "scope": "previous_ytd",
+          "period_end": "2025-09-30",
+          "total_field": "net_income",
+          "total": -772636770,
+          "before": {
+            "owners_net_income": 0,
+            "noncontrolling_net_income": 0
+          },
+          "after": {
+            "owners_net_income": -772636770,
+            "noncontrolling_net_income": 0
+          },
+          "source": "reconciled_explicit_SCE_allocations"
+        }
+      ]
+    }
+  ],
+  "remaining_integrity_conflicts": [
+    {
+      "ticker": "357880",
+      "name": "SKAI",
+      "eligible": false,
+      "before_reasons": [
+        "capital_impairment",
+        "recent_capital_impairment"
+      ],
+      "after_reasons": [
+        "capital_impairment",
+        "recent_capital_impairment",
+        "unreconciled_financial_components"
+      ],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "unreconciled_financial_components",
+          "issues": [
+            {
+              "scope": "annual",
+              "period_end": "2025-12-31",
+              "fields": [
+                "net_income",
+                "owners_net_income",
+                "_reported_noncontrolling_net_income"
+              ],
+              "values": [
+                -15069950433,
+                14832029049,
+                237921384
+              ],
+              "difference": -30139900866
+            }
+          ]
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_3.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_3.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_3.json.gz"
+      ]
+    },
+    {
+      "ticker": "199550",
+      "name": "레이저옵텍",
+      "eligible": false,
+      "before_reasons": [
+        "continuing_loss"
+      ],
+      "after_reasons": [
+        "unreconciled_financial_components"
+      ],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "unreconciled_financial_components",
+          "issues": [
+            {
+              "scope": "annual",
+              "period_end": "2025-12-31",
+              "fields": [
+                "net_income",
+                "owners_net_income",
+                "_reported_noncontrolling_net_income"
+              ],
+              "values": [
+                -10743980996,
+                10743980996,
+                0
+              ],
+              "difference": -21487961992
+            }
+          ]
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_1.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_1.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_1.json.gz"
+      ]
+    },
+    {
+      "ticker": "286750",
+      "name": "나노실리칸첨단소재",
+      "eligible": false,
+      "before_reasons": [
+        "missing_capital",
+        "continuing_loss",
+        "owners_loss"
+      ],
+      "after_reasons": [
+        "unreconciled_financial_components"
+      ],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "unreconciled_financial_components",
+          "issues": [
+            {
+              "scope": "annual",
+              "period_end": "2025-12-31",
+              "fields": [
+                "net_income",
+                "owners_net_income",
+                "_reported_noncontrolling_net_income"
+              ],
+              "values": [
+                -5563397400,
+                0,
+                0
+              ],
+              "difference": -5563397400
+            }
+          ]
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_2.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_2.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "304840",
+      "name": "타임X AI",
+      "eligible": false,
+      "before_reasons": [
+        "capital_impairment",
+        "recent_capital_impairment",
+        "continuing_loss",
+        "owners_loss"
+      ],
+      "after_reasons": [
+        "capital_impairment",
+        "recent_capital_impairment",
+        "unreconciled_financial_components"
+      ],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "unreconciled_financial_components",
+          "issues": [
+            {
+              "scope": "previous_ytd",
+              "period_end": "2025-09-30",
+              "fields": [
+                "net_income",
+                "continuing_net_income",
+                "discontinued_net_income"
+              ],
+              "values": [
+                -5884058453,
+                -4924010685,
+                -389127343
+              ],
+              "difference": -570920425
+            }
+          ]
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_3.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_3.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_3.json.gz"
+      ]
+    },
+    {
+      "ticker": "206400",
+      "name": "아인스팩씨엔에스",
+      "eligible": false,
+      "before_reasons": [
+        "material_discontinued_profit",
+        "continuing_loss",
+        "owners_loss"
+      ],
+      "after_reasons": [
+        "unreconciled_financial_components"
+      ],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "unreconciled_financial_components",
+          "issues": [
+            {
+              "scope": "current_ytd",
+              "period_end": "2026-09-30",
+              "fields": [
+                "net_income",
+                "continuing_net_income",
+                "discontinued_net_income"
+              ],
+              "values": [
+                -9486370425,
+                -8775836015,
+                -562344689
+              ],
+              "difference": -148189721
+            }
+          ]
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_2.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_2.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_2.json.gz"
+      ]
+    },
+    {
+      "ticker": "123840",
+      "name": "뉴온",
+      "eligible": false,
+      "before_reasons": [
+        "material_discontinued_profit",
+        "owners_loss"
+      ],
+      "after_reasons": [
+        "unreconciled_financial_components"
+      ],
+      "basis": "CFS",
+      "required_period_end": "2026-09-30",
+      "latest_available_period_end": "2026-09-30",
+      "missing_fields_by_period": {},
+      "period_issues": [
+        {
+          "reason": "unreconciled_financial_components",
+          "issues": [
+            {
+              "scope": "annual",
+              "period_end": "2025-12-31",
+              "fields": [
+                "net_income",
+                "continuing_net_income",
+                "discontinued_net_income"
+              ],
+              "values": [
+                -38807779737,
+                0,
+                -120138256
+              ],
+              "difference": -38687641481
+            }
+          ]
+        }
+      ],
+      "source_files": [
+        "dart_financial_raw/2025/api/valuation_11011_CFS_1.json.gz",
+        "dart_financial_raw/2025/api/valuation_11014_CFS_1.json.gz",
+        "dart_financial_raw/2026/api/valuation_11014_CFS_1.json.gz"
+      ]
+    }
+  ],
+  "limitations": [
+    "Semiannual / changed fiscal periods require reconstruction from actual nonoverlapping periods; that model is not implemented and their TTM valuation is withheld.",
+    "OpenDART 013 / blank amounts / absent same-basis prior balance sheets remain unknown; OFS is not substituted for CFS.",
+    "A resolved input gap does not imply eligibility: loss, impairment and other economic quality filters still apply."
+  ]
+}

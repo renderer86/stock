@@ -18,7 +18,7 @@ from crawler_dart_financial_bulk import fetch_bulk_listing, download_bulk_zip, p
 from crawler_dart_financial_interim import latest_due_period
 from dart_financial_raw_storage import bulk_group_tables, read_gzip_json, load_bulk_raw_statement, write_bulk_raw_shards
 from dart_financial_storage import load_financial_panel
-from financial_engine.valuation import evaluate_returns, trailing_income
+from financial_engine.valuation import evaluate_returns, trailing_income, component_identity_issues
 from stock_codes import normalize_stock_code
 
 
@@ -39,6 +39,8 @@ EXTRA_SPECS = {
     "owners_discontinued_net_income": {"statements": {"IS", "CIS"},
         "ids": {"ifrs-full_IncomeFromDiscontinuedOperationsAttributableToOwnersOfParent"},
         "aliases": set()},
+    "noncontrolling_equity": {"statements": {"BS"},
+        "ids": {"ifrs-full_NoncontrollingInterests"}, "aliases": set()},
 }
 SPECS = {key: ACCOUNT_SPECS[key] for key in
          ("assets", "liabilities", "equity", "owners_equity", "net_income", "owners_net_income", "revenue", "operating_income", "pretax_income", "income_tax_expense")}
@@ -102,6 +104,8 @@ def valuation_account_id(account_id, account_name=""):
         return normalized
     tag = normalized.split("_", 1)[-1]
     extensions = {
+        "equityattributabletoownersofparent": "equityattributabletoownersofparent",
+        "noncontrollinginterests": "noncontrollinginterests",
         "profitlossattributabletoownersofparentofprofitloss": "profitlossattributabletoownersofparent",
         "profitlossattributabletononcontrollinginterestsofprofitloss": "profitlossattributabletononcontrollinginterests",
         "noncontrollinginterestsofprofitloss": "profitlossattributabletononcontrollinginterests",
@@ -133,12 +137,39 @@ def read_json(path):
         return {}
 
 
+def exclude_for_period(result, reason, evidence):
+    result["quality_reasons"] = [r for r in result["quality_reasons"] if r not in {
+        "continuing_loss", "owners_loss", "material_discontinued_profit"}]
+    result["quality_reasons"] = list(dict.fromkeys([*result["quality_reasons"], reason]))
+    result["eligible"] = False
+    result.setdefault("reporting_period_issues", []).append({"reason": reason, **evidence})
+    result["reporting_period_issue"] = result["reporting_period_issues"][0]
+    for field in ("roe_pct", "roa_pct", "owners_net_income", "net_income", "continuing_net_income", "discontinued_net_income"):
+        result[field] = None
+    result["method"] = "unverified_period"
+    result["period_start"] = None
+
+
 def standardized(rows, basis):
+    def normalize_rows(source):
+        return account_rows([{**row,
+            "account_id": valuation_account_id(row.get("account_id"), row.get("account_nm", "")),
+            "account_nm": valuation_account_name(row.get("account_nm"))} for row in source])
+
+    principal_rows = normalize_rows(rows)
+    principal_minority_income = select_account(principal_rows, SPECS["noncontrolling_net_income"])[0]
+    principal_minority_equity = select_account(principal_rows, SPECS["noncontrolling_equity"])[0]
+    principal_owner_equity = select_account(principal_rows, SPECS["owners_equity"])[0]
+    principal_owner_income = select_account(principal_rows, SPECS["owners_net_income"])[0]
+    principal_total_income = select_account(principal_rows, SPECS["net_income"])[0]
     # SCE carries explicit owner allocations even when IS/CIS omits that split.
     # Only the aggregate member is valid; retained earnings is a subcomponent.
     allocations = defaultdict(list)
     owner_components = defaultdict(list)
     unhandled_component = False
+    capital_allocations = defaultdict(list)
+    capital_components = defaultdict(list)
+    unhandled_capital_component = False
     owner_members = {"지배기업의소유주에게귀속되는지분", "지배기업의소유주에게귀속되는자본", "지배기업소유주지분",
                      "지배기업지분", "지배기업소유지분", "지배주주지분계", "지배기업의소유주"}
     roots = {"자본", "자본의구성요소", "연결재무제표"}
@@ -147,12 +178,28 @@ def standardized(rows, basis):
                        "기타포괄손익누계액", "기타자본", "기타자본항목", "기타자본구성요소",
                        "기타불입자본", "기타적립금", "자기주식"}
     for row in rows:
+        detail = [normalize_text(re.sub(r"\[[^]]*\]", "", valuation_account_name(part))) for part in row.get("account_detail", "").split("|")]
+        if row.get("sj_div") == "SCE" and normalize_account_id(row.get("account_id")) == "ifrs-full_equity":
+            capital_id = None
+            if detail[-1] in owner_members and all(part in roots for part in detail[:-1]):
+                capital_id = "ifrs-full_EquityAttributableToOwnersOfParent"
+            elif detail[-1] in {"비지배지분", "비지배주주지분"} and all(part in roots for part in detail[:-1]):
+                capital_id = "ifrs-full_NoncontrollingInterests"
+            elif len(detail) == 1 and detail[0] in roots:
+                capital_id = "ifrs-full_Equity"
+            elif detail[-1] in component_names and all(part in roots | owner_members for part in detail[:-1]):
+                capital_components[detail[-1]].append(row)
+            elif detail[-1] in {"합계", "합계구간", "자본총계", "자본합계"} and all(part in roots for part in detail[:-1]):
+                pass
+            elif not any(part in component_names for part in detail[:-1]) and parse_amount(row.get("thstrm_amount")) != 0:
+                unhandled_capital_component = True
+            if capital_id:
+                capital_allocations[capital_id].append(row)
         profit_name = normalize_text(valuation_account_name(row.get("account_nm")))
         profit_id = normalize_account_id(row.get("account_id"))
         profit_aliases = {normalize_text(n) for n in SPECS["net_income"]["aliases"]}
         if row.get("sj_div") != "SCE" or not (profit_id == "ifrs-full_profitloss" or profit_name in profit_aliases):
             continue
-        detail = [normalize_text(re.sub(r"\[[^]]*\]", "", valuation_account_name(part))) for part in row.get("account_detail", "").split("|")]
         known_component = detail and detail[-1] in component_names and all(part in roots | owner_members for part in detail[:-1])
         aggregate_member = detail and detail[-1] in owner_members | {"비지배지분", "비지배주주지분"} and all(part in roots for part in detail[:-1])
         root_member = (len(detail) == 1 and detail[0] in roots) or (detail[-1] in {"합계", "합계구간", "자본총계", "자본합계"}
@@ -172,6 +219,11 @@ def standardized(rows, basis):
             continue
         allocations[account_id].append(row)
     additions = []
+    for account_id, candidates in capital_allocations.items():
+        amounts = {parse_amount(r.get("thstrm_amount")) for r in candidates}
+        amounts.discard(None)
+        if len(amounts) == 1:
+            additions.append({"sj_div": "BS", "account_id": account_id, "account_nm": "", "thstrm_amount": next(iter(amounts))})
     for account_id, candidates in allocations.items():
         amounts = {str(r.get("thstrm_amount")) for r in candidates if r.get("thstrm_amount") not in (None, "")}
         if len(amounts) == 1:
@@ -182,12 +234,49 @@ def standardized(rows, basis):
     additions.extend({**row, "sj_div": "IS", "account_nm": ""} for row in rows
         if row.get("sj_div") == "CF" and normalize_account_id(row.get("account_id")) == "ifrs-full_profitloss"
         and row.get("account_detail", "-") in {"", "-"})
-    rows = [*rows, *additions]
-    normalized = account_rows([{**row, "account_id": valuation_account_id(row.get("account_id"), row.get("account_nm", "")),
-                                "account_nm": valuation_account_name(row.get("account_nm"))}
-                               for row in rows])
+    normalized = [*principal_rows, *normalize_rows(additions)]
     values = {key: amount for key, spec in SPECS.items()
               if (amount := select_account(normalized, spec)[0]) is not None}
+    # A direct IS/BS label takes precedence over a supplemental standard tag.
+    # Some issuer tags are wrong, so conflicting allocations may be replaced
+    # only by a unique, explicitly reported SCE split matching the IS/BS total.
+    values.update({key: amount for key, spec in SPECS.items()
+                   if (amount := select_account(principal_rows, spec)[0]) is not None})
+    repairs = []
+    repaired_minority = set()
+    for total, owner, minority, owner_id, minority_id in [
+        ("net_income", "owners_net_income", "noncontrolling_net_income",
+         "ifrs-full_ProfitLossAttributableToOwnersOfParent", "ifrs-full_ProfitLossAttributableToNoncontrollingInterests"),
+        ("equity", "owners_equity", "noncontrolling_equity",
+         "ifrs-full_EquityAttributableToOwnersOfParent", "ifrs-full_NoncontrollingInterests")]:
+        total_value = values.get(total)
+        if total_value is None or (values.get(owner) is not None and values.get(minority) is not None
+                and values[owner] + values[minority] == total_value):
+            continue
+        candidates = {}
+        for key, account_id in [(owner, owner_id), (minority, minority_id)]:
+            candidates[key] = {parse_amount(r.get("thstrm_amount")) for r in additions
+                              if r.get("account_id") == account_id}
+            candidates[key].discard(None)
+            if values.get(key) is not None:
+                candidates[key].add(values[key])
+        solutions = {(o, n) for o in candidates[owner] for n in candidates[minority] if o + n == total_value}
+        if len(solutions) == 1:
+            o, n = next(iter(solutions))
+            if (values.get(owner), values.get(minority)) != (o, n):
+                repairs.append({"total_field": total, "total": total_value,
+                    "before": {owner: values.get(owner), minority: values.get(minority)},
+                    "after": {owner: o, minority: n}, "source": "reconciled_explicit_SCE_allocations"})
+                values.update({owner: o, minority: n})
+                repaired_minority.add(minority)
+    if "owners_equity" not in values and all(k in values for k in ("equity", "noncontrolling_equity")):
+        values["owners_equity"] = values["equity"] - values["noncontrolling_equity"]
+    if "owners_equity" not in values and "equity" in values and capital_components and not unhandled_capital_component:
+        amounts = [{parse_amount(r.get("thstrm_amount")) for r in candidates} for candidates in capital_components.values()]
+        if all(len(v) == 1 and None not in v for v in amounts):
+            owners = sum(next(iter(v)) for v in amounts)
+            if owners + values.get("noncontrolling_equity", 0) == values["equity"]:
+                values["owners_equity"] = owners
     # Sum explicitly reported owner equity-component allocations only when
     # they reconcile exactly to total profit and any reported minority share.
     # Never treat a retained-earnings balance as period profit.
@@ -244,6 +333,12 @@ def standardized(rows, basis):
         for parent, total in (("owners_equity", "equity"), ("owners_net_income", "net_income")):
             if parent not in values and total in values:
                 values[parent] = values[total]
+    values["_reported_noncontrolling_net_income"] = (values.get("noncontrolling_net_income")
+        if principal_owner_income is None or principal_total_income is None or "noncontrolling_net_income" in repaired_minority else principal_minority_income)
+    values["_reported_noncontrolling_equity"] = (values.get("noncontrolling_equity")
+        if principal_owner_equity is None or "noncontrolling_equity" in repaired_minority else principal_minority_equity)
+    if repairs:
+        values["_account_repairs"] = repairs
     return values
 
 
@@ -274,6 +369,7 @@ class RawReports:
         self.data_dir = Path(data_dir)
         self.cache = {}
         self.api_cache = {}
+        self.period_metadata = read_json(self.data_dir / "valuation_report_periods.json").get("reports", {})
 
     def bulk(self, year, code):
         key = (year, code)
@@ -357,7 +453,7 @@ def ensure_prior_balances(data_dir, year, code):
             write_bulk_raw_shards(root, year=year - 1, statement=scoped, source_file=source, raw_groups=raw)
 
 
-def build_metrics(panel, market, interim, store, as_of):
+def build_metrics(panel, market, interim, store, as_of, corp_lookup=None):
     year, code, due_end = latest_due_period(as_of)
     annual_year = as_of.year - (1 if as_of >= date(as_of.year, 3, 31) else 2)
     required_end = max(due_end, f"{annual_year}-12-31")
@@ -373,8 +469,11 @@ def build_metrics(panel, market, interim, store, as_of):
     for stock in market_stocks:
         common = common_by_prefix.get(stock["code"][:5])
         if common and stock["code"] != common["code"]:
-            suffix = str(stock.get("name", ""))[len(str(common.get("name", ""))):]
-            if str(stock.get("name", "")).startswith(str(common.get("name", ""))) and re.fullmatch(r"(?:\d+)?우[A-Z]?", suffix):
+            preferred_name = re.sub(r"\s+", "", str(stock.get("name", "")))
+            common_name = re.sub(r"\s+", "", str(common.get("name", "")))
+            marker = re.search(r"(?:\d+)?우[A-Z]?(?:\(전환\))?$", preferred_name)
+            issuer_name = preferred_name[:marker.start()] if marker else ""
+            if marker and issuer_name and (issuer_name == common_name or (len(issuer_name) >= 3 and common_name.startswith(issuer_name))):
                 preferred_by_common[common["code"]].append(stock)
                 common_by_preferred[stock["code"]] = common["code"]
     default_annual_year = annual_year
@@ -382,10 +481,27 @@ def build_metrics(panel, market, interim, store, as_of):
         ticker = stock["code"]
         annual_year = default_annual_year
         financial_ticker = common_by_preferred.get(ticker, ticker)
+        if stock.get("security_type") in {"etf", "etn", "IF", "MF"}:
+            metrics[ticker] = {"eligible": False, "roe_pct": None, "roa_pct": None,
+                "quality_reasons": ["not_corporate_security"], "ticker": ticker, "financial_ticker": ticker}
+            continue
         candidates = sorted(annual_by_ticker.get(financial_ticker, []), key=lambda r: r["fiscal_year"])
         latest = candidates[-1] if candidates else {}
+        current = (interim.get("companies") or {}).get(financial_ticker) or {}
+        if not latest and current.get("corp_code") and current.get("basis"):
+            latest = {"corp_code": current["corp_code"], "statement_basis": current["basis"], "fiscal_year": annual_year}
+        if not latest and (corp_lookup or {}).get(financial_ticker):
+            corp = corp_lookup[financial_ticker]["corp_code"]
+            for candidate_basis in ("CFS", "OFS"):
+                report = get_report(store, year, code, financial_ticker, candidate_basis, corp)
+                if report:
+                    latest = {"corp_code": corp, "statement_basis": candidate_basis, "fiscal_year": annual_year}
+                    break
         basis = latest.get("detail_basis") or latest.get("statement_basis")
         corp_code = latest.get("corp_code")
+        if (current.get("status") == "ok" and current.get("basis") and current.get("corp_code") == corp_code
+                and current.get("period_end", "") > f"{latest.get('fiscal_year', annual_year)}-12-31"):
+            basis = current["basis"]
         latest_annual = store.bulk(latest.get("fiscal_year", annual_year), "11011").get((financial_ticker, basis)) or {}
         settlement = (latest.get("share_data") or {}).get("settlement_date") or latest_annual.get("period_end") or f"{annual_year}-12-31"
         fiscal_month = int(settlement[5:7])
@@ -399,7 +515,7 @@ def build_metrics(panel, market, interim, store, as_of):
         for row in annual_candidates.values():
             if row["fiscal_year"] < annual_year - 2:
                 continue
-            b = row.get("detail_basis") or row.get("statement_basis")
+            b = basis
             end = report_period_end(row['fiscal_year'], "11011", fiscal_month)
             if end > as_of.isoformat() or b != basis or row.get("corp_code") != corp_code:
                 continue
@@ -417,7 +533,6 @@ def build_metrics(panel, market, interim, store, as_of):
                 report = get_report(store, as_of.year, other_code, financial_ticker, basis, corp_code, fiscal_month)
                 if report and report["period_end"] <= as_of.isoformat():
                     reports[report["period_end"]] = report
-        current = (interim.get("companies") or {}).get(financial_ticker) or {}
         # Even a CF-incomplete report can have complete BS and IS for ROE.
         end = current.get("period_end", "")
         if current.get("status") == "ok" and end and end <= as_of.isoformat() and current.get("basis") == basis and current.get("corp_code") == corp_code:
@@ -427,11 +542,11 @@ def build_metrics(panel, market, interim, store, as_of):
                 reports[report["period_end"]] = report
         selected_end = max(reports, default="")
         reasons = []
-        result = {"eligible": False, "roe_pct": None, "roa_pct": None,
+        result = {"eligible": False, "roe_pct": None, "roa_pct": None, "basis": basis, "corp_code": corp_code,
                   "quality_reasons": reasons, "required_period_end": company_end, "fiscal_month": fiscal_month,
                   "latest_available_period_end": selected_end or None}
         if not selected_end:
-            reasons.append("missing_latest_report")
+            reasons.append("unsupported_currency" if latest.get("currency") not in (None, "", "KRW") else "missing_latest_report")
         elif selected_end < company_end:
             reasons.append("stale_report")
             result["period_end"] = selected_end
@@ -444,6 +559,7 @@ def build_metrics(panel, market, interim, store, as_of):
             previous_end = report_period_end(selected_year - 1, selected_code, fiscal_month)
             if is_annual:
                 start = (reports.get(previous_end) or {}).get("current") or selected["previous"]
+                start_report_end = (reports.get(previous_end) or {}).get("period_end") or previous_end
                 income = selected["current"]
                 sources = selected["sources"]
             else:
@@ -451,6 +567,7 @@ def build_metrics(panel, market, interim, store, as_of):
                               and e < selected_end), key=lambda r: r["period_end"], default={})
                 prior = get_report(store, selected_year - 1, selected_code, financial_ticker, basis, corp_code, fiscal_month) or {}
                 start = prior.get("current", {})
+                start_report_end = prior.get("period_end")
                 prior_income = {**prior.get("current", {}), **selected["previous"]}
                 selected_prior = prior_income
                 income = trailing_income(annual.get("current", {}), selected["current"], prior_income)
@@ -463,7 +580,8 @@ def build_metrics(panel, market, interim, store, as_of):
                 history += [r["current"] for e, r in reports.items() if e == report_period_end(prior_annual_year, "11011", fiscal_month)]
             result.update(evaluate_returns(start, selected["current"], income, period_end=selected_end,
                           basis=basis, method="annual" if is_annual else "ttm", capital_history=history))
-            if (latest.get("detail_validation") or {}).get("calculation_blocked"):
+            validation = latest.get("detail_validation") or {}
+            if validation.get("calculation_blocked") and validation.get("basis", latest.get("detail_basis")) == basis:
                 result["quality_reasons"].append("conflicting_financial_sources")
                 result["eligible"] = False
             result["sources"] = sorted(set(sources))
@@ -472,10 +590,25 @@ def build_metrics(panel, market, interim, store, as_of):
             result["fiscal_year"] = selected_year
             result["start_owners_equity"] = start.get("owners_equity")
             result["start_assets"] = start.get("assets")
+            result["capital_inputs"] = {name: {"period_end": end, "expected_period_end": expected,
+                **{key: amounts.get(key) for key in ("assets", "equity", "owners_equity")}}
+                for name, end, expected, amounts in [("start", start_report_end, result["balance_start"], start),
+                    ("end", selected_end, result["balance_end"], selected["current"])]}
             result["income_inputs"] = ({"annual": {"period_end": selected_end, **{k: income.get(k) for k in ("net_income", "owners_net_income")}}}
                 if is_annual else {name: {"period_end": period, **{k: amounts.get(k) for k in ("net_income", "owners_net_income", "continuing_net_income", "discontinued_net_income")}}
                     for name, period, amounts in [("annual", annual.get("period_end"), annual.get("current", {})),
                         ("current_ytd", selected_end, selected["current"]), ("previous_ytd", previous_end, prior_income)]})
+            checks = [("end_capital", selected_end, selected["current"]), ("start_capital", start_report_end, start)]
+            checks += ([("annual", selected_end, selected["current"])] if is_annual else [
+                ("annual", annual.get("period_end"), annual.get("current", {})),
+                ("current_ytd", selected_end, selected["current"]), ("previous_ytd", previous_end, prior_income)])
+            integrity = [{"scope": scope, "period_end": end, **issue} for scope, end, amounts in checks
+                         for issue in component_identity_issues(amounts, capital_only=scope.endswith("capital"))]
+            input_repairs = [{"scope": scope, "period_end": end, **repair} for scope, end, amounts in checks
+                             for repair in amounts.get("_account_repairs", [])
+                             if (repair["total_field"] == "equity") == scope.endswith("capital")]
+            if input_repairs:
+                result["input_repairs"] = input_repairs
             def growth(key):
                 current_value = selected["current"].get(key)
                 prior_value = selected_prior.get(key)
@@ -492,6 +625,29 @@ def build_metrics(panel, market, interim, store, as_of):
                 "revenue_yoy_pct": growth("revenue"),
                 "operating_income_yoy_pct": growth("operating_income"),
             }
+            if stock.get("security_type") == "RT" or fiscal_month != 12 or not candidates:
+                annual_end = selected_end if is_annual else annual.get("period_end")
+                annual_report_year = selected_year if is_annual else (annual.get("fiscal_year") or (int(annual_end[:4]) if annual_end else selected_year - 1))
+                period = getattr(store, "period_metadata", {}).get(f"{financial_ticker}:{annual_report_year}:11011:{basis}", {})
+                period_reason = None
+                if not period.get("duration_days") or not period.get("period_start") or not period.get("period_end"):
+                    period_reason = "unverified_reporting_period"
+                else:
+                    actual_end = date.fromisoformat(period["period_end"])
+                    expected_start = date(actual_end.year - 1, actual_end.month,
+                        min(actual_end.day, calendar.monthrange(actual_end.year - 1, actual_end.month)[1])) + timedelta(days=1)
+                    if period["period_start"] != expected_start.isoformat():
+                        period_reason = "non_annual_reporting_period"
+                    elif annual_end != period.get("period_end"):
+                        period_reason = "report_period_mismatch"
+                if period_reason:
+                    exclude_for_period(result, period_reason, {"annual_input_end": annual_end, **period})
+            if start_report_end and start_report_end != result["balance_start"]:
+                exclude_for_period(result, "balance_period_mismatch", {"actual_start": start_report_end,
+                    "expected_start": result["balance_start"], "actual_end": selected_end})
+            if integrity:
+                result["financial_integrity_issues"] = integrity
+                exclude_for_period(result, "unreconciled_financial_components", {"issues": integrity})
             result["share_count_as_of"] = market.get("crawled_at_utc")
             share_classes = [market_by_code[financial_ticker], *preferred_by_common[financial_ticker]]
             shares = sum(s.get("listed_shares_exact") or (s.get("listed_shares") or 0) * 1000 for s in share_classes)
@@ -505,9 +661,19 @@ def build_metrics(panel, market, interim, store, as_of):
             # Only clean historical annual ROEs can inform scenario bounds.
             clean_history = []
             for e, r in sorted(reports.items()):
+                if result.get("reporting_period_issue"):
+                    break
                 prior_end = report_period_end(int(e[:4]) - 1, "11011", fiscal_month)
                 if e != report_period_end(int(e[:4]), "11011", fiscal_month) or prior_end not in reports:
                     continue
+                if (component_identity_issues(r["current"]) or component_identity_issues(r["current"], capital_only=True)
+                        or component_identity_issues(reports[prior_end]["current"], capital_only=True)):
+                    continue
+                if stock.get("security_type") == "RT" or fiscal_month != 12 or not candidates:
+                    period = getattr(store, "period_metadata", {}).get(f"{financial_ticker}:{e[:4]}:11011:{basis}", {})
+                    expected_start = (date.fromisoformat(prior_end) + timedelta(days=1)).isoformat()
+                    if period.get("period_start") != expected_start or period.get("period_end") != e:
+                        continue
                 historical = evaluate_returns(reports[prior_end]["current"], r["current"], r["current"],
                                               period_end=e, basis=basis, method="annual")
                 if historical["eligible"]:
@@ -542,7 +708,7 @@ def main():
         ensure_prior_balances(root, year, code)
     payload = build_metrics(load_financial_panel(root / "dart_financial_panel.json"),
                             read_json(root / "market_sum.json"), read_json(root / "dart_financial_interim.json"),
-                            RawReports(root), as_of)
+                            RawReports(root), as_of, read_json(root / "dart_corp_codes.json").get("companies", {}))
     atomic_write_json(root / "valuation_metrics.json", payload, compact=True)
     print("[VALUATION]", payload["summary"], flush=True)
 
