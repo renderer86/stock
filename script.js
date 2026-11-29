@@ -2404,10 +2404,25 @@ const VALUATION_REASON_LABELS = {
   conflicting_financial_sources: "재무 원본 간 수치 불일치"
 };
 
-function requiredValuationPeriod(now = new Date(), fiscalMonth = 12) {
+function requiredValuationPeriod(now = new Date(), fiscalMonth = 12, reportingSchedule = null) {
   const kst = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
   const year = Number(kst.slice(0, 4));
   const today = Date.parse(`${kst}T00:00:00Z`);
+  if (reportingSchedule && Object.keys(reportingSchedule).length) {
+    let required = "";
+    for (let fiscalYear = year - 2; fiscalYear <= year + 1; fiscalYear += 1) {
+      for (const [key, days] of Object.entries(reportingSchedule)) {
+        const month = Number(key);
+        if (!Number.isInteger(month) || month < 1 || month > 12 || ![45, 60, 90].includes(days)) continue;
+        const end = new Date(Date.UTC(fiscalYear, month, 0));
+        let deadline = month === 12 && days === 90 ? Date.UTC(fiscalYear + 1, 2, 31) : end.getTime() + days * 86400000;
+        while ([0, 6].includes(new Date(deadline).getUTCDay())) deadline += 86400000;
+        const period = end.toISOString().slice(0, 10);
+        if (deadline <= today && period > required) required = period;
+      }
+    }
+    if (required) return required;
+  }
   if (Number.isInteger(fiscalMonth) && fiscalMonth >= 1 && fiscalMonth < 12) {
     let required = "";
     for (let fiscalYear = year - 2; fiscalYear <= year + 1; fiscalYear += 1) {
@@ -2433,7 +2448,7 @@ function applyValuationMetrics(stock, payload) {
   const saved = payload?.metrics?.[stock.code];
   const metrics = saved ? { ...saved, quality_reasons: [...(saved.quality_reasons || [])] }
     : { eligible: false, quality_reasons: ["missing_latest_report"] };
-  const requiredEnd = requiredValuationPeriod(new Date(), metrics.fiscal_month || 12);
+  const requiredEnd = requiredValuationPeriod(new Date(), metrics.fiscal_month || 12, metrics.reporting_schedule);
   if (metrics.period_end && metrics.period_end < requiredEnd) {
     metrics.eligible = false;
     metrics.quality_reasons = [...new Set([...metrics.quality_reasons, "stale_report"])];
@@ -2467,7 +2482,7 @@ function applyValuationMetrics(stock, payload) {
 function valuationPeriodLabel(stock) {
   const m = stock.valuationMetrics || {};
   if (!m.period_start || !m.period_end) return "기준기간 자료 부족";
-  return `${m.period_start}~${m.period_end} ${m.method === "ttm" ? "TTM" : "연간"} · ${m.basis === "CFS" ? "연결" : "별도"}`;
+  return `${m.period_start}~${m.period_end} ${m.method?.startsWith("ttm") ? "TTM" : "연간"} · ${m.basis === "CFS" ? "연결" : "별도"}`;
 }
 
 function valuationQualityLabel(stock) {
@@ -2806,7 +2821,7 @@ function inferRoeRange(stock) {
     conservative: clamp(Math.min(...recentValues), 1, 100),
     base: clamp(stock.roe, 1, 100),
     optimistic: clamp(Math.max(...recentValues), 1, 100),
-    source: stock.valuationMetrics?.method === "ttm" ? "latest_ttm" : "latest_annual",
+    source: stock.valuationMetrics?.method?.startsWith("ttm") ? "latest_ttm" : "latest_annual",
     values: recentValues
   };
 }

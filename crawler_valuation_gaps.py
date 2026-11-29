@@ -112,7 +112,7 @@ def collect(data_dir, as_of, key, *, max_requests=600, codes=None, timeout=45, f
                 continue
             month = metric.get("fiscal_month", 12)
             year, code, due_end = company_due_period(as_of, month)
-            if metric.get("period_end") == due_end and metric.get("report_code"):
+            if metric.get("period_end") == due_end and metric.get("report_code") in {"11011","11012","11013","11014"}:
                 code, year = metric["report_code"], metric["fiscal_year"]
             verify_integrity = "unreconciled_financial_components" in metric["quality_reasons"]
             current = report(ticker, year, code, basis, corp, month, CAPITAL | INCOME, verify_existing=verify_integrity)

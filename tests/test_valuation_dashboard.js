@@ -19,6 +19,10 @@ for (const [stamp, expected] of [
   assert.equal(api.requiredValuationPeriod(new Date(`${stamp}T00:00:00Z`)), expected);
 }
 const payload = JSON.parse(fs.readFileSync("data/valuation_metrics.json", "utf8"));
+assert.equal(api.requiredValuationPeriod(new Date("2026-11-29T00:00:00Z"), 12, {3:90,6:90,9:90,12:90}), "2026-06-30");
+assert.equal(api.requiredValuationPeriod(new Date("2026-11-29T00:00:00Z"), 12, {3:60,6:60,9:60,12:90}), "2026-06-30");
+assert.equal(api.requiredValuationPeriod(new Date("2026-11-30T00:00:00Z"), 12, {3:60,6:60,9:60,12:90}), "2026-09-30");
+assert.equal(api.applyValuationMetrics({code:"000002"}, {metrics:{"000002":{eligible:true,period_end:"2026-06-30",roe_pct:5,reporting_schedule:{3:90,6:90,9:90,12:90}}}}).valuationEligible,true);
 assert.equal(api.requiredValuationPeriod(new Date("2026-11-29T00:00:00Z"), 11), "2026-08-31");
 const novemberFiscal = api.applyValuationMetrics({ code: "000001" }, { metrics: {
   "000001": { eligible: true, period_end: "2026-08-31", fiscal_month: 11, roe_pct: 15 }

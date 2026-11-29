@@ -366,7 +366,9 @@ def parse_report(rows, basis, end, sources, report_code=None, fiscal_year=None):
 
 class RawReports:
     def __init__(self, data_dir):
+        from financial_engine.original_valuation import OriginalReportStore
         self.data_dir = Path(data_dir)
+        self.originals = OriginalReportStore(self.data_dir)
         self.cache = {}
         self.api_cache = {}
         self.period_metadata = read_json(self.data_dir / "valuation_report_periods.json").get("reports", {})
@@ -481,7 +483,7 @@ def build_metrics(panel, market, interim, store, as_of, corp_lookup=None):
         ticker = stock["code"]
         annual_year = default_annual_year
         financial_ticker = common_by_preferred.get(ticker, ticker)
-        if stock.get("security_type") in {"etf", "etn", "IF", "MF"}:
+        if stock.get("security_type") in {"etf", "etn", "IF", "MF", "PF"}:
             metrics[ticker] = {"eligible": False, "roe_pct": None, "roa_pct": None,
                 "quality_reasons": ["not_corporate_security"], "ticker": ticker, "financial_ticker": ticker}
             continue
@@ -679,6 +681,20 @@ def build_metrics(panel, market, interim, store, as_of, corp_lookup=None):
                 if historical["eligible"]:
                     clean_history.append({"period": e, "roe": historical["roe_pct"]})
             result["clean_roe_history"] = clean_history
+        if isinstance(store,RawReports):
+            original=store.originals.metric(financial_ticker,corp_code or (corp_lookup or {}).get(financial_ticker,{}).get('corp_code'),as_of,stock.get('security_type')=='RT')
+            if original and original.get('unsupported_currency'):
+                result={"eligible":False,"roe_pct":None,"roa_pct":None,"quality_reasons":["unsupported_currency"],
+                    "currencies":original['currencies'],"sources":original['sources']}
+            elif original and original.get('period_end','') >= (result.get('latest_available_period_end') or result.get('period_end') or ''):
+                result={**original,"share_count_as_of":market.get('crawled_at_utc')}
+                classes=[market_by_code[financial_ticker],*preferred_by_common[financial_ticker]]
+                shares=sum(s.get('listed_shares_exact') or (s.get('listed_shares') or 0)*1000 for s in classes)
+                if shares>0:
+                    equity=result.get('owners_equity');profit=result.get('owners_net_income')
+                    result.update(bps=equity/shares if equity is not None and equity>0 else None,
+                        eps=profit/shares if profit is not None else None,share_count_includes_preferred=len(classes)>1,
+                        share_count_basis='exact' if all(s.get('listed_shares_exact') for s in classes) else 'rounded_thousand')
         result["ticker"] = ticker
         result["financial_ticker"] = financial_ticker
         metrics[ticker] = result
