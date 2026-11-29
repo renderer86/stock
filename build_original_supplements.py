@@ -95,6 +95,18 @@ def main():
                         'reporting_corp_code':parents['parent_corp_code'],'facts':[]})
                     fact['source_ref']=f'valuation_original_parent_balances/{ticker}.json.gz';filing['facts'].append(fact)
                 counts['verified_parent_facts']+=len(extra)
+        bridge_path=Path(f'data/valuation_original_basis_adjustments/{ticker}.json.gz')
+        if bridge_path.exists():
+            from financial_engine.basis_adjustments import checked_revaluation_balances
+            bridge=json.loads(gzip.decompress(bridge_path.read_bytes()))
+            if bridge['corp_code']==payload['corp_code']:
+                extra,checks=checked_revaluation_balances(bridge,known['OFS'])
+                for fact in extra:
+                    receipt=fact.pop('receipt');doc=next(f for f in bridge['filings'] if f['receipt']==receipt)
+                    filing=supplements.setdefault(receipt,{'rcept_no':receipt,'receipt':receipt,'report_nm':doc['report_nm'],
+                        'dart_url':doc['dart_url'],'rcept_dt':receipt[:8],'xbrl_status':'000','archive_sha256':doc['archive_sha256'],'facts':[]})
+                    fact['source_ref']=f'valuation_original_basis_adjustments/{ticker}.json.gz';filing['facts'].append(fact)
+                counts['verified_basis_adjustment_facts']+=len(extra)
         write_gzip(Path('data/valuation_original_supplements')/f'{ticker}.json.gz',{'ticker':ticker,'corp_code':payload['corp_code'],
             'filings':[v for v in supplements.values() if v['facts']]})
     print(dict(counts))

@@ -272,6 +272,7 @@ def original_metric(payload,as_of,*,is_reit=False,preferred_basis=None,documents
     basis="CFS" if "CFS" in available else "OFS"
     combined={f['rcept_no']:{**f,'facts':list(f['facts'])} for f in filings}
     for f in (supplements or {}).get('filings',[]):
+        if f.get('rcept_dt',f['rcept_no'][:8])>as_of.strftime('%Y%m%d'):continue
         if f['rcept_no'] in combined:combined[f['rcept_no']]['facts'].extend(f['facts'])
         else:combined[f['rcept_no']]=f
     groups,conflicts=statement_groups(list(combined.values()),basis)
@@ -345,6 +346,7 @@ class OriginalReportStore:
         result=original_metric(payload,as_of,is_reit=is_reit,documents=documents,supplements=load('valuation_original_supplements'))
         if result:
             result['sources']=[f'{folder}/{ticker}.json.gz' for folder in ['valuation_original_facts','valuation_original_documents',
-                'valuation_original_supplements','valuation_original_prospectuses','valuation_original_external_audits','valuation_original_parent_balances'] if (self.data_dir/folder/f'{ticker}.json.gz').exists()]
+                'valuation_original_supplements','valuation_original_prospectuses','valuation_original_external_audits','valuation_original_parent_balances',
+                'valuation_original_basis_adjustments'] if (self.data_dir/folder/f'{ticker}.json.gz').exists()]
         self.cache[key]=result
         return result
