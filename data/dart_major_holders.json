@@ -5,7 +5,7 @@
   "min_roa": 7.0,
   "financial_roa_exempt": true,
   "count": 384,
-  "crawled_at_utc": "2026-12-02T04:58:51.630627+00:00",
+  "crawled_at_utc": "2026-12-03T09:22:28.912618+00:00",
   "stocks": [
     {
       "code": "0039P0",
@@ -15,10 +15,10 @@
       "corp_name": "매드업",
       "priority_snapshot": {
         "recommended_roe_base": 84.39,
-        "pbr": 4.3467,
+        "pbr": 4.84208,
         "estimated_n_base": 10,
-        "market_implied_n": 1.8,
-        "current_price": 9720
+        "market_implied_n": 2.0,
+        "current_price": 10600
       },
       "status": "000",
       "message": "정상",
@@ -97,7 +97,7 @@
       "corp_name": "영광",
       "priority_snapshot": {
         "recommended_roe_base": 65.42,
-        "pbr": 2.19654,
+        "pbr": 2.20936,
         "estimated_n_base": 8,
         "market_implied_n": 1.1,
         "current_price": 7030
@@ -139,10 +139,10 @@
       "corp_name": "씨어스",
       "priority_snapshot": {
         "recommended_roe_base": 60.27,
-        "pbr": 9.12235,
+        "pbr": 9.30852,
         "estimated_n_base": 8,
-        "market_implied_n": 4.6,
-        "current_price": 16640
+        "market_implied_n": 4.7,
+        "current_price": 17160
       },
       "status": "000",
       "message": "정상",
@@ -181,10 +181,10 @@
       "corp_name": "HD현대마린솔루션",
       "priority_snapshot": {
         "recommended_roe_base": 53.14,
-        "pbr": 9.63655,
+        "pbr": 9.65719,
         "estimated_n_base": 10,
         "market_implied_n": 7.8,
-        "current_price": 186300
+        "current_price": 191500
       },
       "status": "000",
       "message": "정상",
@@ -243,10 +243,10 @@
       "corp_name": "에이피알",
       "priority_snapshot": {
         "recommended_roe_base": 51.88,
-        "pbr": 18.4652,
+        "pbr": 18.437,
         "estimated_n_base": 10,
         "market_implied_n": 4.7,
-        "current_price": 327250
+        "current_price": 318000
       },
       "status": "000",
       "message": "정상",
@@ -271,11 +271,31 @@
             "ctr_stkrt": "-",
             "report_resn": "계열회사 등기임원 선임 및 사임에 따른 변동\n주식등의 보유비율이 1% 이상 변동\n주식매수선택권 행사에 의한 보유형태의 변경"
           }
+        },
+        {
+          "holder_name": "BlackRockFundAdvisors",
+          "report_date": "2026-12-03",
+          "ratio": 5.03,
+          "raw": {
+            "rcept_no": "20261203000458",
+            "rcept_dt": "2026-12-03",
+            "corp_code": "01190568",
+            "corp_name": "에이피알",
+            "report_tp": "약식",
+            "repror": "BlackRockFundAdvisors",
+            "stkqy": "1,882,455",
+            "stkqy_irds": "1,882,455",
+            "stkrt": "5.03",
+            "stkrt_irds": "5.03",
+            "ctr_stkqy": "-",
+            "ctr_stkrt": "-",
+            "report_resn": "신규보고의무 발생"
+          }
         }
       ],
       "top_holder_name": "김병훈",
       "top_holder_ratio": 34.89,
-      "latest_report_date": "2025-05-13"
+      "latest_report_date": "2026-12-03"
     },
     {
       "code": "481070",
@@ -285,10 +305,10 @@
       "corp_name": "에이유브랜즈",
       "priority_snapshot": {
         "recommended_roe_base": 49.4,
-        "pbr": 2.12016,
+        "pbr": 2.20962,
         "estimated_n_base": 10,
-        "market_implied_n": 4.6,
-        "current_price": 12570
+        "market_implied_n": 5.0,
+        "current_price": 12600
       },
       "status": "000",
       "message": "정상",
@@ -347,10 +367,10 @@
       "corp_name": "알트",
       "priority_snapshot": {
         "recommended_roe_base": 45.49,
-        "pbr": 0.73434,
+        "pbr": 0.71365,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 1372
+        "current_price": 1425
       },
       "status": "000",
       "message": "정상",
@@ -409,10 +429,10 @@
       "corp_name": "인카금융서비스",
       "priority_snapshot": {
         "recommended_roe_base": 40.29,
-        "pbr": 1.97437,
+        "pbr": 1.98561,
         "estimated_n_base": 10,
         "market_implied_n": 1.4,
-        "current_price": 10530
+        "current_price": 10560
       },
       "status": "000",
       "message": "정상",
@@ -511,10 +531,10 @@
       "corp_name": "달바글로벌",
       "priority_snapshot": {
         "recommended_roe_base": 39.4,
-        "pbr": 6.49624,
+        "pbr": 6.62108,
         "estimated_n_base": 10,
         "market_implied_n": 3.8,
-        "current_price": 142000
+        "current_price": 140900
       },
       "status": "000",
       "message": "정상",
@@ -613,10 +633,10 @@
       "corp_name": "제룡전기",
       "priority_snapshot": {
         "recommended_roe_base": 38.37,
-        "pbr": 2.41705,
+        "pbr": 2.46959,
         "estimated_n_base": 8,
-        "market_implied_n": 3.0,
-        "current_price": 39900
+        "market_implied_n": 3.1,
+        "current_price": 42600
       },
       "status": "000",
       "message": "정상",
@@ -695,10 +715,10 @@
       "corp_name": "실리콘투",
       "priority_snapshot": {
         "recommended_roe_base": 38.22,
-        "pbr": 3.00556,
+        "pbr": 3.12619,
         "estimated_n_base": 10,
-        "market_implied_n": 2.2,
-        "current_price": 30350
+        "market_implied_n": 2.3,
+        "current_price": 31750
       },
       "status": "000",
       "message": "정상",
@@ -737,10 +757,10 @@
       "corp_name": "대한조선",
       "priority_snapshot": {
         "recommended_roe_base": 37.48,
-        "pbr": 1.22827,
+        "pbr": 1.2406,
         "estimated_n_base": 10,
         "market_implied_n": 0.5,
-        "current_price": 40500
+        "current_price": 40600
       },
       "status": "000",
       "message": "정상",
@@ -819,10 +839,10 @@
       "corp_name": "레메디",
       "priority_snapshot": {
         "recommended_roe_base": 37.27,
-        "pbr": 6.06862,
+        "pbr": 6.10333,
         "estimated_n_base": 8,
         "market_implied_n": 3.3,
-        "current_price": 10640
+        "current_price": 10780
       },
       "status": "000",
       "message": "정상",
@@ -861,10 +881,10 @@
       "corp_name": "F&F",
       "priority_snapshot": {
         "recommended_roe_base": 36.81,
-        "pbr": 1.04417,
+        "pbr": 1.03527,
         "estimated_n_base": 10,
         "market_implied_n": 0.1,
-        "current_price": 57500
+        "current_price": 60800
       },
       "status": "000",
       "message": "정상",
@@ -943,10 +963,10 @@
       "corp_name": "아이스크림미디어",
       "priority_snapshot": {
         "recommended_roe_base": 36.69,
-        "pbr": 1.00007,
+        "pbr": 1.0067,
         "estimated_n_base": 10,
         "market_implied_n": 0.0,
-        "current_price": 16650
+        "current_price": 16730
       },
       "status": "000",
       "message": "정상",
@@ -985,10 +1005,10 @@
       "corp_name": "HPSP",
       "priority_snapshot": {
         "recommended_roe_base": 35.78,
-        "pbr": 10.3094,
+        "pbr": 10.8162,
         "estimated_n_base": 8,
-        "market_implied_n": 11.9,
-        "current_price": 44100
+        "market_implied_n": 12.2,
+        "current_price": 44950
       },
       "status": "000",
       "message": "정상",
@@ -1047,10 +1067,10 @@
       "corp_name": "한미반도체",
       "priority_snapshot": {
         "recommended_roe_base": 35.69,
-        "pbr": 21.0429,
+        "pbr": 21.4191,
         "estimated_n_base": 8,
-        "market_implied_n": 11.0,
-        "current_price": 177700
+        "market_implied_n": 11.1,
+        "current_price": 182700
       },
       "status": "000",
       "message": "정상",
@@ -1089,10 +1109,10 @@
       "corp_name": "액스비스",
       "priority_snapshot": {
         "recommended_roe_base": 35.41,
-        "pbr": 1.46557,
+        "pbr": 1.46726,
         "estimated_n_base": 8,
         "market_implied_n": 1.5,
-        "current_price": 8635
+        "current_price": 9130
       },
       "status": "000",
       "message": "정상",
@@ -1131,10 +1151,10 @@
       "corp_name": "감성코퍼레이션",
       "priority_snapshot": {
         "recommended_roe_base": 33.68,
-        "pbr": 2.3873,
+        "pbr": 2.31967,
         "estimated_n_base": 10,
-        "market_implied_n": 2.8,
-        "current_price": 3420
+        "market_implied_n": 2.6,
+        "current_price": 3435
       },
       "status": "000",
       "message": "정상",
@@ -1173,10 +1193,10 @@
       "corp_name": "이수페타시스",
       "priority_snapshot": {
         "recommended_roe_base": 33.25,
-        "pbr": 6.31741,
+        "pbr": 6.43874,
         "estimated_n_base": 10,
-        "market_implied_n": 6.9,
-        "current_price": 80600
+        "market_implied_n": 7.0,
+        "current_price": 85700
       },
       "status": "000",
       "message": "정상",
@@ -1275,10 +1295,10 @@
       "corp_name": "원텍",
       "priority_snapshot": {
         "recommended_roe_base": 33.14,
-        "pbr": 1.97075,
+        "pbr": 1.95204,
         "estimated_n_base": 10,
         "market_implied_n": 2.4,
-        "current_price": 3660
+        "current_price": 3835
       },
       "status": "000",
       "message": "정상",
@@ -1317,10 +1337,10 @@
       "corp_name": "다산솔루에타",
       "priority_snapshot": {
         "recommended_roe_base": 33.02,
-        "pbr": 0.33961,
+        "pbr": 0.35322,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 9120
+        "current_price": 9970
       },
       "status": "000",
       "message": "정상",
@@ -1359,10 +1379,10 @@
       "corp_name": "HD현대일렉트릭",
       "priority_snapshot": {
         "recommended_roe_base": 32.67,
-        "pbr": 7.49355,
+        "pbr": 7.6965,
         "estimated_n_base": 10,
-        "market_implied_n": 5.3,
-        "current_price": 492500
+        "market_implied_n": 5.4,
+        "current_price": 602000
       },
       "status": "000",
       "message": "정상",
@@ -1421,10 +1441,10 @@
       "corp_name": "브이티",
       "priority_snapshot": {
         "recommended_roe_base": 31.02,
-        "pbr": 1.59195,
+        "pbr": 1.61687,
         "estimated_n_base": 8,
-        "market_implied_n": 1.5,
-        "current_price": 12050
+        "market_implied_n": 1.6,
+        "current_price": 12540
       },
       "status": "000",
       "message": "정상",
@@ -1463,10 +1483,10 @@
       "corp_name": "아이패밀리에스씨",
       "priority_snapshot": {
         "recommended_roe_base": 30.36,
-        "pbr": 1.41166,
+        "pbr": 1.42414,
         "estimated_n_base": 10,
         "market_implied_n": 1.3,
-        "current_price": 9050
+        "current_price": 9160
       },
       "status": "000",
       "message": "정상",
@@ -1505,10 +1525,10 @@
       "corp_name": "삼양식품",
       "priority_snapshot": {
         "recommended_roe_base": 30.17,
-        "pbr": 6.24893,
+        "pbr": 6.15767,
         "estimated_n_base": 10,
         "market_implied_n": 5.2,
-        "current_price": 1273000
+        "current_price": 1259000
       },
       "status": "000",
       "message": "정상",
@@ -1567,10 +1587,10 @@
       "corp_name": "한국쉘석유",
       "priority_snapshot": {
         "recommended_roe_base": 30.06,
-        "pbr": 4.2136,
+        "pbr": 4.23322,
         "estimated_n_base": 10,
         "market_implied_n": 4.0,
-        "current_price": 437000
+        "current_price": 436000
       },
       "status": "000",
       "message": "정상",
@@ -1609,10 +1629,10 @@
       "corp_name": "클래시스",
       "priority_snapshot": {
         "recommended_roe_base": 30.0,
-        "pbr": 2.73446,
+        "pbr": 2.71089,
         "estimated_n_base": 10,
-        "market_implied_n": 3.7,
-        "current_price": 22950
+        "market_implied_n": 3.6,
+        "current_price": 23650
       },
       "status": "000",
       "message": "정상",
@@ -1671,10 +1691,10 @@
       "corp_name": "삼양컴텍",
       "priority_snapshot": {
         "recommended_roe_base": 29.87,
-        "pbr": 1.28672,
+        "pbr": 1.31542,
         "estimated_n_base": 8,
-        "market_implied_n": 0.9,
-        "current_price": 5550
+        "market_implied_n": 1.0,
+        "current_price": 5690
       },
       "status": "000",
       "message": "정상",
@@ -1713,10 +1733,10 @@
       "corp_name": "산일전기",
       "priority_snapshot": {
         "recommended_roe_base": 29.51,
-        "pbr": 5.61967,
+        "pbr": 6.15239,
         "estimated_n_base": 10,
-        "market_implied_n": 6.4,
-        "current_price": 141600
+        "market_implied_n": 6.9,
+        "current_price": 150000
       },
       "status": "000",
       "message": "정상",
@@ -1775,10 +1795,10 @@
       "corp_name": "엠에스바이오",
       "priority_snapshot": {
         "recommended_roe_base": 28.8,
-        "pbr": 4.25092,
+        "pbr": 4.04394,
         "estimated_n_base": 10,
-        "market_implied_n": 5.2,
-        "current_price": 5140
+        "market_implied_n": 5.0,
+        "current_price": 5190
       },
       "status": "000",
       "message": "정상",
@@ -1857,10 +1877,10 @@
       "corp_name": "엠디바이스",
       "priority_snapshot": {
         "recommended_roe_base": 28.73,
-        "pbr": 2.04233,
+        "pbr": 2.03537,
         "estimated_n_base": 10,
         "market_implied_n": 2.1,
-        "current_price": 8910
+        "current_price": 9090
       },
       "status": "000",
       "message": "정상",
@@ -1962,7 +1982,7 @@
         "pbr": 0.89632,
         "estimated_n_base": 10,
         "market_implied_n": 0.0,
-        "current_price": 4535
+        "current_price": 4590
       },
       "status": "000",
       "message": "정상",
@@ -2001,10 +2021,10 @@
       "corp_name": "KT밀리의서재",
       "priority_snapshot": {
         "recommended_roe_base": 27.51,
-        "pbr": 0.78097,
+        "pbr": 0.79213,
         "estimated_n_base": 10,
         "market_implied_n": 0.0,
-        "current_price": 8480
+        "current_price": 8630
       },
       "status": "000",
       "message": "정상",
@@ -2043,10 +2063,10 @@
       "corp_name": "이크레더블",
       "priority_snapshot": {
         "recommended_roe_base": 27.41,
-        "pbr": 3.76065,
+        "pbr": 3.70347,
         "estimated_n_base": 10,
-        "market_implied_n": 4.8,
-        "current_price": 13690
+        "market_implied_n": 4.7,
+        "current_price": 13670
       },
       "status": "000",
       "message": "정상",
@@ -2085,10 +2105,10 @@
       "corp_name": "SOOP",
       "priority_snapshot": {
         "recommended_roe_base": 27.21,
-        "pbr": 0.74508,
+        "pbr": 0.75409,
         "estimated_n_base": 10,
         "market_implied_n": 0.0,
-        "current_price": 33150
+        "current_price": 34500
       },
       "status": "000",
       "message": "정상",
@@ -2147,10 +2167,10 @@
       "corp_name": "아스테라시스",
       "priority_snapshot": {
         "recommended_roe_base": 26.91,
-        "pbr": 4.12635,
+        "pbr": 4.15609,
         "estimated_n_base": 10,
         "market_implied_n": 5.3,
-        "current_price": 4830
+        "current_price": 4915
       },
       "status": "000",
       "message": "정상",
@@ -2189,10 +2209,10 @@
       "corp_name": "와이즈플래닛컴퍼니",
       "priority_snapshot": {
         "recommended_roe_base": 26.84,
-        "pbr": 1.25435,
+        "pbr": 1.27047,
         "estimated_n_base": 10,
         "market_implied_n": 0.7,
-        "current_price": 5440
+        "current_price": 5730
       },
       "status": "000",
       "message": "정상",
@@ -2231,10 +2251,10 @@
       "corp_name": "고려신용정보",
       "priority_snapshot": {
         "recommended_roe_base": 26.68,
-        "pbr": 1.87127,
+        "pbr": 1.88221,
         "estimated_n_base": 10,
-        "market_implied_n": 2.4,
-        "current_price": 8570
+        "market_implied_n": 2.5,
+        "current_price": 8550
       },
       "status": "000",
       "message": "정상",
@@ -2273,10 +2293,10 @@
       "corp_name": "JYP Ent.",
       "priority_snapshot": {
         "recommended_roe_base": 26.66,
-        "pbr": 2.44134,
+        "pbr": 2.49858,
         "estimated_n_base": 10,
-        "market_implied_n": 2.8,
-        "current_price": 49700
+        "market_implied_n": 2.9,
+        "current_price": 49450
       },
       "status": "000",
       "message": "정상",
@@ -2315,10 +2335,10 @@
       "corp_name": "메리츠금융지주",
       "priority_snapshot": {
         "recommended_roe_base": 26.55,
-        "pbr": 1.89533,
+        "pbr": 1.93235,
         "estimated_n_base": 8,
-        "market_implied_n": 2.6,
-        "current_price": 135200
+        "market_implied_n": 2.7,
+        "current_price": 133600
       },
       "status": "000",
       "message": "정상",
@@ -2377,10 +2397,10 @@
       "corp_name": "이지바이오",
       "priority_snapshot": {
         "recommended_roe_base": 25.75,
-        "pbr": 1.36337,
+        "pbr": 1.33064,
         "estimated_n_base": 10,
         "market_implied_n": 0.8,
-        "current_price": 4660
+        "current_price": 4820
       },
       "status": "000",
       "message": "정상",
@@ -2419,10 +2439,10 @@
       "corp_name": "피스피스스튜디오",
       "priority_snapshot": {
         "recommended_roe_base": 25.47,
-        "pbr": 0.33637,
+        "pbr": 0.33,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 3905
+        "current_price": 3890
       },
       "status": "000",
       "message": "정상",
@@ -2461,10 +2481,10 @@
       "corp_name": "전진건설로봇",
       "priority_snapshot": {
         "recommended_roe_base": 25.38,
-        "pbr": 3.845,
+        "pbr": 3.87324,
         "estimated_n_base": 10,
         "market_implied_n": 7.4,
-        "current_price": 41150
+        "current_price": 42400
       },
       "status": "000",
       "message": "정상",
@@ -2503,10 +2523,10 @@
       "corp_name": "JW홀딩스",
       "priority_snapshot": {
         "recommended_roe_base": 24.4,
-        "pbr": 0.84577,
+        "pbr": 0.85269,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 3680
+        "current_price": 3720
       },
       "status": "000",
       "message": "정상",
@@ -2545,10 +2565,10 @@
       "corp_name": "티앤엘",
       "priority_snapshot": {
         "recommended_roe_base": 24.02,
-        "pbr": 1.95148,
+        "pbr": 1.97524,
         "estimated_n_base": 10,
         "market_implied_n": 3.1,
-        "current_price": 29000
+        "current_price": 29200
       },
       "status": "000",
       "message": "정상",
@@ -2587,10 +2607,10 @@
       "corp_name": "인텔리빅스",
       "priority_snapshot": {
         "recommended_roe_base": 23.91,
-        "pbr": 2.73816,
+        "pbr": 2.76245,
         "estimated_n_base": 10,
         "market_implied_n": 3.3,
-        "current_price": 8010
+        "current_price": 8450
       },
       "status": "000",
       "message": "정상",
@@ -2629,10 +2649,10 @@
       "corp_name": "HD현대마린엔진",
       "priority_snapshot": {
         "recommended_roe_base": 23.26,
-        "pbr": 2.06213,
+        "pbr": 2.1104,
         "estimated_n_base": 8,
         "market_implied_n": 1.5,
-        "current_price": 39400
+        "current_price": 40850
       },
       "status": "000",
       "message": "정상",
@@ -2691,10 +2711,10 @@
       "corp_name": "디티에스",
       "priority_snapshot": {
         "recommended_roe_base": 23.06,
-        "pbr": 1.14707,
+        "pbr": 1.1923,
         "estimated_n_base": 10,
-        "market_implied_n": 0.5,
-        "current_price": 9600
+        "market_implied_n": 0.6,
+        "current_price": 9880
       },
       "status": "000",
       "message": "정상",
@@ -2773,10 +2793,10 @@
       "corp_name": "코나아이",
       "priority_snapshot": {
         "recommended_roe_base": 22.86,
-        "pbr": 1.45029,
+        "pbr": 1.48167,
         "estimated_n_base": 10,
-        "market_implied_n": 0.9,
-        "current_price": 19470
+        "market_implied_n": 1.0,
+        "current_price": 25150
       },
       "status": "000",
       "message": "정상",
@@ -2835,10 +2855,10 @@
       "corp_name": "시프트업",
       "priority_snapshot": {
         "recommended_roe_base": 22.71,
-        "pbr": 1.6031,
+        "pbr": 1.66315,
         "estimated_n_base": 10,
-        "market_implied_n": 1.8,
-        "current_price": 27300
+        "market_implied_n": 1.9,
+        "current_price": 28400
       },
       "status": "000",
       "message": "정상",
@@ -2897,10 +2917,10 @@
       "corp_name": "한국화장품제조",
       "priority_snapshot": {
         "recommended_roe_base": 22.65,
-        "pbr": 1.84717,
+        "pbr": 1.99704,
         "estimated_n_base": 8,
-        "market_implied_n": 1.7,
-        "current_price": 14690
+        "market_implied_n": 2.0,
+        "current_price": 15030
       },
       "status": "000",
       "message": "정상",
@@ -2939,10 +2959,10 @@
       "corp_name": "백산",
       "priority_snapshot": {
         "recommended_roe_base": 22.35,
-        "pbr": 0.70412,
+        "pbr": 0.67955,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 8900
+        "current_price": 8970
       },
       "status": "000",
       "message": "정상",
@@ -3001,10 +3021,10 @@
       "corp_name": "파크시스템스",
       "priority_snapshot": {
         "recommended_roe_base": 21.98,
-        "pbr": 4.0769,
+        "pbr": 3.98242,
         "estimated_n_base": 10,
-        "market_implied_n": 10.7,
-        "current_price": 197500
+        "market_implied_n": 10.4,
+        "current_price": 198900
       },
       "status": "000",
       "message": "정상",
@@ -3063,10 +3083,10 @@
       "corp_name": "리노공업",
       "priority_snapshot": {
         "recommended_roe_base": 21.97,
-        "pbr": 5.05101,
+        "pbr": 5.08899,
         "estimated_n_base": 10,
-        "market_implied_n": 8.3,
-        "current_price": 54500
+        "market_implied_n": 8.4,
+        "current_price": 56200
       },
       "status": "000",
       "message": "정상",
@@ -3145,10 +3165,10 @@
       "corp_name": "월덱스",
       "priority_snapshot": {
         "recommended_roe_base": 21.7,
-        "pbr": 1.1033,
+        "pbr": 1.15668,
         "estimated_n_base": 8,
-        "market_implied_n": 0.8,
-        "current_price": 26550
+        "market_implied_n": 1.1,
+        "current_price": 26200
       },
       "status": "000",
       "message": "정상",
@@ -3207,10 +3227,10 @@
       "corp_name": "한라IMS",
       "priority_snapshot": {
         "recommended_roe_base": 21.44,
-        "pbr": 1.00665,
+        "pbr": 1.01729,
         "estimated_n_base": 8,
-        "market_implied_n": 0.0,
-        "current_price": 12540
+        "market_implied_n": 0.1,
+        "current_price": 12820
       },
       "status": "000",
       "message": "정상",
@@ -3269,10 +3289,10 @@
       "corp_name": "토탈소프트",
       "priority_snapshot": {
         "recommended_roe_base": 21.27,
-        "pbr": 1.31261,
+        "pbr": 1.29178,
         "estimated_n_base": 10,
-        "market_implied_n": 0.8,
-        "current_price": 6180
+        "market_implied_n": 0.7,
+        "current_price": 6410
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -3287,10 +3307,10 @@
       "corp_name": "오파스넷",
       "priority_snapshot": {
         "recommended_roe_base": 21.26,
-        "pbr": 1.43471,
+        "pbr": 1.43278,
         "estimated_n_base": 10,
         "market_implied_n": 1.4,
-        "current_price": 7410
+        "current_price": 7610
       },
       "status": "000",
       "message": "정상",
@@ -3329,10 +3349,10 @@
       "corp_name": "지엔씨에너지",
       "priority_snapshot": {
         "recommended_roe_base": 21.18,
-        "pbr": 2.23151,
+        "pbr": 2.24202,
         "estimated_n_base": 8,
         "market_implied_n": 3.7,
-        "current_price": 32400
+        "current_price": 34300
       },
       "status": "000",
       "message": "정상",
@@ -3374,7 +3394,7 @@
         "pbr": 0.29573,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 4165
+        "current_price": 4230
       },
       "status": "000",
       "message": "정상",
@@ -3413,10 +3433,10 @@
       "corp_name": "매커스",
       "priority_snapshot": {
         "recommended_roe_base": 21.03,
-        "pbr": 1.83759,
+        "pbr": 1.85885,
         "estimated_n_base": 10,
         "market_implied_n": 3.0,
-        "current_price": 30400
+        "current_price": 30200
       },
       "status": "000",
       "message": "정상",
@@ -3475,10 +3495,10 @@
       "corp_name": "퓨릿",
       "priority_snapshot": {
         "recommended_roe_base": 20.96,
-        "pbr": 1.05744,
+        "pbr": 1.036,
         "estimated_n_base": 10,
-        "market_implied_n": 0.3,
-        "current_price": 7320
+        "market_implied_n": 0.2,
+        "current_price": 7500
       },
       "status": "000",
       "message": "정상",
@@ -3537,10 +3557,10 @@
       "corp_name": "삐아",
       "priority_snapshot": {
         "recommended_roe_base": 20.93,
-        "pbr": 1.72065,
+        "pbr": 1.7756,
         "estimated_n_base": 6,
-        "market_implied_n": 6.5,
-        "current_price": 8300
+        "market_implied_n": 6.9,
+        "current_price": 8290
       },
       "status": "000",
       "message": "정상",
@@ -3579,10 +3599,10 @@
       "corp_name": "나무가",
       "priority_snapshot": {
         "recommended_roe_base": 20.83,
-        "pbr": 1.55193,
+        "pbr": 1.52544,
         "estimated_n_base": 8,
-        "market_implied_n": 3.0,
-        "current_price": 18610
+        "market_implied_n": 2.8,
+        "current_price": 19070
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -3597,10 +3617,10 @@
       "corp_name": "옵토닉스",
       "priority_snapshot": {
         "recommended_roe_base": 20.72,
-        "pbr": 4.2088,
+        "pbr": 3.77748,
         "estimated_n_base": 10,
-        "market_implied_n": 8.1,
-        "current_price": 8680
+        "market_implied_n": 7.3,
+        "current_price": 8750
       },
       "status": "000",
       "message": "정상",
@@ -3659,10 +3679,10 @@
       "corp_name": "케이엔제이",
       "priority_snapshot": {
         "recommended_roe_base": 20.64,
-        "pbr": 1.67019,
+        "pbr": 1.67741,
         "estimated_n_base": 8,
         "market_implied_n": 1.4,
-        "current_price": 23850
+        "current_price": 24200
       },
       "status": "000",
       "message": "정상",
@@ -3721,10 +3741,10 @@
       "corp_name": "DB하이텍",
       "priority_snapshot": {
         "recommended_roe_base": 20.3,
-        "pbr": 1.31589,
+        "pbr": 1.34196,
         "estimated_n_base": 8,
-        "market_implied_n": 2.3,
-        "current_price": 77600
+        "market_implied_n": 2.5,
+        "current_price": 81200
       },
       "status": "000",
       "message": "정상",
@@ -3823,10 +3843,10 @@
       "corp_name": "한국기업평가",
       "priority_snapshot": {
         "recommended_roe_base": 19.91,
-        "pbr": 3.71198,
+        "pbr": 3.71954,
         "estimated_n_base": 10,
-        "market_implied_n": 7.3,
-        "current_price": 98200
+        "market_implied_n": 7.4,
+        "current_price": 98400
       },
       "status": "000",
       "message": "정상",
@@ -3865,10 +3885,10 @@
       "corp_name": "미래반도체",
       "priority_snapshot": {
         "recommended_roe_base": 19.83,
-        "pbr": 1.13014,
+        "pbr": 1.12752,
         "estimated_n_base": 6,
-        "market_implied_n": 0.8,
-        "current_price": 12970
+        "market_implied_n": 0.7,
+        "current_price": 13420
       },
       "status": "000",
       "message": "정상",
@@ -3907,10 +3927,10 @@
       "corp_name": "GST",
       "priority_snapshot": {
         "recommended_roe_base": 19.82,
-        "pbr": 2.4128,
+        "pbr": 2.48704,
         "estimated_n_base": 10,
-        "market_implied_n": 6.0,
-        "current_price": 47750
+        "market_implied_n": 6.3,
+        "current_price": 48700
       },
       "status": "000",
       "message": "정상",
@@ -3969,10 +3989,10 @@
       "corp_name": "한텍",
       "priority_snapshot": {
         "recommended_roe_base": 19.67,
-        "pbr": 0.9726,
+        "pbr": 0.96677,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 15030
+        "current_price": 15700
       },
       "status": "000",
       "message": "정상",
@@ -4031,10 +4051,10 @@
       "corp_name": "코웨이",
       "priority_snapshot": {
         "recommended_roe_base": 19.57,
-        "pbr": 1.85782,
+        "pbr": 1.85214,
         "estimated_n_base": 10,
         "market_implied_n": 3.3,
-        "current_price": 96500
+        "current_price": 98300
       },
       "status": "000",
       "message": "정상",
@@ -4113,10 +4133,10 @@
       "corp_name": "HB솔루션",
       "priority_snapshot": {
         "recommended_roe_base": 19.5,
-        "pbr": 0.37274,
+        "pbr": 0.37248,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1452
+        "current_price": 1478
       },
       "status": "000",
       "message": "정상",
@@ -4155,10 +4175,10 @@
       "corp_name": "파마리서치",
       "priority_snapshot": {
         "recommended_roe_base": 19.5,
-        "pbr": 3.96086,
+        "pbr": 3.99053,
         "estimated_n_base": 10,
-        "market_implied_n": 5.3,
-        "current_price": 266000
+        "market_implied_n": 5.4,
+        "current_price": 272500
       },
       "status": "000",
       "message": "정상",
@@ -4217,10 +4237,10 @@
       "corp_name": "기도산업",
       "priority_snapshot": {
         "recommended_roe_base": 19.44,
-        "pbr": 0.36125,
+        "pbr": 0.36796,
         "estimated_n_base": 10,
         "market_implied_n": 0.0,
-        "current_price": 11400
+        "current_price": 11990
       },
       "status": "000",
       "message": "정상",
@@ -4259,10 +4279,10 @@
       "corp_name": "듀켐바이오",
       "priority_snapshot": {
         "recommended_roe_base": 19.36,
-        "pbr": 3.19824,
+        "pbr": 3.28367,
         "estimated_n_base": 6,
-        "market_implied_n": 11.1,
-        "current_price": 6150
+        "market_implied_n": 11.4,
+        "current_price": 6140
       },
       "status": "000",
       "message": "정상",
@@ -4321,10 +4341,10 @@
       "corp_name": "사람인",
       "priority_snapshot": {
         "recommended_roe_base": 19.34,
-        "pbr": 0.62574,
+        "pbr": 0.62724,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 16760
+        "current_price": 16750
       },
       "status": "000",
       "message": "정상",
@@ -4403,10 +4423,10 @@
       "corp_name": "아로마티카",
       "priority_snapshot": {
         "recommended_roe_base": 19.32,
-        "pbr": 2.24372,
+        "pbr": 2.31834,
         "estimated_n_base": 4,
-        "market_implied_n": 6.1,
-        "current_price": 8720
+        "market_implied_n": 6.4,
+        "current_price": 9180
       },
       "status": "000",
       "message": "정상",
@@ -4465,10 +4485,10 @@
       "corp_name": "아이비김영",
       "priority_snapshot": {
         "recommended_roe_base": 19.31,
-        "pbr": 1.5425,
+        "pbr": 1.58647,
         "estimated_n_base": 8,
-        "market_implied_n": 1.1,
-        "current_price": 2310
+        "market_implied_n": 1.2,
+        "current_price": 2350
       },
       "status": "000",
       "message": "정상",
@@ -4507,10 +4527,10 @@
       "corp_name": "효성 ITX",
       "priority_snapshot": {
         "recommended_roe_base": 19.25,
-        "pbr": 1.75132,
+        "pbr": 1.76073,
         "estimated_n_base": 10,
         "market_implied_n": 2.4,
-        "current_price": 11170
+        "current_price": 11230
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -4525,10 +4545,10 @@
       "corp_name": "진양제약",
       "priority_snapshot": {
         "recommended_roe_base": 19.12,
-        "pbr": 0.30721,
+        "pbr": 0.30375,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 3510
+        "current_price": 3580
       },
       "status": "000",
       "message": "정상",
@@ -4587,10 +4607,10 @@
       "corp_name": "메가스터디교육",
       "priority_snapshot": {
         "recommended_roe_base": 19.09,
-        "pbr": 0.77265,
+        "pbr": 0.79086,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 40950
+        "current_price": 40500
       },
       "status": "000",
       "message": "정상",
@@ -4629,10 +4649,10 @@
       "corp_name": "에스앤디",
       "priority_snapshot": {
         "recommended_roe_base": 19.02,
-        "pbr": 1.51386,
+        "pbr": 1.47587,
         "estimated_n_base": 8,
-        "market_implied_n": 1.3,
-        "current_price": 50300
+        "market_implied_n": 1.2,
+        "current_price": 51400
       },
       "status": "000",
       "message": "정상",
@@ -4671,10 +4691,10 @@
       "corp_name": "현대로템",
       "priority_snapshot": {
         "recommended_roe_base": 19.01,
-        "pbr": 2.05926,
+        "pbr": 2.08367,
         "estimated_n_base": 6,
         "market_implied_n": 2.1,
-        "current_price": 67800
+        "current_price": 75700
       },
       "status": "000",
       "message": "정상",
@@ -4753,10 +4773,10 @@
       "corp_name": "아이티센엔텍",
       "priority_snapshot": {
         "recommended_roe_base": 18.88,
-        "pbr": 0.63059,
+        "pbr": 0.67173,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 6450
+        "current_price": 6660
       },
       "status": "000",
       "message": "정상",
@@ -4795,10 +4815,10 @@
       "corp_name": "코츠테크놀로지",
       "priority_snapshot": {
         "recommended_roe_base": 18.87,
-        "pbr": 0.69997,
+        "pbr": 0.71731,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 9040
+        "current_price": 9540
       },
       "status": "000",
       "message": "정상",
@@ -4857,10 +4877,10 @@
       "corp_name": "DB손해보험",
       "priority_snapshot": {
         "recommended_roe_base": 18.56,
-        "pbr": 0.71191,
+        "pbr": 0.7028,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 160600
+        "current_price": 161300
       },
       "status": "000",
       "message": "정상",
@@ -4939,10 +4959,10 @@
       "corp_name": "엠게임",
       "priority_snapshot": {
         "recommended_roe_base": 18.44,
-        "pbr": 0.56485,
+        "pbr": 0.56621,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 4140
+        "current_price": 4195
       },
       "status": "000",
       "message": "정상",
@@ -4981,10 +5001,10 @@
       "corp_name": "피에스케이홀딩스",
       "priority_snapshot": {
         "recommended_roe_base": 18.33,
-        "pbr": 5.67722,
+        "pbr": 5.72316,
         "estimated_n_base": 8,
         "market_implied_n": 11.2,
-        "current_price": 151400
+        "current_price": 150800
       },
       "status": "000",
       "message": "정상",
@@ -5023,10 +5043,10 @@
       "corp_name": "코미코",
       "priority_snapshot": {
         "recommended_roe_base": 18.21,
-        "pbr": 3.16417,
+        "pbr": 3.25674,
         "estimated_n_base": 8,
-        "market_implied_n": 7.0,
-        "current_price": 17970
+        "market_implied_n": 7.2,
+        "current_price": 18270
       },
       "status": "000",
       "message": "정상",
@@ -5085,10 +5105,10 @@
       "corp_name": "아이지넷",
       "priority_snapshot": {
         "recommended_roe_base": 18.02,
-        "pbr": 0.92474,
+        "pbr": 0.91726,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 1222
+        "current_price": 1245
       },
       "status": "000",
       "message": "정상",
@@ -5187,10 +5207,10 @@
       "corp_name": "피에스케이",
       "priority_snapshot": {
         "recommended_roe_base": 18.01,
-        "pbr": 3.94452,
+        "pbr": 4.09762,
         "estimated_n_base": 8,
-        "market_implied_n": 11.7,
-        "current_price": 92300
+        "market_implied_n": 12.1,
+        "current_price": 93000
       },
       "status": "000",
       "message": "정상",
@@ -5289,10 +5309,10 @@
       "corp_name": "LG씨엔에스",
       "priority_snapshot": {
         "recommended_roe_base": 17.98,
-        "pbr": 2.43953,
+        "pbr": 2.41389,
         "estimated_n_base": 10,
-        "market_implied_n": 5.5,
-        "current_price": 75800
+        "market_implied_n": 5.4,
+        "current_price": 91700
       },
       "status": "000",
       "message": "정상",
@@ -5351,10 +5371,10 @@
       "corp_name": "NHN KCP",
       "priority_snapshot": {
         "recommended_roe_base": 17.79,
-        "pbr": 1.40501,
+        "pbr": 1.41781,
         "estimated_n_base": 10,
-        "market_implied_n": 1.9,
-        "current_price": 12170
+        "market_implied_n": 2.0,
+        "current_price": 12430
       },
       "status": "000",
       "message": "정상",
@@ -5393,10 +5413,10 @@
       "corp_name": "마이크로컨텍솔",
       "priority_snapshot": {
         "recommended_roe_base": 17.66,
-        "pbr": 2.6148,
+        "pbr": 2.63482,
         "estimated_n_base": 10,
         "market_implied_n": 4.1,
-        "current_price": 33300
+        "current_price": 33700
       },
       "status": "000",
       "message": "정상",
@@ -5435,10 +5455,10 @@
       "corp_name": "동성화인텍",
       "priority_snapshot": {
         "recommended_roe_base": 17.43,
-        "pbr": 1.20915,
+        "pbr": 1.19654,
         "estimated_n_base": 8,
         "market_implied_n": 0.6,
-        "current_price": 12370
+        "current_price": 12680
       },
       "status": "000",
       "message": "정상",
@@ -5456,10 +5476,10 @@
       "corp_name": "메쎄이상",
       "priority_snapshot": {
         "recommended_roe_base": 17.34,
-        "pbr": 1.30144,
+        "pbr": 1.31105,
         "estimated_n_base": 8,
-        "market_implied_n": 1.0,
-        "current_price": 2730
+        "market_implied_n": 1.1,
+        "current_price": 2745
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -5474,10 +5494,10 @@
       "corp_name": "아이디피",
       "priority_snapshot": {
         "recommended_roe_base": 17.33,
-        "pbr": 0.73403,
+        "pbr": 0.74975,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 4770
+        "current_price": 4765
       },
       "status": "000",
       "message": "정상",
@@ -5516,10 +5536,10 @@
       "corp_name": "엠아이텍",
       "priority_snapshot": {
         "recommended_roe_base": 17.32,
-        "pbr": 1.01783,
+        "pbr": 1.01145,
         "estimated_n_base": 10,
         "market_implied_n": 0.1,
-        "current_price": 3955
+        "current_price": 4025
       },
       "status": "000",
       "message": "정상",
@@ -5558,10 +5578,10 @@
       "corp_name": "NICE평가정보",
       "priority_snapshot": {
         "recommended_roe_base": 17.31,
-        "pbr": 1.99199,
+        "pbr": 2.01772,
         "estimated_n_base": 10,
-        "market_implied_n": 3.9,
-        "current_price": 17230
+        "market_implied_n": 4.0,
+        "current_price": 16900
       },
       "status": "000",
       "message": "정상",
@@ -5640,10 +5660,10 @@
       "corp_name": "휴메딕스",
       "priority_snapshot": {
         "recommended_roe_base": 17.21,
-        "pbr": 0.86002,
+        "pbr": 0.87251,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 24350
+        "current_price": 24300
       },
       "status": "000",
       "message": "정상",
@@ -5682,10 +5702,10 @@
       "corp_name": "비츠로셀",
       "priority_snapshot": {
         "recommended_roe_base": 17.21,
-        "pbr": 2.8864,
+        "pbr": 2.89887,
         "estimated_n_base": 10,
-        "market_implied_n": 6.2,
-        "current_price": 23300
+        "market_implied_n": 6.3,
+        "current_price": 23350
       },
       "status": "000",
       "message": "정상",
@@ -5724,10 +5744,10 @@
       "corp_name": "영원무역",
       "priority_snapshot": {
         "recommended_roe_base": 17.2,
-        "pbr": 0.72612,
+        "pbr": 0.71893,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 69200
+        "current_price": 70100
       },
       "status": "000",
       "message": "정상",
@@ -5766,10 +5786,10 @@
       "corp_name": "에스엠",
       "priority_snapshot": {
         "recommended_roe_base": 17.2,
-        "pbr": 2.13994,
+        "pbr": 2.19343,
         "estimated_n_base": 6,
         "market_implied_n": 1.6,
-        "current_price": 97200
+        "current_price": 96900
       },
       "status": "000",
       "message": "정상",
@@ -5828,10 +5848,10 @@
       "corp_name": "JW중외제약",
       "priority_snapshot": {
         "recommended_roe_base": 17.14,
-        "pbr": 1.36718,
+        "pbr": 1.38716,
         "estimated_n_base": 8,
         "market_implied_n": 1.6,
-        "current_price": 24050
+        "current_price": 24350
       },
       "status": "000",
       "message": "정상",
@@ -5870,10 +5890,10 @@
       "corp_name": "JW생명과학",
       "priority_snapshot": {
         "recommended_roe_base": 16.96,
-        "pbr": 0.70968,
+        "pbr": 0.71298,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 10740
+        "current_price": 10920
       },
       "status": "000",
       "message": "정상",
@@ -5912,10 +5932,10 @@
       "corp_name": "현대엘리베이터",
       "priority_snapshot": {
         "recommended_roe_base": 16.89,
-        "pbr": 2.33273,
+        "pbr": 2.34709,
         "estimated_n_base": 2,
         "market_implied_n": 4.2,
-        "current_price": 65000
+        "current_price": 67200
       },
       "status": "000",
       "message": "정상",
@@ -5974,10 +5994,10 @@
       "corp_name": "성호전자",
       "priority_snapshot": {
         "recommended_roe_base": 16.82,
-        "pbr": 4.46674,
+        "pbr": 3.4082,
         "estimated_n_base": 6,
-        "market_implied_n": 3.2,
-        "current_price": 26400
+        "market_implied_n": 2.5,
+        "current_price": 22950
       },
       "status": "000",
       "message": "정상",
@@ -6036,10 +6056,10 @@
       "corp_name": "티씨케이",
       "priority_snapshot": {
         "recommended_roe_base": 16.79,
-        "pbr": 3.51738,
+        "pbr": 3.56215,
         "estimated_n_base": 8,
-        "market_implied_n": 13.3,
-        "current_price": 185000
+        "market_implied_n": 13.5,
+        "current_price": 187300
       },
       "status": "000",
       "message": "정상",
@@ -6118,10 +6138,10 @@
       "corp_name": "서호전기",
       "priority_snapshot": {
         "recommended_roe_base": 16.77,
-        "pbr": 2.22567,
+        "pbr": 2.24157,
         "estimated_n_base": 8,
-        "market_implied_n": 3.0,
-        "current_price": 42300
+        "market_implied_n": 3.1,
+        "current_price": 42850
       },
       "status": "000",
       "message": "정상",
@@ -6180,10 +6200,10 @@
       "corp_name": "기아",
       "priority_snapshot": {
         "recommended_roe_base": 16.75,
-        "pbr": 0.61602,
+        "pbr": 0.6129,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 97400
+        "current_price": 98700
       },
       "status": "000",
       "message": "정상",
@@ -6222,10 +6242,10 @@
       "corp_name": "영원무역홀딩스",
       "priority_snapshot": {
         "recommended_roe_base": 16.71,
-        "pbr": 0.6263,
+        "pbr": 0.6282,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 164900
+        "current_price": 159600
       },
       "status": "000",
       "message": "정상",
@@ -6304,10 +6324,10 @@
       "corp_name": "에스텍",
       "priority_snapshot": {
         "recommended_roe_base": 16.64,
-        "pbr": 0.86959,
+        "pbr": 0.89005,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 26200
+        "current_price": 25900
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -6322,10 +6342,10 @@
       "corp_name": "레뷰코퍼레이션",
       "priority_snapshot": {
         "recommended_roe_base": 16.59,
-        "pbr": 1.06163,
+        "pbr": 1.06271,
         "estimated_n_base": 6,
         "market_implied_n": 0.5,
-        "current_price": 5020
+        "current_price": 5010
       },
       "status": "000",
       "message": "정상",
@@ -6384,7 +6404,7 @@
       "corp_name": "DMS",
       "priority_snapshot": {
         "recommended_roe_base": 16.48,
-        "pbr": 0.33588,
+        "pbr": 0.33535,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
         "current_price": 6250
@@ -6446,10 +6466,10 @@
       "corp_name": "티디에스팜",
       "priority_snapshot": {
         "recommended_roe_base": 16.35,
-        "pbr": 0.42666,
+        "pbr": 0.4568,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 3750
+        "current_price": 4175
       },
       "status": "000",
       "message": "정상",
@@ -6488,10 +6508,10 @@
       "corp_name": "KG모빌리티플랫폼",
       "priority_snapshot": {
         "recommended_roe_base": 16.29,
-        "pbr": 1.21035,
+        "pbr": 1.20331,
         "estimated_n_base": 6,
-        "market_implied_n": 0.7,
-        "current_price": 5160
+        "market_implied_n": 0.6,
+        "current_price": 5210
       },
       "status": "000",
       "message": "정상",
@@ -6550,10 +6570,10 @@
       "corp_name": "삼영",
       "priority_snapshot": {
         "recommended_roe_base": 16.23,
-        "pbr": 1.29391,
+        "pbr": 1.28855,
         "estimated_n_base": 6,
-        "market_implied_n": 1.4,
-        "current_price": 3630
+        "market_implied_n": 1.3,
+        "current_price": 3750
       },
       "status": "000",
       "message": "정상",
@@ -6592,10 +6612,10 @@
       "corp_name": "현대글로비스",
       "priority_snapshot": {
         "recommended_roe_base": 16.17,
-        "pbr": 1.39177,
+        "pbr": 1.41219,
         "estimated_n_base": 8,
-        "market_implied_n": 1.6,
-        "current_price": 206500
+        "market_implied_n": 1.7,
+        "current_price": 210000
       },
       "status": "000",
       "message": "정상",
@@ -6654,10 +6674,10 @@
       "corp_name": "한선엔지니어링",
       "priority_snapshot": {
         "recommended_roe_base": 16.13,
-        "pbr": 2.2487,
+        "pbr": 2.21869,
         "estimated_n_base": 6,
-        "market_implied_n": 6.8,
-        "current_price": 11430
+        "market_implied_n": 6.7,
+        "current_price": 11900
       },
       "status": "000",
       "message": "정상",
@@ -6696,10 +6716,10 @@
       "corp_name": "폴레드",
       "priority_snapshot": {
         "recommended_roe_base": 16.12,
-        "pbr": 1.19867,
+        "pbr": 1.18673,
         "estimated_n_base": 6,
         "market_implied_n": 0.5,
-        "current_price": 2480
+        "current_price": 2505
       },
       "status": "000",
       "message": "정상",
@@ -6778,10 +6798,10 @@
       "corp_name": "대신정보통신",
       "priority_snapshot": {
         "recommended_roe_base": 16.11,
-        "pbr": 0.55954,
+        "pbr": 0.5619,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 3580
+        "current_price": 3600
       },
       "status": "000",
       "message": "정상",
@@ -6820,10 +6840,10 @@
       "corp_name": "멀티캠퍼스",
       "priority_snapshot": {
         "recommended_roe_base": 16.0,
-        "pbr": 0.69941,
+        "pbr": 0.69064,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 27350
+        "current_price": 28150
       },
       "status": "000",
       "message": "정상",
@@ -6862,10 +6882,10 @@
       "corp_name": "우진엔텍",
       "priority_snapshot": {
         "recommended_roe_base": 15.99,
-        "pbr": 1.19452,
+        "pbr": 1.22098,
         "estimated_n_base": 6,
-        "market_implied_n": 1.8,
-        "current_price": 7010
+        "market_implied_n": 2.1,
+        "current_price": 7530
       },
       "status": "000",
       "message": "정상",
@@ -6904,10 +6924,10 @@
       "corp_name": "일지테크",
       "priority_snapshot": {
         "recommended_roe_base": 15.92,
-        "pbr": 0.29132,
+        "pbr": 0.27962,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 4340
+        "current_price": 4350
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -6922,10 +6942,10 @@
       "corp_name": "오리엔탈정공",
       "priority_snapshot": {
         "recommended_roe_base": 15.89,
-        "pbr": 1.08026,
+        "pbr": 1.09935,
         "estimated_n_base": 4,
-        "market_implied_n": 0.4,
-        "current_price": 3495
+        "market_implied_n": 0.5,
+        "current_price": 3590
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -6940,10 +6960,10 @@
       "corp_name": "원바이오젠",
       "priority_snapshot": {
         "recommended_roe_base": 15.88,
-        "pbr": 0.90813,
+        "pbr": 0.90524,
         "estimated_n_base": 10,
         "market_implied_n": 0.0,
-        "current_price": 6290
+        "current_price": 6390
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -6958,10 +6978,10 @@
       "corp_name": "미원상사",
       "priority_snapshot": {
         "recommended_roe_base": 15.81,
-        "pbr": 1.29878,
+        "pbr": 1.30695,
         "estimated_n_base": 6,
-        "market_implied_n": 2.9,
-        "current_price": 125900
+        "market_implied_n": 3.0,
+        "current_price": 129700
       },
       "status": "000",
       "message": "정상",
@@ -7000,10 +7020,10 @@
       "corp_name": "SK하이닉스",
       "priority_snapshot": {
         "recommended_roe_base": 15.79,
-        "pbr": 2.90439,
+        "pbr": 2.97585,
         "estimated_n_base": 6,
-        "market_implied_n": 2.2,
-        "current_price": 1300000
+        "market_implied_n": 2.3,
+        "current_price": 1339000
       },
       "status": "000",
       "message": "정상",
@@ -7062,10 +7082,10 @@
       "corp_name": "노머스",
       "priority_snapshot": {
         "recommended_roe_base": 15.73,
-        "pbr": 1.08928,
+        "pbr": 1.12465,
         "estimated_n_base": 10,
-        "market_implied_n": 0.5,
-        "current_price": 12560
+        "market_implied_n": 0.6,
+        "current_price": 13110
       },
       "status": "000",
       "message": "정상",
@@ -7124,10 +7144,10 @@
       "corp_name": "코리아에프티",
       "priority_snapshot": {
         "recommended_roe_base": 15.68,
-        "pbr": 0.50185,
+        "pbr": 0.50285,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 5060
+        "current_price": 5080
       },
       "status": "000",
       "message": "정상",
@@ -7166,10 +7186,10 @@
       "corp_name": "영화테크",
       "priority_snapshot": {
         "recommended_roe_base": 15.57,
-        "pbr": 0.60964,
+        "pbr": 0.61067,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 5880
+        "current_price": 6190
       },
       "status": "000",
       "message": "정상",
@@ -7187,10 +7207,10 @@
       "corp_name": "한솔케미칼",
       "priority_snapshot": {
         "recommended_roe_base": 15.57,
-        "pbr": 1.89411,
+        "pbr": 1.8404,
         "estimated_n_base": 8,
-        "market_implied_n": 4.9,
-        "current_price": 201000
+        "market_implied_n": 4.6,
+        "current_price": 199200
       },
       "status": "000",
       "message": "정상",
@@ -7312,7 +7332,7 @@
         "pbr": 3.63425,
         "estimated_n_base": 6,
         "market_implied_n": 3.3,
-        "current_price": 9240
+        "current_price": 9690
       },
       "status": "000",
       "message": "정상",
@@ -7351,10 +7371,10 @@
       "corp_name": "지니언스",
       "priority_snapshot": {
         "recommended_roe_base": 15.42,
-        "pbr": 6.11184,
+        "pbr": 6.041,
         "estimated_n_base": 6,
-        "market_implied_n": 26.9,
-        "current_price": 46850
+        "market_implied_n": 26.6,
+        "current_price": 50500
       },
       "status": "000",
       "message": "정상",
@@ -7393,10 +7413,10 @@
       "corp_name": "서희건설",
       "priority_snapshot": {
         "recommended_roe_base": 15.35,
-        "pbr": 0.30339,
+        "pbr": 0.30023,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 1808
+        "current_price": 1843
       },
       "status": "000",
       "message": "정상",
@@ -7435,10 +7455,10 @@
       "corp_name": "알테오젠",
       "priority_snapshot": {
         "recommended_roe_base": 15.23,
-        "pbr": 24.6311,
+        "pbr": 24.502,
         "estimated_n_base": 6,
         "market_implied_n": 10.1,
-        "current_price": 190300
+        "current_price": 192700
       },
       "status": "000",
       "message": "정상",
@@ -7497,10 +7517,10 @@
       "corp_name": "미원화학",
       "priority_snapshot": {
         "recommended_roe_base": 15.22,
-        "pbr": 1.11971,
+        "pbr": 1.12536,
         "estimated_n_base": 8,
         "market_implied_n": 0.7,
-        "current_price": 11940
+        "current_price": 12050
       },
       "status": "000",
       "message": "정상",
@@ -7508,22 +7528,22 @@
       "holders": [
         {
           "holder_name": "김정돈",
-          "report_date": "2026-09-18",
-          "ratio": 55.66,
+          "report_date": "2026-12-03",
+          "ratio": 55.64,
           "raw": {
-            "rcept_no": "20260918000316",
-            "rcept_dt": "2026-09-18",
+            "rcept_no": "20261203000006",
+            "rcept_dt": "2026-12-03",
             "corp_code": "00855163",
             "corp_name": "미원화학",
             "report_tp": "일반",
             "repror": "김정돈",
-            "stkqy": "12,240,131",
-            "stkqy_irds": "10,278",
-            "stkrt": "55.66",
-            "stkrt_irds": "0.05",
+            "stkqy": "12,236,051",
+            "stkqy_irds": "-4,080",
+            "stkrt": "55.64",
+            "stkrt_irds": "-0.02",
             "ctr_stkqy": "-",
             "ctr_stkrt": "-",
-            "report_resn": "특별관계자 추가"
+            "report_resn": "특별관계자 제외"
           }
         },
         {
@@ -7548,8 +7568,8 @@
         }
       ],
       "top_holder_name": "김정돈",
-      "top_holder_ratio": 55.66,
-      "latest_report_date": "2026-10-01"
+      "top_holder_ratio": 55.64,
+      "latest_report_date": "2026-12-03"
     },
     {
       "code": "080220",
@@ -7559,10 +7579,10 @@
       "corp_name": "제주반도체",
       "priority_snapshot": {
         "recommended_roe_base": 15.2,
-        "pbr": 3.75357,
+        "pbr": 3.66186,
         "estimated_n_base": 8,
-        "market_implied_n": 7.9,
-        "current_price": 56300
+        "market_implied_n": 7.7,
+        "current_price": 58400
       },
       "status": "000",
       "message": "정상",
@@ -7621,10 +7641,10 @@
       "corp_name": "나이스디앤비",
       "priority_snapshot": {
         "recommended_roe_base": 14.93,
-        "pbr": 0.89978,
+        "pbr": 0.88375,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 7210
+        "current_price": 7370
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -7639,10 +7659,10 @@
       "corp_name": "잉글우드랩",
       "priority_snapshot": {
         "recommended_roe_base": 14.89,
-        "pbr": 0.85173,
+        "pbr": 0.84816,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 7090
+        "current_price": 7200
       },
       "status": "000",
       "message": "정상",
@@ -7681,10 +7701,10 @@
       "corp_name": "삼지전자",
       "priority_snapshot": {
         "recommended_roe_base": 14.84,
-        "pbr": 0.51308,
+        "pbr": 0.49987,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 24800
+        "current_price": 25350
       },
       "status": "000",
       "message": "정상",
@@ -7743,7 +7763,7 @@
       "corp_name": "동남합성",
       "priority_snapshot": {
         "recommended_roe_base": 14.84,
-        "pbr": 1.68467,
+        "pbr": 1.68179,
         "estimated_n_base": 6,
         "market_implied_n": 4.5,
         "current_price": 29300
@@ -7785,10 +7805,10 @@
       "corp_name": "케이엘넷",
       "priority_snapshot": {
         "recommended_roe_base": 14.74,
-        "pbr": 0.75789,
+        "pbr": 0.75502,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2630
+        "current_price": 2675
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -7803,10 +7823,10 @@
       "corp_name": "에스엘",
       "priority_snapshot": {
         "recommended_roe_base": 14.73,
-        "pbr": 0.71389,
+        "pbr": 0.70771,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 40200
+        "current_price": 40500
       },
       "status": "000",
       "message": "정상",
@@ -7865,10 +7885,10 @@
       "corp_name": "한솔아이원스",
       "priority_snapshot": {
         "recommended_roe_base": 14.72,
-        "pbr": 1.07535,
+        "pbr": 1.08385,
         "estimated_n_base": 6,
-        "market_implied_n": 0.4,
-        "current_price": 9010
+        "market_implied_n": 0.5,
+        "current_price": 9780
       },
       "status": "000",
       "message": "정상",
@@ -7907,10 +7927,10 @@
       "corp_name": "트루엔",
       "priority_snapshot": {
         "recommended_roe_base": 14.67,
-        "pbr": 0.54104,
+        "pbr": 0.53215,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 6030
+        "current_price": 6120
       },
       "status": "000",
       "message": "정상",
@@ -7949,10 +7969,10 @@
       "corp_name": "동구바이오제약",
       "priority_snapshot": {
         "recommended_roe_base": 14.67,
-        "pbr": 0.69178,
+        "pbr": 0.6948,
         "estimated_n_base": 2,
         "market_implied_n": 0.0,
-        "current_price": 3415
+        "current_price": 3480
       },
       "status": "000",
       "message": "정상",
@@ -7994,7 +8014,7 @@
         "pbr": 0.43108,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 21850
+        "current_price": 22000
       },
       "status": "000",
       "message": "정상",
@@ -8053,10 +8073,10 @@
       "corp_name": "인지소프트",
       "priority_snapshot": {
         "recommended_roe_base": 14.6,
-        "pbr": 0.45149,
+        "pbr": 0.45431,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 19230
+        "current_price": 19630
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -8071,10 +8091,10 @@
       "corp_name": "젝시믹스",
       "priority_snapshot": {
         "recommended_roe_base": 14.57,
-        "pbr": 0.42494,
+        "pbr": 0.42519,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1682
+        "current_price": 1732
       },
       "status": "000",
       "message": "정상",
@@ -8113,10 +8133,10 @@
       "corp_name": "세보엠이씨",
       "priority_snapshot": {
         "recommended_roe_base": 14.57,
-        "pbr": 0.69009,
+        "pbr": 0.70758,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 21850
+        "current_price": 23250
       },
       "status": "000",
       "message": "정상",
@@ -8155,10 +8175,10 @@
       "corp_name": "DSC인베스트먼트",
       "priority_snapshot": {
         "recommended_roe_base": 14.53,
-        "pbr": 1.20562,
+        "pbr": 1.33566,
         "estimated_n_base": 6,
-        "market_implied_n": 1.2,
-        "current_price": 6570
+        "market_implied_n": 1.9,
+        "current_price": 6830
       },
       "status": "000",
       "message": "정상",
@@ -8197,10 +8217,10 @@
       "corp_name": "유비쿼스",
       "priority_snapshot": {
         "recommended_roe_base": 14.52,
-        "pbr": 0.6896,
+        "pbr": 0.68747,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 9650
+        "current_price": 10220
       },
       "status": "000",
       "message": "정상",
@@ -8218,10 +8238,10 @@
       "corp_name": "오리온",
       "priority_snapshot": {
         "recommended_roe_base": 14.36,
-        "pbr": 1.17091,
+        "pbr": 1.173,
         "estimated_n_base": 8,
         "market_implied_n": 1.7,
-        "current_price": 111800
+        "current_price": 113200
       },
       "status": "000",
       "message": "정상",
@@ -8300,10 +8320,10 @@
       "corp_name": "코스메카코리아",
       "priority_snapshot": {
         "recommended_roe_base": 14.33,
-        "pbr": 4.69674,
+        "pbr": 4.76284,
         "estimated_n_base": 6,
-        "market_implied_n": 9.7,
-        "current_price": 118700
+        "market_implied_n": 9.8,
+        "current_price": 120900
       },
       "status": "000",
       "message": "정상",
@@ -8402,10 +8422,10 @@
       "corp_name": "케이씨텍",
       "priority_snapshot": {
         "recommended_roe_base": 14.27,
-        "pbr": 3.04841,
+        "pbr": 3.35981,
         "estimated_n_base": 6,
-        "market_implied_n": 19.4,
-        "current_price": 105500
+        "market_implied_n": 22.2,
+        "current_price": 102000
       },
       "status": "000",
       "message": "정상",
@@ -8484,10 +8504,10 @@
       "corp_name": "명인제약",
       "priority_snapshot": {
         "recommended_roe_base": 14.24,
-        "pbr": 0.73196,
+        "pbr": 0.7267,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 41400
+        "current_price": 41700
       },
       "status": "000",
       "message": "정상",
@@ -8526,10 +8546,10 @@
       "corp_name": "쏠리드",
       "priority_snapshot": {
         "recommended_roe_base": 14.17,
-        "pbr": 1.61218,
+        "pbr": 1.61551,
         "estimated_n_base": 6,
         "market_implied_n": 5.7,
-        "current_price": 9840
+        "current_price": 10360
       },
       "status": "000",
       "message": "정상",
@@ -8568,10 +8588,10 @@
       "corp_name": "국보디자인",
       "priority_snapshot": {
         "recommended_roe_base": 14.12,
-        "pbr": 0.34598,
+        "pbr": 0.35499,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 20000
+        "current_price": 20450
       },
       "status": "000",
       "message": "정상",
@@ -8610,10 +8630,10 @@
       "corp_name": "네오팜",
       "priority_snapshot": {
         "recommended_roe_base": 14.12,
-        "pbr": 1.76944,
+        "pbr": 1.8188,
         "estimated_n_base": 8,
-        "market_implied_n": 4.0,
-        "current_price": 23500
+        "market_implied_n": 4.2,
+        "current_price": 23450
       },
       "status": "000",
       "message": "정상",
@@ -8672,10 +8692,10 @@
       "corp_name": "에스앤에스텍",
       "priority_snapshot": {
         "recommended_roe_base": 14.12,
-        "pbr": 2.21928,
+        "pbr": 2.23777,
         "estimated_n_base": 6,
-        "market_implied_n": 3.6,
-        "current_price": 36950
+        "market_implied_n": 3.7,
+        "current_price": 37950
       },
       "status": "000",
       "message": "정상",
@@ -8714,10 +8734,10 @@
       "corp_name": "흥국화재",
       "priority_snapshot": {
         "recommended_roe_base": 14.09,
-        "pbr": 0.17533,
+        "pbr": 0.17741,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 2980
+        "current_price": 3075
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -8732,10 +8752,10 @@
       "corp_name": "노바텍",
       "priority_snapshot": {
         "recommended_roe_base": 14.05,
-        "pbr": 0.67986,
+        "pbr": 0.67367,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 11050
+        "current_price": 11460
       },
       "status": "000",
       "message": "정상",
@@ -8774,10 +8794,10 @@
       "corp_name": "아이티센씨티에스",
       "priority_snapshot": {
         "recommended_roe_base": 14.04,
-        "pbr": 0.24483,
+        "pbr": 0.2453,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 5240
+        "current_price": 5470
       },
       "status": "000",
       "message": "정상",
@@ -8816,10 +8836,10 @@
       "corp_name": "폰드그룹",
       "priority_snapshot": {
         "recommended_roe_base": 14.04,
-        "pbr": 0.84416,
+        "pbr": 0.84999,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 3630
+        "current_price": 3695
       },
       "status": "000",
       "message": "정상",
@@ -8858,35 +8878,15 @@
       "corp_name": "인바디",
       "priority_snapshot": {
         "recommended_roe_base": 13.96,
-        "pbr": 1.8338,
+        "pbr": 1.82211,
         "estimated_n_base": 8,
-        "market_implied_n": 8.4,
-        "current_price": 46250
+        "market_implied_n": 8.3,
+        "current_price": 46850
       },
       "status": "000",
       "message": "정상",
       "has_major_holders": true,
       "holders": [
-        {
-          "holder_name": "차기철",
-          "report_date": "2024-12-02",
-          "ratio": 28.66,
-          "raw": {
-            "rcept_no": "20241202000472",
-            "rcept_dt": "2024-12-02",
-            "corp_code": "00269922",
-            "corp_name": "인바디",
-            "report_tp": "일반",
-            "repror": "차기철",
-            "stkqy": "3,922,033",
-            "stkqy_irds": "-6,400",
-            "stkrt": "28.66",
-            "stkrt_irds": "-0.05",
-            "ctr_stkqy": "518,108",
-            "ctr_stkrt": "3.79",
-            "report_resn": "임원(등기) 사임으로 인한 특별관계자 해소"
-          }
-        },
         {
           "holder_name": "차인준",
           "report_date": "2026-09-21",
@@ -8968,8 +8968,8 @@
           }
         }
       ],
-      "top_holder_name": "차기철",
-      "top_holder_ratio": 28.66,
+      "top_holder_name": "차인준",
+      "top_holder_ratio": 28.2,
       "latest_report_date": "2026-11-13"
     },
     {
@@ -8980,10 +8980,10 @@
       "corp_name": "아이티센글로벌",
       "priority_snapshot": {
         "recommended_roe_base": 13.95,
-        "pbr": 2.87669,
+        "pbr": 2.89769,
         "estimated_n_base": 4,
         "market_implied_n": 2.1,
-        "current_price": 20800
+        "current_price": 21900
       },
       "status": "000",
       "message": "정상",
@@ -9022,10 +9022,10 @@
       "corp_name": "스톰테크",
       "priority_snapshot": {
         "recommended_roe_base": 13.93,
-        "pbr": 1.09789,
+        "pbr": 1.10688,
         "estimated_n_base": 6,
-        "market_implied_n": 0.9,
-        "current_price": 3680
+        "market_implied_n": 1.0,
+        "current_price": 3725
       },
       "status": "000",
       "message": "정상",
@@ -9064,10 +9064,10 @@
       "corp_name": "진양산업",
       "priority_snapshot": {
         "recommended_roe_base": 13.81,
-        "pbr": 1.45289,
+        "pbr": 1.42723,
         "estimated_n_base": 6,
-        "market_implied_n": 4.4,
-        "current_price": 7220
+        "market_implied_n": 4.2,
+        "current_price": 7500
       },
       "status": "000",
       "message": "정상",
@@ -9106,10 +9106,10 @@
       "corp_name": "동양이엔피",
       "priority_snapshot": {
         "recommended_roe_base": 13.77,
-        "pbr": 0.22983,
+        "pbr": 0.22651,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 13000
+        "current_price": 13400
       },
       "status": "000",
       "message": "정상",
@@ -9148,10 +9148,10 @@
       "corp_name": "현대코퍼레이션홀딩스",
       "priority_snapshot": {
         "recommended_roe_base": 13.76,
-        "pbr": 0.31647,
+        "pbr": 0.32025,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 12610
+        "current_price": 12750
       },
       "status": "000",
       "message": "정상",
@@ -9190,10 +9190,10 @@
       "corp_name": "키움증권",
       "priority_snapshot": {
         "recommended_roe_base": 13.72,
-        "pbr": 0.78296,
+        "pbr": 0.7465,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 237500
+        "current_price": 241000
       },
       "status": "000",
       "message": "정상",
@@ -9272,10 +9272,10 @@
       "corp_name": "디케이티",
       "priority_snapshot": {
         "recommended_roe_base": 13.7,
-        "pbr": 3.07825,
+        "pbr": 3.06946,
         "estimated_n_base": 4,
-        "market_implied_n": 14.3,
-        "current_price": 35400
+        "market_implied_n": 14.2,
+        "current_price": 36200
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -9290,10 +9290,10 @@
       "corp_name": "바디텍메드",
       "priority_snapshot": {
         "recommended_roe_base": 13.66,
-        "pbr": 0.88081,
+        "pbr": 0.87382,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 9660
+        "current_price": 10370
       },
       "status": "000",
       "message": "정상",
@@ -9332,10 +9332,10 @@
       "corp_name": "세미티에스",
       "priority_snapshot": {
         "recommended_roe_base": 13.6,
-        "pbr": 0.80478,
+        "pbr": 0.83574,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2020
+        "current_price": 2150
       },
       "status": "000",
       "message": "정상",
@@ -9394,10 +9394,10 @@
       "corp_name": "인터플렉스",
       "priority_snapshot": {
         "recommended_roe_base": 13.56,
-        "pbr": 0.42869,
+        "pbr": 0.43108,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 5400
+        "current_price": 5630
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -9412,10 +9412,10 @@
       "corp_name": "한국캐피탈",
       "priority_snapshot": {
         "recommended_roe_base": 13.55,
-        "pbr": 0.2844,
+        "pbr": 0.2954,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 1420
+        "current_price": 1436
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -9430,10 +9430,10 @@
       "corp_name": "제이브이엠",
       "priority_snapshot": {
         "recommended_roe_base": 13.53,
-        "pbr": 1.23077,
+        "pbr": 1.23528,
         "estimated_n_base": 8,
         "market_implied_n": 1.6,
-        "current_price": 27400
+        "current_price": 27600
       },
       "status": "000",
       "message": "정상",
@@ -9441,19 +9441,19 @@
       "holders": [
         {
           "holder_name": "KayneAndersonRudnickInvestmentManagement,LLC",
-          "report_date": "2026-07-22",
-          "ratio": 5.01,
+          "report_date": "2026-12-03",
+          "ratio": 6.22,
           "raw": {
-            "rcept_no": "20260722000019",
-            "rcept_dt": "2026-07-22",
+            "rcept_no": "20261203000020",
+            "rcept_dt": "2026-12-03",
             "corp_code": "00361381",
             "corp_name": "제이브이엠",
             "report_tp": "약식",
             "repror": "KayneAndersonRudnickInvestmentManagement,LLC",
-            "stkqy": "605,419",
-            "stkqy_irds": "29,903",
-            "stkrt": "5.01",
-            "stkrt_irds": "0.25",
+            "stkqy": "727,352",
+            "stkqy_irds": "121,933",
+            "stkrt": "6.22",
+            "stkrt_irds": "1.21",
             "ctr_stkqy": "-",
             "ctr_stkrt": "-",
             "report_resn": "- 단순투자목적으로 장내에서 주식 매수"
@@ -9461,8 +9461,8 @@
         }
       ],
       "top_holder_name": "KayneAndersonRudnickInvestmentManagement,LLC",
-      "top_holder_ratio": 5.01,
-      "latest_report_date": "2026-07-22"
+      "top_holder_ratio": 6.22,
+      "latest_report_date": "2026-12-03"
     },
     {
       "code": "009780",
@@ -9472,10 +9472,10 @@
       "corp_name": "엠에스씨",
       "priority_snapshot": {
         "recommended_roe_base": 13.51,
-        "pbr": 0.4841,
+        "pbr": 0.48325,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 5710
+        "current_price": 5730
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -9490,10 +9490,10 @@
       "corp_name": "에스팀",
       "priority_snapshot": {
         "recommended_roe_base": 13.47,
-        "pbr": 0.79763,
+        "pbr": 0.80887,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2540
+        "current_price": 2550
       },
       "status": "000",
       "message": "정상",
@@ -9575,7 +9575,7 @@
         "pbr": 0.3413,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 4680
+        "current_price": 4685
       },
       "status": "000",
       "message": "정상",
@@ -9614,10 +9614,10 @@
       "corp_name": "아이쓰리시스템",
       "priority_snapshot": {
         "recommended_roe_base": 13.42,
-        "pbr": 2.98721,
+        "pbr": 2.75254,
         "estimated_n_base": 6,
-        "market_implied_n": 8.8,
-        "current_price": 57200
+        "market_implied_n": 7.9,
+        "current_price": 58300
       },
       "status": "000",
       "message": "정상",
@@ -9656,10 +9656,10 @@
       "corp_name": "유성티엔에스",
       "priority_snapshot": {
         "recommended_roe_base": 13.41,
-        "pbr": 0.22146,
+        "pbr": 0.20686,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 3485
+        "current_price": 3435
       },
       "status": "000",
       "message": "정상",
@@ -9698,10 +9698,10 @@
       "corp_name": "제닉",
       "priority_snapshot": {
         "recommended_roe_base": 13.4,
-        "pbr": 2.16341,
+        "pbr": 2.13866,
         "estimated_n_base": 6,
         "market_implied_n": 1.1,
-        "current_price": 17010
+        "current_price": 17070
       },
       "status": "000",
       "message": "정상",
@@ -9740,10 +9740,10 @@
       "corp_name": "인피니트헬스케어",
       "priority_snapshot": {
         "recommended_roe_base": 13.34,
-        "pbr": 1.24472,
+        "pbr": 1.23555,
         "estimated_n_base": 4,
-        "market_implied_n": 1.4,
-        "current_price": 10820
+        "market_implied_n": 1.3,
+        "current_price": 10600
       },
       "status": "000",
       "message": "정상",
@@ -9802,10 +9802,10 @@
       "corp_name": "세나테크놀로지",
       "priority_snapshot": {
         "recommended_roe_base": 13.3,
-        "pbr": 0.78413,
+        "pbr": 0.79577,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 27450
+        "current_price": 29800
       },
       "status": "000",
       "message": "정상",
@@ -9844,10 +9844,10 @@
       "corp_name": "크래프톤",
       "priority_snapshot": {
         "recommended_roe_base": 13.29,
-        "pbr": 1.30763,
+        "pbr": 1.27297,
         "estimated_n_base": 6,
-        "market_implied_n": 3.0,
-        "current_price": 198700
+        "market_implied_n": 2.7,
+        "current_price": 197600
       },
       "status": "000",
       "message": "정상",
@@ -9906,10 +9906,10 @@
       "corp_name": "씨앤지하이테크",
       "priority_snapshot": {
         "recommended_roe_base": 13.27,
-        "pbr": 0.77254,
+        "pbr": 0.79099,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 13360
+        "current_price": 13710
       },
       "status": "000",
       "message": "정상",
@@ -9948,35 +9948,15 @@
       "corp_name": "현대이지웰",
       "priority_snapshot": {
         "recommended_roe_base": 13.27,
-        "pbr": 0.78508,
+        "pbr": 0.80528,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 4100
+        "current_price": 4175
       },
       "status": "000",
       "message": "정상",
       "has_major_holders": true,
       "holders": [
-        {
-          "holder_name": "현대지에프홀딩스",
-          "report_date": "2024-12-03",
-          "ratio": 50.0,
-          "raw": {
-            "rcept_no": "20241203000274",
-            "rcept_dt": "2024-12-03",
-            "corp_code": "00656951",
-            "corp_name": "현대이지웰",
-            "report_tp": "일반",
-            "repror": "현대지에프홀딩스",
-            "stkqy": "11,873,181",
-            "stkqy_irds": "3,561,954",
-            "stkrt": "50.00",
-            "stkrt_irds": "15.00",
-            "ctr_stkqy": "-",
-            "ctr_stkrt": "-",
-            "report_resn": "공개매수를 통한 보유주식수 및 지분율 변동"
-          }
-        },
         {
           "holder_name": "MiriCapitalManagementLLC",
           "report_date": "2026-08-13",
@@ -9998,8 +9978,8 @@
           }
         }
       ],
-      "top_holder_name": "현대지에프홀딩스",
-      "top_holder_ratio": 50.0,
+      "top_holder_name": "MiriCapitalManagementLLC",
+      "top_holder_ratio": 7.9,
       "latest_report_date": "2026-08-13"
     },
     {
@@ -10010,10 +9990,10 @@
       "corp_name": "SK스퀘어",
       "priority_snapshot": {
         "recommended_roe_base": 13.26,
-        "pbr": 1.59589,
+        "pbr": 1.65734,
         "estimated_n_base": 6,
-        "market_implied_n": 1.0,
-        "current_price": 842000
+        "market_implied_n": 1.1,
+        "current_price": 855000
       },
       "status": "000",
       "message": "정상",
@@ -10072,10 +10052,10 @@
       "corp_name": "SNT에너지",
       "priority_snapshot": {
         "recommended_roe_base": 13.25,
-        "pbr": 1.35917,
+        "pbr": 1.31731,
         "estimated_n_base": 6,
-        "market_implied_n": 1.0,
-        "current_price": 27250
+        "market_implied_n": 0.9,
+        "current_price": 27850
       },
       "status": "000",
       "message": "정상",
@@ -10114,10 +10094,10 @@
       "corp_name": "휴젤",
       "priority_snapshot": {
         "recommended_roe_base": 13.24,
-        "pbr": 2.11014,
+        "pbr": 2.11528,
         "estimated_n_base": 6,
         "market_implied_n": 5.0,
-        "current_price": 204000
+        "current_price": 202000
       },
       "status": "000",
       "message": "정상",
@@ -10176,10 +10156,10 @@
       "corp_name": "티에프이",
       "priority_snapshot": {
         "recommended_roe_base": 13.24,
-        "pbr": 4.35807,
+        "pbr": 4.44262,
         "estimated_n_base": 6,
-        "market_implied_n": 9.1,
-        "current_price": 59000
+        "market_implied_n": 9.2,
+        "current_price": 60200
       },
       "status": "000",
       "message": "정상",
@@ -10238,10 +10218,10 @@
       "corp_name": "티엘비",
       "priority_snapshot": {
         "recommended_roe_base": 13.19,
-        "pbr": 3.67345,
+        "pbr": 3.72866,
         "estimated_n_base": 6,
-        "market_implied_n": 10.3,
-        "current_price": 44350
+        "market_implied_n": 10.5,
+        "current_price": 46850
       },
       "status": "000",
       "message": "정상",
@@ -10280,10 +10260,10 @@
       "corp_name": "대웅",
       "priority_snapshot": {
         "recommended_roe_base": 13.14,
-        "pbr": 0.57197,
+        "pbr": 0.57064,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 16920
+        "current_price": 17140
       },
       "status": "000",
       "message": "정상",
@@ -10322,10 +10302,10 @@
       "corp_name": "한국컴퓨터",
       "priority_snapshot": {
         "recommended_roe_base": 13.07,
-        "pbr": 0.28508,
+        "pbr": 0.28627,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 3615
+        "current_price": 3695
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -10340,10 +10320,10 @@
       "corp_name": "한미약품",
       "priority_snapshot": {
         "recommended_roe_base": 13.07,
-        "pbr": 4.55397,
+        "pbr": 4.58179,
         "estimated_n_base": 6,
-        "market_implied_n": 15.2,
-        "current_price": 493750
+        "market_implied_n": 15.3,
+        "current_price": 489000
       },
       "status": "000",
       "message": "정상",
@@ -10402,10 +10382,10 @@
       "corp_name": "동방선기",
       "priority_snapshot": {
         "recommended_roe_base": 13.02,
-        "pbr": 0.60039,
+        "pbr": 0.61296,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2445
+        "current_price": 2655
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -10420,10 +10400,10 @@
       "corp_name": "이노테크",
       "priority_snapshot": {
         "recommended_roe_base": 12.96,
-        "pbr": 1.45061,
+        "pbr": 1.58163,
         "estimated_n_base": 6,
-        "market_implied_n": 1.8,
-        "current_price": 12060
+        "market_implied_n": 2.3,
+        "current_price": 12030
       },
       "status": "000",
       "message": "정상",
@@ -10462,10 +10442,10 @@
       "corp_name": "미원에스씨",
       "priority_snapshot": {
         "recommended_roe_base": 12.92,
-        "pbr": 1.30876,
+        "pbr": 1.2909,
         "estimated_n_base": 6,
-        "market_implied_n": 1.8,
-        "current_price": 130300
+        "market_implied_n": 1.7,
+        "current_price": 128600
       },
       "status": "000",
       "message": "정상",
@@ -10504,10 +10484,10 @@
       "corp_name": "효성중공업",
       "priority_snapshot": {
         "recommended_roe_base": 12.92,
-        "pbr": 6.85366,
+        "pbr": 7.30596,
         "estimated_n_base": 4,
-        "market_implied_n": 9.4,
-        "current_price": 2128000
+        "market_implied_n": 9.8,
+        "current_price": 2422000
       },
       "status": "000",
       "message": "정상",
@@ -10566,10 +10546,10 @@
       "corp_name": "에스엔시스",
       "priority_snapshot": {
         "recommended_roe_base": 12.85,
-        "pbr": 1.13768,
+        "pbr": 1.23696,
         "estimated_n_base": 6,
-        "market_implied_n": 0.9,
-        "current_price": 22950
+        "market_implied_n": 1.6,
+        "current_price": 22800
       },
       "status": "000",
       "message": "정상",
@@ -10648,10 +10628,10 @@
       "corp_name": "JB금융지주",
       "priority_snapshot": {
         "recommended_roe_base": 12.79,
-        "pbr": 0.7446,
+        "pbr": 0.72388,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 24050
+        "current_price": 24250
       },
       "status": "000",
       "message": "정상",
@@ -10750,10 +10730,10 @@
       "corp_name": "시공테크",
       "priority_snapshot": {
         "recommended_roe_base": 12.78,
-        "pbr": 0.32811,
+        "pbr": 0.32864,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 3115
+        "current_price": 3140
       },
       "status": "000",
       "message": "정상",
@@ -10792,10 +10772,10 @@
       "corp_name": "크리에이츠",
       "priority_snapshot": {
         "recommended_roe_base": 12.65,
-        "pbr": 0.50691,
+        "pbr": 0.51969,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 4835
+        "current_price": 5510
       },
       "status": "000",
       "message": "정상",
@@ -10834,10 +10814,10 @@
       "corp_name": "한켐",
       "priority_snapshot": {
         "recommended_roe_base": 12.65,
-        "pbr": 0.89446,
+        "pbr": 0.90121,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 6780
+        "current_price": 6910
       },
       "status": "000",
       "message": "정상",
@@ -10876,10 +10856,10 @@
       "corp_name": "세경하이테크",
       "priority_snapshot": {
         "recommended_roe_base": 12.64,
-        "pbr": 0.5975,
+        "pbr": 0.59258,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 3015
+        "current_price": 3135
       },
       "status": "000",
       "message": "정상",
@@ -10938,10 +10918,10 @@
       "corp_name": "삼성바이오로직스",
       "priority_snapshot": {
         "recommended_roe_base": 12.61,
-        "pbr": 6.97614,
+        "pbr": 7.00297,
         "estimated_n_base": 6,
-        "market_implied_n": 13.1,
-        "current_price": 1302000
+        "market_implied_n": 13.2,
+        "current_price": 1305000
       },
       "status": "000",
       "message": "정상",
@@ -11000,10 +10980,10 @@
       "corp_name": "에프앤가이드",
       "priority_snapshot": {
         "recommended_roe_base": 12.59,
-        "pbr": 2.03901,
+        "pbr": 2.06918,
         "estimated_n_base": 6,
-        "market_implied_n": 5.1,
-        "current_price": 15270
+        "market_implied_n": 5.2,
+        "current_price": 15100
       },
       "status": "000",
       "message": "정상",
@@ -11082,10 +11062,10 @@
       "corp_name": "솔브레인홀딩스",
       "priority_snapshot": {
         "recommended_roe_base": 12.51,
-        "pbr": 0.41246,
+        "pbr": 0.41536,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 36250
+        "current_price": 36700
       },
       "status": "000",
       "message": "정상",
@@ -11124,10 +11104,10 @@
       "corp_name": "노바렉스",
       "priority_snapshot": {
         "recommended_roe_base": 12.5,
-        "pbr": 0.58915,
+        "pbr": 0.59114,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 8790
+        "current_price": 8950
       },
       "status": "000",
       "message": "정상",
@@ -11186,10 +11166,10 @@
       "corp_name": "대웅제약",
       "priority_snapshot": {
         "recommended_roe_base": 12.45,
-        "pbr": 0.99923,
+        "pbr": 0.99386,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 92000
+        "current_price": 93600
       },
       "status": "000",
       "message": "정상",
@@ -11248,10 +11228,10 @@
       "corp_name": "티쓰리",
       "priority_snapshot": {
         "recommended_roe_base": 12.43,
-        "pbr": 1.55314,
+        "pbr": 1.67839,
         "estimated_n_base": 6,
-        "market_implied_n": 2.3,
-        "current_price": 3040
+        "market_implied_n": 2.8,
+        "current_price": 3025
       },
       "status": "000",
       "message": "정상",
@@ -11310,10 +11290,10 @@
       "corp_name": "에스케이바이오팜",
       "priority_snapshot": {
         "recommended_roe_base": 12.42,
-        "pbr": 6.92925,
+        "pbr": 6.93674,
         "estimated_n_base": 6,
         "market_implied_n": 5.3,
-        "current_price": 92000
+        "current_price": 92300
       },
       "status": "000",
       "message": "정상",
@@ -11372,10 +11352,10 @@
       "corp_name": "슈프리마",
       "priority_snapshot": {
         "recommended_roe_base": 12.41,
-        "pbr": 1.3976,
+        "pbr": 1.38292,
         "estimated_n_base": 8,
-        "market_implied_n": 2.8,
-        "current_price": 56400
+        "market_implied_n": 2.7,
+        "current_price": 57800
       },
       "status": "000",
       "message": "정상",
@@ -11454,10 +11434,10 @@
       "corp_name": "화승코퍼레이션",
       "priority_snapshot": {
         "recommended_roe_base": 12.4,
-        "pbr": 0.31539,
+        "pbr": 0.3132,
         "estimated_n_base": 2,
         "market_implied_n": 0.0,
-        "current_price": 1838
+        "current_price": 1918
       },
       "status": "000",
       "message": "정상",
@@ -11496,10 +11476,10 @@
       "corp_name": "핑거스토리",
       "priority_snapshot": {
         "recommended_roe_base": 12.32,
-        "pbr": 0.57209,
+        "pbr": 0.56381,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 3125
+        "current_price": 3015
       },
       "status": "000",
       "message": "정상",
@@ -11541,7 +11521,7 @@
         "pbr": 0.25594,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1189
+        "current_price": 1179
       },
       "status": "000",
       "message": "정상",
@@ -11580,10 +11560,10 @@
       "corp_name": "쿠쿠홀딩스",
       "priority_snapshot": {
         "recommended_roe_base": 12.27,
-        "pbr": 0.57583,
+        "pbr": 0.56785,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 24850
+        "current_price": 25700
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -11598,7 +11578,7 @@
       "corp_name": "삼성화재해상보험",
       "priority_snapshot": {
         "recommended_roe_base": 12.11,
-        "pbr": 0.66511,
+        "pbr": 0.66981,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
         "current_price": 565000
@@ -11660,10 +11640,10 @@
       "corp_name": "에이티넘인베스트",
       "priority_snapshot": {
         "recommended_roe_base": 12.09,
-        "pbr": 0.38096,
+        "pbr": 0.37817,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 1627
+        "current_price": 1670
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -11678,10 +11658,10 @@
       "corp_name": "엠씨넥스",
       "priority_snapshot": {
         "recommended_roe_base": 12.07,
-        "pbr": 0.70702,
+        "pbr": 0.69754,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 16130
+        "current_price": 16600
       },
       "status": "000",
       "message": "정상",
@@ -11720,10 +11700,10 @@
       "corp_name": "비엠티",
       "priority_snapshot": {
         "recommended_roe_base": 12.04,
-        "pbr": 1.04591,
+        "pbr": 1.06367,
         "estimated_n_base": 6,
-        "market_implied_n": 0.3,
-        "current_price": 16910
+        "market_implied_n": 0.4,
+        "current_price": 17610
       },
       "status": "000",
       "message": "정상",
@@ -11782,10 +11762,10 @@
       "corp_name": "덕산네오룩스",
       "priority_snapshot": {
         "recommended_roe_base": 12.03,
-        "pbr": 1.00085,
+        "pbr": 0.98856,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 20200
+        "current_price": 20650
       },
       "status": "000",
       "message": "정상",
@@ -11864,10 +11844,10 @@
       "corp_name": "현대그린푸드",
       "priority_snapshot": {
         "recommended_roe_base": 11.93,
-        "pbr": 0.76646,
+        "pbr": 0.76405,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 19150
+        "current_price": 19410
       },
       "status": "000",
       "message": "정상",
@@ -11906,10 +11886,10 @@
       "corp_name": "한국정보통신",
       "priority_snapshot": {
         "recommended_roe_base": 11.9,
-        "pbr": 0.78899,
+        "pbr": 0.79402,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 7850
+        "current_price": 7890
       },
       "status": "000",
       "message": "정상",
@@ -11948,10 +11928,10 @@
       "corp_name": "세진중공업",
       "priority_snapshot": {
         "recommended_roe_base": 11.88,
-        "pbr": 1.50531,
+        "pbr": 1.53388,
         "estimated_n_base": 4,
-        "market_implied_n": 1.4,
-        "current_price": 7070
+        "market_implied_n": 1.5,
+        "current_price": 7220
       },
       "status": "000",
       "message": "정상",
@@ -11990,10 +11970,10 @@
       "corp_name": "한국금융지주",
       "priority_snapshot": {
         "recommended_roe_base": 11.87,
-        "pbr": 0.68725,
+        "pbr": 0.67973,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 157800
+        "current_price": 160600
       },
       "status": "000",
       "message": "정상",
@@ -12052,10 +12032,10 @@
       "corp_name": "전방",
       "priority_snapshot": {
         "recommended_roe_base": 11.76,
-        "pbr": 0.14313,
+        "pbr": 0.14339,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 28550
+        "current_price": 28350
       },
       "status": "000",
       "message": "정상",
@@ -12094,10 +12074,10 @@
       "corp_name": "대원산업",
       "priority_snapshot": {
         "recommended_roe_base": 11.75,
-        "pbr": 0.37435,
+        "pbr": 0.36528,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 11300
+        "current_price": 11510
       },
       "status": "000",
       "message": "정상",
@@ -12156,10 +12136,10 @@
       "corp_name": "토비스",
       "priority_snapshot": {
         "recommended_roe_base": 11.72,
-        "pbr": 0.47074,
+        "pbr": 0.46986,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 10640
+        "current_price": 10510
       },
       "status": "000",
       "message": "정상",
@@ -12218,10 +12198,10 @@
       "corp_name": "펌텍코리아",
       "priority_snapshot": {
         "recommended_roe_base": 11.7,
-        "pbr": 2.9089,
+        "pbr": 2.93839,
         "estimated_n_base": 8,
-        "market_implied_n": 12.7,
-        "current_price": 78400
+        "market_implied_n": 12.9,
+        "current_price": 78500
       },
       "status": "000",
       "message": "정상",
@@ -12260,10 +12240,10 @@
       "corp_name": "일진전기",
       "priority_snapshot": {
         "recommended_roe_base": 11.64,
-        "pbr": 4.06481,
+        "pbr": 4.30993,
         "estimated_n_base": 6,
-        "market_implied_n": 8.7,
-        "current_price": 64300
+        "market_implied_n": 9.2,
+        "current_price": 69300
       },
       "status": "000",
       "message": "정상",
@@ -12322,10 +12302,10 @@
       "corp_name": "그린리소스",
       "priority_snapshot": {
         "recommended_roe_base": 11.54,
-        "pbr": 0.91119,
+        "pbr": 1.00675,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 5120
+        "current_price": 5220
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -12340,10 +12320,10 @@
       "corp_name": "디지털대성",
       "priority_snapshot": {
         "recommended_roe_base": 11.5,
-        "pbr": 1.58046,
+        "pbr": 1.61579,
         "estimated_n_base": 6,
-        "market_implied_n": 2.9,
-        "current_price": 10360
+        "market_implied_n": 3.1,
+        "current_price": 10610
       },
       "status": "000",
       "message": "정상",
@@ -12382,10 +12362,10 @@
       "corp_name": "영림원소프트랩",
       "priority_snapshot": {
         "recommended_roe_base": 11.48,
-        "pbr": 0.58112,
+        "pbr": 0.58037,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 3865
+        "current_price": 3885
       },
       "status": "000",
       "message": "정상",
@@ -12424,10 +12404,10 @@
       "corp_name": "SY동아",
       "priority_snapshot": {
         "recommended_roe_base": 11.45,
-        "pbr": 0.33835,
+        "pbr": 0.34289,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 4105
+        "current_price": 4190
       },
       "status": "000",
       "message": "정상",
@@ -12466,10 +12446,10 @@
       "corp_name": "프로텍",
       "priority_snapshot": {
         "recommended_roe_base": 11.4,
-        "pbr": 1.57014,
+        "pbr": 1.61645,
         "estimated_n_base": 6,
-        "market_implied_n": 3.1,
-        "current_price": 73700
+        "market_implied_n": 3.4,
+        "current_price": 74500
       },
       "status": "000",
       "message": "정상",
@@ -12528,10 +12508,10 @@
       "corp_name": "한미사이언스",
       "priority_snapshot": {
         "recommended_roe_base": 11.36,
-        "pbr": 3.92306,
+        "pbr": 3.91026,
         "estimated_n_base": 6,
         "market_implied_n": 15.9,
-        "current_price": 61100
+        "current_price": 57000
       },
       "status": "000",
       "message": "정상",
@@ -12610,10 +12590,10 @@
       "corp_name": "테스",
       "priority_snapshot": {
         "recommended_roe_base": 11.35,
-        "pbr": 3.47202,
+        "pbr": 3.52925,
         "estimated_n_base": 6,
-        "market_implied_n": 9.9,
-        "current_price": 93700
+        "market_implied_n": 10.1,
+        "current_price": 97100
       },
       "status": "000",
       "message": "정상",
@@ -12712,10 +12692,10 @@
       "corp_name": "케이티앤지",
       "priority_snapshot": {
         "recommended_roe_base": 11.3,
-        "pbr": 1.89419,
+        "pbr": 1.88204,
         "estimated_n_base": 6,
-        "market_implied_n": 6.9,
-        "current_price": 167500
+        "market_implied_n": 6.8,
+        "current_price": 168800
       },
       "status": "000",
       "message": "정상",
@@ -12854,10 +12834,10 @@
       "corp_name": "제룡산업",
       "priority_snapshot": {
         "recommended_roe_base": 11.16,
-        "pbr": 1.11358,
+        "pbr": 1.20489,
         "estimated_n_base": 6,
-        "market_implied_n": 0.7,
-        "current_price": 6070
+        "market_implied_n": 1.3,
+        "current_price": 6230
       },
       "status": "000",
       "message": "정상",
@@ -12896,10 +12876,10 @@
       "corp_name": "윈스테크넷",
       "priority_snapshot": {
         "recommended_roe_base": 11.1,
-        "pbr": 0.76573,
+        "pbr": 0.74577,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 13010
+        "current_price": 13700
       },
       "status": "000",
       "message": "정상",
@@ -12938,10 +12918,10 @@
       "corp_name": "위너스일렉",
       "priority_snapshot": {
         "recommended_roe_base": 11.07,
-        "pbr": 0.88443,
+        "pbr": 0.89307,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 5170
+        "current_price": 5220
       },
       "status": "000",
       "message": "정상",
@@ -12983,7 +12963,7 @@
         "pbr": 0.45786,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 4905
+        "current_price": 4965
       },
       "status": "000",
       "message": "정상",
@@ -13022,10 +13002,10 @@
       "corp_name": "하이록코리아",
       "priority_snapshot": {
         "recommended_roe_base": 11.06,
-        "pbr": 0.75668,
+        "pbr": 0.769,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 31150
+        "current_price": 31950
       },
       "status": "000",
       "message": "정상",
@@ -13124,10 +13104,10 @@
       "corp_name": "HRS",
       "priority_snapshot": {
         "recommended_roe_base": 11.04,
-        "pbr": 0.54834,
+        "pbr": 0.54716,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 4625
+        "current_price": 4695
       },
       "status": "000",
       "message": "정상",
@@ -13166,10 +13146,10 @@
       "corp_name": "파이버프로",
       "priority_snapshot": {
         "recommended_roe_base": 11.01,
-        "pbr": 6.85058,
+        "pbr": 6.77259,
         "estimated_n_base": 6,
-        "market_implied_n": 10.8,
-        "current_price": 11470
+        "market_implied_n": 10.7,
+        "current_price": 12070
       },
       "status": "000",
       "message": "정상",
@@ -13248,10 +13228,10 @@
       "corp_name": "안랩",
       "priority_snapshot": {
         "recommended_roe_base": 11.0,
-        "pbr": 4.34169,
+        "pbr": 4.00518,
         "estimated_n_base": 6,
-        "market_implied_n": 14.2,
-        "current_price": 168700
+        "market_implied_n": 13.1,
+        "current_price": 173000
       },
       "status": "000",
       "message": "정상",
@@ -13290,10 +13270,10 @@
       "corp_name": "에스원",
       "priority_snapshot": {
         "recommended_roe_base": 10.9,
-        "pbr": 1.98379,
+        "pbr": 1.9723,
         "estimated_n_base": 8,
-        "market_implied_n": 9.8,
-        "current_price": 102800
+        "market_implied_n": 9.6,
+        "current_price": 104200
       },
       "status": "000",
       "message": "정상",
@@ -13372,10 +13352,10 @@
       "corp_name": "비에이치아이",
       "priority_snapshot": {
         "recommended_roe_base": 10.89,
-        "pbr": 4.21211,
+        "pbr": 4.23953,
         "estimated_n_base": 4,
         "market_implied_n": 3.2,
-        "current_price": 39000
+        "current_price": 41950
       },
       "status": "000",
       "message": "정상",
@@ -13434,10 +13414,10 @@
       "corp_name": "디케이앤디",
       "priority_snapshot": {
         "recommended_roe_base": 10.88,
-        "pbr": 0.47888,
+        "pbr": 0.47635,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2800
+        "current_price": 2865
       },
       "status": "000",
       "message": "정상",
@@ -13476,10 +13456,10 @@
       "corp_name": "아셈스",
       "priority_snapshot": {
         "recommended_roe_base": 10.85,
-        "pbr": 0.43622,
+        "pbr": 0.44276,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2990
+        "current_price": 3045
       },
       "status": "000",
       "message": "정상",
@@ -13521,7 +13501,7 @@
         "pbr": 0.55749,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 19960
+        "current_price": 20200
       },
       "status": "000",
       "message": "정상",
@@ -13560,10 +13540,10 @@
       "corp_name": "삼양엔씨켐",
       "priority_snapshot": {
         "recommended_roe_base": 10.82,
-        "pbr": 1.45639,
+        "pbr": 1.47259,
         "estimated_n_base": 6,
-        "market_implied_n": 2.5,
-        "current_price": 9230
+        "market_implied_n": 2.6,
+        "current_price": 9500
       },
       "status": "000",
       "message": "정상",
@@ -13602,10 +13582,10 @@
       "corp_name": "엘리스",
       "priority_snapshot": {
         "recommended_roe_base": 10.8,
-        "pbr": 6.19988,
+        "pbr": 5.90909,
         "estimated_n_base": 4,
-        "market_implied_n": 11.3,
-        "current_price": 57700
+        "market_implied_n": 10.9,
+        "current_price": 66600
       },
       "status": "000",
       "message": "정상",
@@ -13684,10 +13664,10 @@
       "corp_name": "ISC",
       "priority_snapshot": {
         "recommended_roe_base": 10.76,
-        "pbr": 4.80506,
+        "pbr": 4.83368,
         "estimated_n_base": 6,
-        "market_implied_n": 34.1,
-        "current_price": 137600
+        "market_implied_n": 34.3,
+        "current_price": 139300
       },
       "status": "000",
       "message": "정상",
@@ -13769,7 +13749,7 @@
         "pbr": 1.62053,
         "estimated_n_base": 4,
         "market_implied_n": 1.8,
-        "current_price": 1699
+        "current_price": 1799
       },
       "status": "000",
       "message": "정상",
@@ -13808,10 +13788,10 @@
       "corp_name": "미창석유공업",
       "priority_snapshot": {
         "recommended_roe_base": 10.7,
-        "pbr": 0.29079,
+        "pbr": 0.29579,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 107000
+        "current_price": 107800
       },
       "status": "000",
       "message": "정상",
@@ -13870,10 +13850,10 @@
       "corp_name": "우원개발",
       "priority_snapshot": {
         "recommended_roe_base": 10.65,
-        "pbr": 0.27375,
+        "pbr": 0.27204,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2390
+        "current_price": 2425
       },
       "status": "000",
       "message": "정상",
@@ -13912,10 +13892,10 @@
       "corp_name": "에이치엘지노믹스",
       "priority_snapshot": {
         "recommended_roe_base": 10.65,
-        "pbr": 0.46462,
+        "pbr": 0.47037,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 6600
+        "current_price": 6880
       },
       "status": "000",
       "message": "정상",
@@ -13954,10 +13934,10 @@
       "corp_name": "티에스이",
       "priority_snapshot": {
         "recommended_roe_base": 10.65,
-        "pbr": 3.78487,
+        "pbr": 3.88192,
         "estimated_n_base": 4,
-        "market_implied_n": 26.9,
-        "current_price": 186900
+        "market_implied_n": 27.8,
+        "current_price": 181200
       },
       "status": "000",
       "message": "정상",
@@ -14036,10 +14016,10 @@
       "corp_name": "케이씨에스",
       "priority_snapshot": {
         "recommended_roe_base": 10.63,
-        "pbr": 7.19145,
+        "pbr": 6.97591,
         "estimated_n_base": 4,
-        "market_implied_n": 28.1,
-        "current_price": 10670
+        "market_implied_n": 27.4,
+        "current_price": 13880
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -14054,10 +14034,10 @@
       "corp_name": "LS에코에너지",
       "priority_snapshot": {
         "recommended_roe_base": 10.49,
-        "pbr": 4.88736,
+        "pbr": 5.12365,
         "estimated_n_base": 4,
-        "market_implied_n": 8.6,
-        "current_price": 42000
+        "market_implied_n": 9.0,
+        "current_price": 44450
       },
       "status": "000",
       "message": "정상",
@@ -14116,10 +14096,10 @@
       "corp_name": "파라택시스이더리움",
       "priority_snapshot": {
         "recommended_roe_base": 10.48,
-        "pbr": 0.49695,
+        "pbr": 0.49983,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 1727
+        "current_price": 1881
       },
       "status": "000",
       "message": "정상",
@@ -14158,10 +14138,10 @@
       "corp_name": "에프엔에스테크",
       "priority_snapshot": {
         "recommended_roe_base": 10.4,
-        "pbr": 1.11018,
+        "pbr": 1.12988,
         "estimated_n_base": 4,
-        "market_implied_n": 1.0,
-        "current_price": 13350
+        "market_implied_n": 1.2,
+        "current_price": 13480
       },
       "status": "000",
       "message": "정상",
@@ -14200,10 +14180,10 @@
       "corp_name": "삼성증권",
       "priority_snapshot": {
         "recommended_roe_base": 10.35,
-        "pbr": 0.86141,
+        "pbr": 0.89764,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 81200
+        "current_price": 82300
       },
       "status": "000",
       "message": "정상",
@@ -14262,10 +14242,10 @@
       "corp_name": "케이씨피드",
       "priority_snapshot": {
         "recommended_roe_base": 10.33,
-        "pbr": 0.41339,
+        "pbr": 0.41709,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2250
+        "current_price": 2270
       },
       "status": "000",
       "message": "정상",
@@ -14304,10 +14284,10 @@
       "corp_name": "현대에이치티",
       "priority_snapshot": {
         "recommended_roe_base": 10.29,
-        "pbr": 0.62485,
+        "pbr": 0.61536,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 7790
+        "current_price": 7750
       },
       "status": "000",
       "message": "정상",
@@ -14346,10 +14326,10 @@
       "corp_name": "동국제약",
       "priority_snapshot": {
         "recommended_roe_base": 10.29,
-        "pbr": 1.63967,
+        "pbr": 1.74136,
         "estimated_n_base": 6,
-        "market_implied_n": 6.4,
-        "current_price": 27400
+        "market_implied_n": 7.4,
+        "current_price": 27700
       },
       "status": "000",
       "message": "정상",
@@ -14388,10 +14368,10 @@
       "corp_name": "삼성전자",
       "priority_snapshot": {
         "recommended_roe_base": 10.28,
-        "pbr": 2.0796,
+        "pbr": 2.10436,
         "estimated_n_base": 6,
-        "market_implied_n": 9.8,
-        "current_price": 194900
+        "market_implied_n": 10.0,
+        "current_price": 200500
       },
       "status": "000",
       "message": "정상",
@@ -14430,10 +14410,10 @@
       "corp_name": "체시스",
       "priority_snapshot": {
         "recommended_roe_base": 10.22,
-        "pbr": 0.64343,
+        "pbr": 0.65271,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 4855
+        "current_price": 4860
       },
       "status": "000",
       "message": "정상",
@@ -14472,10 +14452,10 @@
       "corp_name": "디아이티",
       "priority_snapshot": {
         "recommended_roe_base": 10.15,
-        "pbr": 0.90086,
+        "pbr": 0.91746,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 13360
+        "current_price": 13650
       },
       "status": "000",
       "message": "정상",
@@ -14534,10 +14514,10 @@
       "corp_name": "일승",
       "priority_snapshot": {
         "recommended_roe_base": 10.15,
-        "pbr": 1.46822,
+        "pbr": 1.47664,
         "estimated_n_base": 6,
-        "market_implied_n": 1.9,
-        "current_price": 2665
+        "market_implied_n": 2.0,
+        "current_price": 2715
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -14552,10 +14532,10 @@
       "corp_name": "유아이엘",
       "priority_snapshot": {
         "recommended_roe_base": 10.0,
-        "pbr": 0.56675,
+        "pbr": 0.56831,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 3635
+        "current_price": 3690
       },
       "status": "000",
       "message": "정상",
@@ -14594,10 +14574,10 @@
       "corp_name": "바이오에프디엔씨",
       "priority_snapshot": {
         "recommended_roe_base": 10.0,
-        "pbr": 0.93337,
+        "pbr": 0.91032,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 7950
+        "current_price": 8150
       },
       "status": "000",
       "message": "정상",
@@ -14636,10 +14616,10 @@
       "corp_name": "아바코",
       "priority_snapshot": {
         "recommended_roe_base": 9.91,
-        "pbr": 0.78254,
+        "pbr": 0.78483,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 10280
+        "current_price": 10430
       },
       "status": "000",
       "message": "정상",
@@ -14678,10 +14658,10 @@
       "corp_name": "에이블씨엔씨",
       "priority_snapshot": {
         "recommended_roe_base": 9.75,
-        "pbr": 2.73471,
+        "pbr": 2.81758,
         "estimated_n_base": 4,
-        "market_implied_n": 7.4,
-        "current_price": 9070
+        "market_implied_n": 7.7,
+        "current_price": 9260
       },
       "status": "000",
       "message": "정상",
@@ -14740,10 +14720,10 @@
       "corp_name": "진로발효",
       "priority_snapshot": {
         "recommended_roe_base": 9.66,
-        "pbr": 1.18879,
+        "pbr": 1.19026,
         "estimated_n_base": 6,
         "market_implied_n": 1.2,
-        "current_price": 16170
+        "current_price": 16270
       },
       "status": "000",
       "message": "정상",
@@ -14782,10 +14762,10 @@
       "corp_name": "코세스",
       "priority_snapshot": {
         "recommended_roe_base": 9.63,
-        "pbr": 5.86279,
+        "pbr": 5.85529,
         "estimated_n_base": 4,
         "market_implied_n": 11.4,
-        "current_price": 39650
+        "current_price": 39100
       },
       "status": "000",
       "message": "정상",
@@ -14824,10 +14804,10 @@
       "corp_name": "엠플러스",
       "priority_snapshot": {
         "recommended_roe_base": 9.62,
-        "pbr": 0.86451,
+        "pbr": 0.92274,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 8260
+        "current_price": 8250
       },
       "status": "000",
       "message": "정상",
@@ -14886,7 +14866,7 @@
       "corp_name": "비트컴퓨터",
       "priority_snapshot": {
         "recommended_roe_base": 9.56,
-        "pbr": 0.7594,
+        "pbr": 0.76619,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
         "current_price": 3950
@@ -14928,10 +14908,10 @@
       "corp_name": "지투파워",
       "priority_snapshot": {
         "recommended_roe_base": 9.48,
-        "pbr": 3.05402,
+        "pbr": 3.13178,
         "estimated_n_base": 4,
-        "market_implied_n": 10.4,
-        "current_price": 7290
+        "market_implied_n": 10.7,
+        "current_price": 8480
       },
       "status": "000",
       "message": "정상",
@@ -14970,10 +14950,10 @@
       "corp_name": "태광",
       "priority_snapshot": {
         "recommended_roe_base": 9.41,
-        "pbr": 0.76585,
+        "pbr": 0.75654,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 20450
+        "current_price": 22850
       },
       "status": "000",
       "message": "정상",
@@ -15052,10 +15032,10 @@
       "corp_name": "선익시스템",
       "priority_snapshot": {
         "recommended_roe_base": 9.32,
-        "pbr": 4.25997,
+        "pbr": 4.24944,
         "estimated_n_base": 4,
         "market_implied_n": 1.5,
-        "current_price": 80300
+        "current_price": 81200
       },
       "status": "000",
       "message": "정상",
@@ -15114,10 +15094,10 @@
       "corp_name": "KTis",
       "priority_snapshot": {
         "recommended_roe_base": 9.29,
-        "pbr": 0.32768,
+        "pbr": 0.32222,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 2660
+        "current_price": 2685
       },
       "status": "000",
       "message": "정상",
@@ -15156,10 +15136,10 @@
       "corp_name": "HB테크놀러지",
       "priority_snapshot": {
         "recommended_roe_base": 9.26,
-        "pbr": 0.51863,
+        "pbr": 0.52311,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1872
+        "current_price": 1935
       },
       "status": "000",
       "message": "정상",
@@ -15198,10 +15178,10 @@
       "corp_name": "아이크래프트",
       "priority_snapshot": {
         "recommended_roe_base": 9.13,
-        "pbr": 2.17181,
+        "pbr": 2.16081,
         "estimated_n_base": 4,
         "market_implied_n": 2.9,
-        "current_price": 8060
+        "current_price": 7870
       },
       "status": "000",
       "message": "정상",
@@ -15240,10 +15220,10 @@
       "corp_name": "프로티아",
       "priority_snapshot": {
         "recommended_roe_base": 9.02,
-        "pbr": 1.50014,
+        "pbr": 1.48006,
         "estimated_n_base": 6,
-        "market_implied_n": 2.5,
-        "current_price": 2560
+        "market_implied_n": 2.4,
+        "current_price": 2735
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -15258,10 +15238,10 @@
       "corp_name": "캐프",
       "priority_snapshot": {
         "recommended_roe_base": 9.01,
-        "pbr": 0.24894,
+        "pbr": 0.24339,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1583
+        "current_price": 1652
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -15276,10 +15256,10 @@
       "corp_name": "YG PLUS",
       "priority_snapshot": {
         "recommended_roe_base": 8.98,
-        "pbr": 1.05074,
+        "pbr": 1.08608,
         "estimated_n_base": 6,
-        "market_implied_n": 0.4,
-        "current_price": 3330
+        "market_implied_n": 0.6,
+        "current_price": 3390
       },
       "status": "000",
       "message": "정상",
@@ -15318,10 +15298,10 @@
       "corp_name": "한화손해보험",
       "priority_snapshot": {
         "recommended_roe_base": 8.96,
-        "pbr": 0.31494,
+        "pbr": 0.31897,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 6360
+        "current_price": 6570
       },
       "status": "000",
       "message": "정상",
@@ -15380,10 +15360,10 @@
       "corp_name": "한화엔진",
       "priority_snapshot": {
         "recommended_roe_base": 8.95,
-        "pbr": 3.53685,
+        "pbr": 3.63752,
         "estimated_n_base": 4,
-        "market_implied_n": 3.3,
-        "current_price": 27550
+        "market_implied_n": 3.4,
+        "current_price": 28750
       },
       "status": "000",
       "message": "정상",
@@ -15442,10 +15422,10 @@
       "corp_name": "하나투어",
       "priority_snapshot": {
         "recommended_roe_base": 8.75,
-        "pbr": 3.17645,
+        "pbr": 3.22176,
         "estimated_n_base": 4,
-        "market_implied_n": 6.4,
-        "current_price": 32100
+        "market_implied_n": 6.5,
+        "current_price": 32150
       },
       "status": "000",
       "message": "정상",
@@ -15484,10 +15464,10 @@
       "corp_name": "케이씨씨",
       "priority_snapshot": {
         "recommended_roe_base": 8.72,
-        "pbr": 0.30185,
+        "pbr": 0.30022,
         "estimated_n_base": 2,
         "market_implied_n": 0.0,
-        "current_price": 367500
+        "current_price": 387000
       },
       "status": "000",
       "message": "정상",
@@ -15546,10 +15526,10 @@
       "corp_name": "효성",
       "priority_snapshot": {
         "recommended_roe_base": 8.64,
-        "pbr": 0.81512,
+        "pbr": 0.87446,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 142200
+        "current_price": 149100
       },
       "status": "000",
       "message": "정상",
@@ -15628,10 +15608,10 @@
       "corp_name": "로지시스",
       "priority_snapshot": {
         "recommended_roe_base": 8.57,
-        "pbr": 0.95664,
+        "pbr": 0.95885,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 2150
+        "current_price": 2195
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -15646,10 +15626,10 @@
       "corp_name": "이상네트웍스",
       "priority_snapshot": {
         "recommended_roe_base": 8.55,
-        "pbr": 0.41366,
+        "pbr": 0.40696,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 6740
+        "current_price": 6790
       },
       "status": "000",
       "message": "정상",
@@ -15657,19 +15637,19 @@
       "holders": [
         {
           "holder_name": "하성일",
-          "report_date": "2026-09-17",
-          "ratio": 16.03,
+          "report_date": "2026-12-03",
+          "ratio": 16.8,
           "raw": {
-            "rcept_no": "20260917000303",
-            "rcept_dt": "2026-09-17",
+            "rcept_no": "20261203000053",
+            "rcept_dt": "2026-12-03",
             "corp_code": "00454399",
             "corp_name": "이상네트웍스",
             "report_tp": "약식",
             "repror": "하성일",
-            "stkqy": "1,576,071",
-            "stkqy_irds": "23,335",
-            "stkrt": "16.03",
-            "stkrt_irds": "0.24",
+            "stkqy": "1,591,313",
+            "stkqy_irds": "15,242",
+            "stkrt": "16.80",
+            "stkrt_irds": "0.77",
             "ctr_stkqy": "-",
             "ctr_stkrt": "-",
             "report_resn": "장내 매매로 인한 변동"
@@ -15677,8 +15657,8 @@
         }
       ],
       "top_holder_name": "하성일",
-      "top_holder_ratio": 16.03,
-      "latest_report_date": "2026-09-17"
+      "top_holder_ratio": 16.8,
+      "latest_report_date": "2026-12-03"
     },
     {
       "code": "036570",
@@ -15688,10 +15668,10 @@
       "corp_name": "NC",
       "priority_snapshot": {
         "recommended_roe_base": 8.52,
-        "pbr": 1.05505,
+        "pbr": 1.07554,
         "estimated_n_base": 6,
-        "market_implied_n": 0.5,
-        "current_price": 186900
+        "market_implied_n": 0.7,
+        "current_price": 188500
       },
       "status": "000",
       "message": "정상",
@@ -15770,10 +15750,10 @@
       "corp_name": "한전기술",
       "priority_snapshot": {
         "recommended_roe_base": 8.5,
-        "pbr": 4.46104,
+        "pbr": 4.52504,
         "estimated_n_base": 4,
-        "market_implied_n": 15.5,
-        "current_price": 71300
+        "market_implied_n": 15.8,
+        "current_price": 82100
       },
       "status": "000",
       "message": "정상",
@@ -15832,10 +15812,10 @@
       "corp_name": "SGA솔루션즈",
       "priority_snapshot": {
         "recommended_roe_base": 8.48,
-        "pbr": 1.65708,
+        "pbr": 1.61475,
         "estimated_n_base": 4,
-        "market_implied_n": 0.9,
-        "current_price": 2560
+        "market_implied_n": 0.8,
+        "current_price": 2835
       },
       "status": "000",
       "message": "정상",
@@ -15914,10 +15894,10 @@
       "corp_name": "선진",
       "priority_snapshot": {
         "recommended_roe_base": 8.41,
-        "pbr": 0.32338,
+        "pbr": 0.32172,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 7710
+        "current_price": 7940
       },
       "status": "000",
       "message": "정상",
@@ -15956,10 +15936,10 @@
       "corp_name": "제일연마",
       "priority_snapshot": {
         "recommended_roe_base": 8.31,
-        "pbr": 0.54379,
+        "pbr": 0.55069,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 8740
+        "current_price": 8700
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -15974,10 +15954,10 @@
       "corp_name": "케이티알파",
       "priority_snapshot": {
         "recommended_roe_base": 8.3,
-        "pbr": 0.75025,
+        "pbr": 0.75177,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 4920
+        "current_price": 4985
       },
       "status": "000",
       "message": "정상",
@@ -16016,10 +15996,10 @@
       "corp_name": "삼정펄프",
       "priority_snapshot": {
         "recommended_roe_base": 8.21,
-        "pbr": 0.23062,
+        "pbr": 0.23671,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 24250
+        "current_price": 25050
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -16034,10 +16014,10 @@
       "corp_name": "한국공항",
       "priority_snapshot": {
         "recommended_roe_base": 8.19,
-        "pbr": 0.75787,
+        "pbr": 0.75093,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 108100
+        "current_price": 106800
       },
       "status": "000",
       "message": "정상",
@@ -16076,10 +16056,10 @@
       "corp_name": "브이엠",
       "priority_snapshot": {
         "recommended_roe_base": 8.19,
-        "pbr": 3.71781,
+        "pbr": 3.74645,
         "estimated_n_base": 6,
         "market_implied_n": 9.2,
-        "current_price": 39950
+        "current_price": 39400
       },
       "status": "000",
       "message": "정상",
@@ -16138,10 +16118,10 @@
       "corp_name": "오스테오닉",
       "priority_snapshot": {
         "recommended_roe_base": 8.15,
-        "pbr": 1.06037,
+        "pbr": 1.05898,
         "estimated_n_base": 6,
         "market_implied_n": 0.5,
-        "current_price": 3800
+        "current_price": 3890
       },
       "status": "000",
       "message": "정상",
@@ -16166,26 +16146,6 @@
             "ctr_stkrt": "16.07",
             "report_resn": "- 특별관계자 해소 및 지분율 변동에 따른 변동 "
           }
-        },
-        {
-          "holder_name": "지브이에이자산운용",
-          "report_date": "2026-06-08",
-          "ratio": 5.0,
-          "raw": {
-            "rcept_no": "20260608000390",
-            "rcept_dt": "2026-06-08",
-            "corp_code": "01082348",
-            "corp_name": "오스테오닉",
-            "report_tp": "약식",
-            "repror": "지브이에이자산운용",
-            "stkqy": "1,033,192",
-            "stkqy_irds": "1,033,192",
-            "stkrt": "5.00",
-            "stkrt_irds": "5.00",
-            "ctr_stkqy": "-",
-            "ctr_stkrt": "-",
-            "report_resn": " 5% 신규 보고 발생 "
-          }
         }
       ],
       "top_holder_name": "이동원",
@@ -16200,10 +16160,10 @@
       "corp_name": "NH투자증권",
       "priority_snapshot": {
         "recommended_roe_base": 8.08,
-        "pbr": 0.89035,
+        "pbr": 0.86214,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 24500
+        "current_price": 25100
       },
       "status": "000",
       "message": "정상",
@@ -16262,10 +16222,10 @@
       "corp_name": "액토즈소프트",
       "priority_snapshot": {
         "recommended_roe_base": 8.02,
-        "pbr": 0.18804,
+        "pbr": 0.19099,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 5170
+        "current_price": 5240
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -16280,10 +16240,10 @@
       "corp_name": "더블유게임즈",
       "priority_snapshot": {
         "recommended_roe_base": 7.96,
-        "pbr": 0.88566,
+        "pbr": 0.88886,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 55700
+        "current_price": 55900
       },
       "status": "000",
       "message": "정상",
@@ -16342,10 +16302,10 @@
       "corp_name": "스톤브릿지벤처스",
       "priority_snapshot": {
         "recommended_roe_base": 7.9,
-        "pbr": 0.71821,
+        "pbr": 0.72066,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 4400
+        "current_price": 4505
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -16360,10 +16320,10 @@
       "corp_name": "셀바이오휴먼텍",
       "priority_snapshot": {
         "recommended_roe_base": 7.79,
-        "pbr": 0.71464,
+        "pbr": 0.76787,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 5570
+        "current_price": 6110
       },
       "status": "000",
       "message": "정상",
@@ -16402,10 +16362,10 @@
       "corp_name": "한양증권",
       "priority_snapshot": {
         "recommended_roe_base": 7.73,
-        "pbr": 0.37241,
+        "pbr": 0.37319,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 18890
+        "current_price": 19080
       },
       "status": "000",
       "message": "정상",
@@ -16444,10 +16404,10 @@
       "corp_name": "GC메디아이",
       "priority_snapshot": {
         "recommended_roe_base": 7.67,
-        "pbr": 0.99467,
+        "pbr": 1.00328,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 2915
+        "current_price": 3005
       },
       "status": "000",
       "message": "정상",
@@ -16486,10 +16446,10 @@
       "corp_name": "동우팜투테이블",
       "priority_snapshot": {
         "recommended_roe_base": 7.62,
-        "pbr": 0.18627,
+        "pbr": 0.18657,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1863
+        "current_price": 1867
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -16504,10 +16464,10 @@
       "corp_name": "디바이스",
       "priority_snapshot": {
         "recommended_roe_base": 7.52,
-        "pbr": 0.72205,
+        "pbr": 0.7071,
         "estimated_n_base": 8,
         "market_implied_n": 0.0,
-        "current_price": 9610
+        "current_price": 9750
       },
       "status": "000",
       "message": "정상",
@@ -16566,10 +16526,10 @@
       "corp_name": "미래에셋증권",
       "priority_snapshot": {
         "recommended_roe_base": 7.4,
-        "pbr": 0.91368,
+        "pbr": 0.91009,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 25500
+        "current_price": 27550
       },
       "status": "000",
       "message": "정상",
@@ -16628,10 +16588,10 @@
       "corp_name": "HD한국조선해양",
       "priority_snapshot": {
         "recommended_roe_base": 7.25,
-        "pbr": 1.13972,
+        "pbr": 1.15159,
         "estimated_n_base": 4,
-        "market_implied_n": 0.6,
-        "current_price": 243500
+        "market_implied_n": 0.7,
+        "current_price": 253500
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -16646,10 +16606,10 @@
       "corp_name": "에스티팜",
       "priority_snapshot": {
         "recommended_roe_base": 7.18,
-        "pbr": 2.86566,
+        "pbr": 2.82809,
         "estimated_n_base": 6,
-        "market_implied_n": 20.3,
-        "current_price": 83400
+        "market_implied_n": 19.9,
+        "current_price": 83600
       },
       "status": "000",
       "message": "정상",
@@ -16708,10 +16668,10 @@
       "corp_name": "웹케시",
       "priority_snapshot": {
         "recommended_roe_base": 6.95,
-        "pbr": 0.64285,
+        "pbr": 0.65249,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 6020
+        "current_price": 6660
       },
       "status": "000",
       "message": "정상",
@@ -16770,10 +16730,10 @@
       "corp_name": "LB인베스트먼트",
       "priority_snapshot": {
         "recommended_roe_base": 6.94,
-        "pbr": 0.67664,
+        "pbr": 0.68299,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 3740
+        "current_price": 3780
       },
       "status": "000",
       "message": "정상",
@@ -16812,10 +16772,10 @@
       "corp_name": "디와이피엔에프",
       "priority_snapshot": {
         "recommended_roe_base": 6.89,
-        "pbr": 0.50333,
+        "pbr": 0.48973,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 7580
+        "current_price": 7700
       },
       "status": "000",
       "message": "정상",
@@ -16874,10 +16834,10 @@
       "corp_name": "HD현대에너지솔루션",
       "priority_snapshot": {
         "recommended_roe_base": 6.78,
-        "pbr": 1.85373,
+        "pbr": 1.84674,
         "estimated_n_base": 4,
         "market_implied_n": 8.2,
-        "current_price": 81200
+        "current_price": 90600
       },
       "status": "000",
       "message": "정상",
@@ -16916,10 +16876,10 @@
       "corp_name": "세명전기",
       "priority_snapshot": {
         "recommended_roe_base": 6.5,
-        "pbr": 0.89189,
+        "pbr": 1.01638,
         "estimated_n_base": 6,
-        "market_implied_n": 0.0,
-        "current_price": 6700
+        "market_implied_n": 0.1,
+        "current_price": 6560
       },
       "status": "000",
       "message": "정상",
@@ -16937,10 +16897,10 @@
       "corp_name": "SB성보",
       "priority_snapshot": {
         "recommended_roe_base": 6.47,
-        "pbr": 0.26855,
+        "pbr": 0.2705,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 2070
+        "current_price": 2075
       },
       "status": "000",
       "message": "정상",
@@ -16999,10 +16959,10 @@
       "corp_name": "솔본",
       "priority_snapshot": {
         "recommended_roe_base": 6.46,
-        "pbr": 0.62524,
+        "pbr": 0.63996,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 5000
+        "current_price": 5020
       },
       "status": "000",
       "message": "정상",
@@ -17041,10 +17001,10 @@
       "corp_name": "평화홀딩스",
       "priority_snapshot": {
         "recommended_roe_base": 6.45,
-        "pbr": 0.29802,
+        "pbr": 0.29152,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 3160
+        "current_price": 3165
       },
       "status": "000",
       "message": "정상",
@@ -17083,10 +17043,10 @@
       "corp_name": "한국카본",
       "priority_snapshot": {
         "recommended_roe_base": 6.42,
-        "pbr": 1.03613,
+        "pbr": 1.03309,
         "estimated_n_base": 6,
         "market_implied_n": 0.1,
-        "current_price": 13680
+        "current_price": 14250
       },
       "status": "000",
       "message": "정상",
@@ -17145,10 +17105,10 @@
       "corp_name": "아이컴포넌트",
       "priority_snapshot": {
         "recommended_roe_base": 6.32,
-        "pbr": 0.59586,
+        "pbr": 0.588,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 4490
+        "current_price": 4680
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -17163,10 +17123,10 @@
       "corp_name": "오성첨단소재",
       "priority_snapshot": {
         "recommended_roe_base": 6.23,
-        "pbr": 0.16282,
+        "pbr": 0.16497,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 7700
+        "current_price": 7690
       },
       "status": "000",
       "message": "정상",
@@ -17225,10 +17185,10 @@
       "corp_name": "휴네시온",
       "priority_snapshot": {
         "recommended_roe_base": 6.22,
-        "pbr": 0.45823,
+        "pbr": 0.45267,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 2420
+        "current_price": 2550
       },
       "status": "000",
       "message": "정상",
@@ -17267,10 +17227,10 @@
       "corp_name": "GKL",
       "priority_snapshot": {
         "recommended_roe_base": 6.03,
-        "pbr": 0.94159,
+        "pbr": 0.91713,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 6690
+        "current_price": 6960
       },
       "status": "000",
       "message": "정상",
@@ -17309,10 +17269,10 @@
       "corp_name": "엠앤씨솔루션",
       "priority_snapshot": {
         "recommended_roe_base": 5.57,
-        "pbr": 1.84997,
+        "pbr": 1.83995,
         "estimated_n_base": 6,
         "market_implied_n": 2.1,
-        "current_price": 13110
+        "current_price": 13490
       },
       "status": "000",
       "message": "정상",
@@ -17351,10 +17311,10 @@
       "corp_name": "베뉴지",
       "priority_snapshot": {
         "recommended_roe_base": 5.24,
-        "pbr": 0.23056,
+        "pbr": 0.22627,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 3155
+        "current_price": 3270
       },
       "status": "000",
       "message": "정상",
@@ -17413,10 +17373,10 @@
       "corp_name": "PS일렉트로닉스",
       "priority_snapshot": {
         "recommended_roe_base": 4.9,
-        "pbr": 2.31908,
+        "pbr": 2.41224,
         "estimated_n_base": 4,
-        "market_implied_n": 5.8,
-        "current_price": 7090
+        "market_implied_n": 6.2,
+        "current_price": 7730
       },
       "status": "000",
       "message": "정상",
@@ -17424,11 +17384,11 @@
       "holders": [
         {
           "holder_name": "유대규",
-          "report_date": "2026-11-16",
+          "report_date": "2026-12-02",
           "ratio": 28.34,
           "raw": {
-            "rcept_no": "20261116001128",
-            "rcept_dt": "2026-11-16",
+            "rcept_no": "20261202000293",
+            "rcept_dt": "2026-12-02",
             "corp_code": "01015160",
             "corp_name": "PS일렉트로닉스",
             "report_tp": "일반",
@@ -17437,15 +17397,15 @@
             "stkqy_irds": "0",
             "stkrt": "28.34",
             "stkrt_irds": "0.00",
-            "ctr_stkqy": "5,878,739",
-            "ctr_stkrt": "12.61",
-            "report_resn": "담보계약의 연장 및 변경"
+            "ctr_stkqy": "6,794,770",
+            "ctr_stkrt": "14.57",
+            "report_resn": "담보계약의 신규 체결"
           }
         }
       ],
       "top_holder_name": "유대규",
       "top_holder_ratio": 28.34,
-      "latest_report_date": "2026-11-16"
+      "latest_report_date": "2026-12-02"
     },
     {
       "code": "006910",
@@ -17455,10 +17415,10 @@
       "corp_name": "보성파워텍",
       "priority_snapshot": {
         "recommended_roe_base": 4.86,
-        "pbr": 1.83768,
+        "pbr": 1.89076,
         "estimated_n_base": 4,
-        "market_implied_n": 2.8,
-        "current_price": 4680
+        "market_implied_n": 2.9,
+        "current_price": 5030
       },
       "status": "000",
       "message": "정상",
@@ -17497,10 +17457,10 @@
       "corp_name": "에스코넥",
       "priority_snapshot": {
         "recommended_roe_base": 4.55,
-        "pbr": 0.31522,
+        "pbr": 0.31686,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1545
+        "current_price": 1551
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -17515,10 +17475,10 @@
       "corp_name": "쿠콘",
       "priority_snapshot": {
         "recommended_roe_base": 4.2,
-        "pbr": 1.12165,
+        "pbr": 1.12982,
         "estimated_n_base": 6,
         "market_implied_n": 0.8,
-        "current_price": 21050
+        "current_price": 24900
       },
       "status": "000",
       "message": "정상",
@@ -17597,10 +17557,10 @@
       "corp_name": "카페24",
       "priority_snapshot": {
         "recommended_roe_base": 4.03,
-        "pbr": 1.23805,
+        "pbr": 1.50735,
         "estimated_n_base": 4,
-        "market_implied_n": 1.2,
-        "current_price": 13770
+        "market_implied_n": 2.4,
+        "current_price": 17240
       },
       "status": "000",
       "message": "정상",
@@ -17639,10 +17599,10 @@
       "corp_name": "오킨스전자",
       "priority_snapshot": {
         "recommended_roe_base": 3.52,
-        "pbr": 4.00005,
+        "pbr": 4.12393,
         "estimated_n_base": 4,
-        "market_implied_n": 8.0,
-        "current_price": 15150
+        "market_implied_n": 8.2,
+        "current_price": 15610
       },
       "status": "000",
       "message": "정상",
@@ -17721,10 +17681,10 @@
       "corp_name": "엔에프씨",
       "priority_snapshot": {
         "recommended_roe_base": 3.3,
-        "pbr": 1.56616,
+        "pbr": 1.59003,
         "estimated_n_base": 8,
-        "market_implied_n": 2.5,
-        "current_price": 6720
+        "market_implied_n": 2.6,
+        "current_price": 6600
       },
       "status": "000",
       "message": "정상",
@@ -17783,10 +17743,10 @@
       "corp_name": "성우전자",
       "priority_snapshot": {
         "recommended_roe_base": 3.15,
-        "pbr": 0.29612,
+        "pbr": 0.29273,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2155
+        "current_price": 2165
       },
       "status": "000",
       "message": "정상",
@@ -17845,10 +17805,10 @@
       "corp_name": "나래나노텍",
       "priority_snapshot": {
         "recommended_roe_base": 2.77,
-        "pbr": 0.55917,
+        "pbr": 0.55592,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 6870
+        "current_price": 6910
       },
       "status": "000",
       "message": "정상",
@@ -17887,10 +17847,10 @@
       "corp_name": "RF머트리얼즈",
       "priority_snapshot": {
         "recommended_roe_base": 2.73,
-        "pbr": 6.19566,
+        "pbr": 5.99385,
         "estimated_n_base": 6,
-        "market_implied_n": 18.6,
-        "current_price": 29250
+        "market_implied_n": 18.1,
+        "current_price": 31100
       },
       "status": "000",
       "message": "정상",
@@ -17969,10 +17929,10 @@
       "corp_name": "글로벌텍스프리",
       "priority_snapshot": {
         "recommended_roe_base": 2.39,
-        "pbr": 2.61703,
+        "pbr": 2.67094,
         "estimated_n_base": 4,
-        "market_implied_n": 3.2,
-        "current_price": 6420
+        "market_implied_n": 3.3,
+        "current_price": 6530
       },
       "status": "000",
       "message": "정상",
@@ -18071,10 +18031,10 @@
       "corp_name": "동아엘텍",
       "priority_snapshot": {
         "recommended_roe_base": 2.26,
-        "pbr": 0.47228,
+        "pbr": 0.47577,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 5380
+        "current_price": 5630
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -18089,10 +18049,10 @@
       "corp_name": "우리기술투자",
       "priority_snapshot": {
         "recommended_roe_base": 2.14,
-        "pbr": 0.42287,
+        "pbr": 0.42515,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 4665
+        "current_price": 4605
       },
       "status": "000",
       "message": "정상",
@@ -18100,11 +18060,11 @@
       "holders": [
         {
           "holder_name": "이완근",
-          "report_date": "2026-10-01",
+          "report_date": "2026-12-03",
           "ratio": 32.53,
           "raw": {
-            "rcept_no": "20261001000381",
-            "rcept_dt": "2026-10-01",
+            "rcept_no": "20261203000365",
+            "rcept_dt": "2026-12-03",
             "corp_code": "00231664",
             "corp_name": "우리기술투자",
             "report_tp": "일반",
@@ -18115,13 +18075,13 @@
             "stkrt_irds": "0",
             "ctr_stkqy": "18,856,902",
             "ctr_stkrt": "23.63",
-            "report_resn": "최대주주 특별관계자 보유주식 담보계약 변경"
+            "report_resn": "최대주주 보유주식 담보계약 변경"
           }
         }
       ],
       "top_holder_name": "이완근",
       "top_holder_ratio": 32.53,
-      "latest_report_date": "2026-10-01"
+      "latest_report_date": "2026-12-03"
     },
     {
       "code": "004920",
@@ -18131,10 +18091,10 @@
       "corp_name": "씨아이테크",
       "priority_snapshot": {
         "recommended_roe_base": 1.31,
-        "pbr": 0.32977,
+        "pbr": 0.33097,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 5480
+        "current_price": 5600
       },
       "status": "000",
       "message": "정상",
@@ -18233,10 +18193,10 @@
       "corp_name": "더핑크퐁컴퍼니",
       "priority_snapshot": {
         "recommended_roe_base": 1.1,
-        "pbr": 0.75199,
+        "pbr": 0.76253,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 10810
+        "current_price": 11160
       },
       "status": "000",
       "message": "정상",
@@ -18295,10 +18255,10 @@
       "corp_name": "엔투텍",
       "priority_snapshot": {
         "recommended_roe_base": 0.75,
-        "pbr": 0.34179,
+        "pbr": 0.33924,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1479
+        "current_price": 1485
       },
       "status": "000",
       "message": "정상",
@@ -18377,10 +18337,10 @@
       "corp_name": "서전기전",
       "priority_snapshot": {
         "recommended_roe_base": 0.7,
-        "pbr": 1.06368,
+        "pbr": 1.14866,
         "estimated_n_base": 4,
-        "market_implied_n": 0.2,
-        "current_price": 4105
+        "market_implied_n": 0.6,
+        "current_price": 4210
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -18395,10 +18355,10 @@
       "corp_name": "한빛소프트",
       "priority_snapshot": {
         "recommended_roe_base": -0.52,
-        "pbr": 1.15557,
+        "pbr": 1.14766,
         "estimated_n_base": 4,
         "market_implied_n": 0.3,
-        "current_price": 1011
+        "current_price": 1020
       },
       "status": "000",
       "message": "정상",
@@ -18440,7 +18400,7 @@
         "pbr": 1.99862,
         "estimated_n_base": 4,
         "market_implied_n": 5.0,
-        "current_price": 6410
+        "current_price": 6520
       },
       "status": "000",
       "message": "정상",
@@ -18479,10 +18439,10 @@
       "corp_name": "소프트캠프",
       "priority_snapshot": {
         "recommended_roe_base": -1.54,
-        "pbr": 1.59724,
+        "pbr": 1.58844,
         "estimated_n_base": 4,
         "market_implied_n": 1.4,
-        "current_price": 5410
+        "current_price": 5500
       },
       "status": "000",
       "message": "정상",
@@ -18524,7 +18484,7 @@
         "pbr": 0.24178,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 2537
+        "current_price": 2595
       },
       "status": "000",
       "message": "정상",
@@ -18563,10 +18523,10 @@
       "corp_name": "네오위즈홀딩스",
       "priority_snapshot": {
         "recommended_roe_base": -2.4,
-        "pbr": 0.30194,
+        "pbr": 0.31367,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 18140
+        "current_price": 18330
       },
       "status": "000",
       "message": "정상",
@@ -18605,10 +18565,10 @@
       "corp_name": "씨에스베어링",
       "priority_snapshot": {
         "recommended_roe_base": -2.97,
-        "pbr": 1.0268,
+        "pbr": 1.07501,
         "estimated_n_base": 4,
-        "market_implied_n": 0.2,
-        "current_price": 4165
+        "market_implied_n": 0.6,
+        "current_price": 4425
       },
       "status": "000",
       "message": "정상",
@@ -18647,10 +18607,10 @@
       "corp_name": "아이앤씨",
       "priority_snapshot": {
         "recommended_roe_base": -4.22,
-        "pbr": 2.61544,
+        "pbr": 2.74664,
         "estimated_n_base": 4,
-        "market_implied_n": 8.6,
-        "current_price": 6270
+        "market_implied_n": 9.1,
+        "current_price": 6440
       },
       "status": "000",
       "message": "정상",
@@ -18689,10 +18649,10 @@
       "corp_name": "유니온",
       "priority_snapshot": {
         "recommended_roe_base": -4.3,
-        "pbr": 0.25851,
+        "pbr": 0.24592,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 2310
+        "current_price": 2405
       },
       "status": "000",
       "message": "정상",
@@ -18751,10 +18711,10 @@
       "corp_name": "오스코텍",
       "priority_snapshot": {
         "recommended_roe_base": -4.9,
-        "pbr": 6.0552,
+        "pbr": 6.15239,
         "estimated_n_base": 4,
-        "market_implied_n": 5.7,
-        "current_price": 31550
+        "market_implied_n": 5.8,
+        "current_price": 33400
       },
       "status": "000",
       "message": "정상",
@@ -18833,10 +18793,10 @@
       "corp_name": "유바이오로직스",
       "priority_snapshot": {
         "recommended_roe_base": -6.33,
-        "pbr": 1.52673,
+        "pbr": 1.50288,
         "estimated_n_base": 6,
-        "market_implied_n": 1.3,
-        "current_price": 8790
+        "market_implied_n": 1.2,
+        "current_price": 8880
       },
       "status": "000",
       "message": "정상",
@@ -18875,10 +18835,10 @@
       "corp_name": "JW신약",
       "priority_snapshot": {
         "recommended_roe_base": -7.66,
-        "pbr": 3.06964,
+        "pbr": 3.01099,
         "estimated_n_base": 2,
         "market_implied_n": 2.2,
-        "current_price": 2317
+        "current_price": 2375
       },
       "status": "000",
       "message": "정상",
@@ -18917,10 +18877,10 @@
       "corp_name": "키네마스터",
       "priority_snapshot": {
         "recommended_roe_base": -8.67,
-        "pbr": 0.75985,
+        "pbr": 0.7603,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1687
+        "current_price": 1706
       },
       "status": "000",
       "message": "정상",
@@ -18959,10 +18919,10 @@
       "corp_name": "디모아",
       "priority_snapshot": {
         "recommended_roe_base": -9.81,
-        "pbr": 0.25969,
+        "pbr": 0.26451,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 2445
+        "current_price": 2590
       },
       "status": "000",
       "message": "정상",
@@ -19021,10 +18981,10 @@
       "corp_name": "온코닉테라퓨틱스",
       "priority_snapshot": {
         "recommended_roe_base": -9.95,
-        "pbr": 7.31636,
+        "pbr": 7.3622,
         "estimated_n_base": 4,
         "market_implied_n": 9.7,
-        "current_price": 12890
+        "current_price": 13170
       },
       "status": "000",
       "message": "정상",
@@ -19063,10 +19023,10 @@
       "corp_name": "에이치브이엠",
       "priority_snapshot": {
         "recommended_roe_base": -10.07,
-        "pbr": 5.09363,
+        "pbr": 5.22466,
         "estimated_n_base": 6,
-        "market_implied_n": 13.9,
-        "current_price": 64500
+        "market_implied_n": 14.2,
+        "current_price": 66100
       },
       "status": "000",
       "message": "정상",
@@ -19113,6 +19073,26 @@
           }
         },
         {
+          "holder_name": "KB자산운용",
+          "report_date": "2026-12-02",
+          "ratio": 6.46,
+          "raw": {
+            "rcept_no": "20261202000374",
+            "rcept_dt": "2026-12-02",
+            "corp_code": "01011368",
+            "corp_name": "에이치브이엠",
+            "report_tp": "약식",
+            "repror": "KB자산운용",
+            "stkqy": "826,869",
+            "stkqy_irds": "219,119",
+            "stkrt": "6.46",
+            "stkrt_irds": "1.41",
+            "ctr_stkqy": "-",
+            "ctr_stkrt": "-",
+            "report_resn": "1%이상 변동"
+          }
+        },
+        {
           "holder_name": "국민연금공단",
           "report_date": "2026-04-01",
           "ratio": 5.06,
@@ -19131,31 +19111,11 @@
             "ctr_stkrt": "-",
             "report_resn": "단순추가취득/처분"
           }
-        },
-        {
-          "holder_name": "KB자산운용",
-          "report_date": "2026-07-02",
-          "ratio": 5.05,
-          "raw": {
-            "rcept_no": "20260702000467",
-            "rcept_dt": "2026-07-02",
-            "corp_code": "01011368",
-            "corp_name": "에이치브이엠",
-            "report_tp": "약식",
-            "repror": "KB자산운용",
-            "stkqy": "607,750",
-            "stkqy_irds": "607,750",
-            "stkrt": "5.05",
-            "stkrt_irds": "5.05",
-            "ctr_stkqy": "-",
-            "ctr_stkrt": "-",
-            "report_resn": "5%이상 신규보유"
-          }
         }
       ],
       "top_holder_name": "문승호",
       "top_holder_ratio": 34.16,
-      "latest_report_date": "2026-10-06"
+      "latest_report_date": "2026-12-02"
     },
     {
       "code": "065150",
@@ -19165,10 +19125,10 @@
       "corp_name": "대산F&B",
       "priority_snapshot": {
         "recommended_roe_base": -11.11,
-        "pbr": 0.64549,
+        "pbr": 0.65672,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 1177
+        "current_price": 1199
       },
       "status": "000",
       "message": "정상",
@@ -19227,10 +19187,10 @@
       "corp_name": "다원넥스뷰",
       "priority_snapshot": {
         "recommended_roe_base": -11.5,
-        "pbr": 5.46046,
+        "pbr": 5.05093,
         "estimated_n_base": 6,
-        "market_implied_n": 10.2,
-        "current_price": 14450
+        "market_implied_n": 9.5,
+        "current_price": 15120
       },
       "status": "000",
       "message": "정상",
@@ -19289,10 +19249,10 @@
       "corp_name": "나이벡",
       "priority_snapshot": {
         "recommended_roe_base": -12.86,
-        "pbr": 3.81976,
+        "pbr": 3.7943,
         "estimated_n_base": 4,
-        "market_implied_n": 19.2,
-        "current_price": 15040
+        "market_implied_n": 19.0,
+        "current_price": 15530
       },
       "status": "013",
       "message": "조회된 데이타가 없습니다.",
@@ -19307,10 +19267,10 @@
       "corp_name": "엣지파운드리",
       "priority_snapshot": {
         "recommended_roe_base": -13.64,
-        "pbr": 0.17075,
+        "pbr": 0.17958,
         "estimated_n_base": 2,
         "market_implied_n": 0.0,
-        "current_price": 1330
+        "current_price": 1374
       },
       "status": "000",
       "message": "정상",
@@ -19429,10 +19389,10 @@
       "corp_name": "삼성제약",
       "priority_snapshot": {
         "recommended_roe_base": -13.64,
-        "pbr": 1.98398,
+        "pbr": 1.92102,
         "estimated_n_base": 2,
-        "market_implied_n": 10.4,
-        "current_price": 1300
+        "market_implied_n": 9.7,
+        "current_price": 1326
       },
       "status": "000",
       "message": "정상",
@@ -19471,10 +19431,10 @@
       "corp_name": "케어랩스",
       "priority_snapshot": {
         "recommended_roe_base": -15.45,
-        "pbr": 0.6524,
+        "pbr": 0.64057,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 2145
+        "current_price": 2190
       },
       "status": "000",
       "message": "정상",
@@ -19513,10 +19473,10 @@
       "corp_name": "플리토",
       "priority_snapshot": {
         "recommended_roe_base": -16.75,
-        "pbr": 4.43664,
+        "pbr": 4.4785,
         "estimated_n_base": 4,
-        "market_implied_n": 3.2,
-        "current_price": 7410
+        "market_implied_n": 3.3,
+        "current_price": 7730
       },
       "status": "000",
       "message": "정상",
@@ -19576,10 +19536,10 @@
       "corp_name": "HLB제넥스",
       "priority_snapshot": {
         "recommended_roe_base": -17.26,
-        "pbr": 1.16305,
+        "pbr": 1.14222,
         "estimated_n_base": 4,
         "market_implied_n": 0.1,
-        "current_price": 1706
+        "current_price": 1735
       },
       "status": "000",
       "message": "정상",
@@ -19638,10 +19598,10 @@
       "corp_name": "일월지엠엘",
       "priority_snapshot": {
         "recommended_roe_base": -17.55,
-        "pbr": 1.16621,
+        "pbr": 1.19023,
         "estimated_n_base": 2,
-        "market_implied_n": 1.0,
-        "current_price": 2240
+        "market_implied_n": 1.2,
+        "current_price": 2200
       },
       "status": "000",
       "message": "정상",
@@ -19680,10 +19640,10 @@
       "corp_name": "영우디에스피",
       "priority_snapshot": {
         "recommended_roe_base": -20.21,
-        "pbr": 1.12372,
+        "pbr": 1.1271,
         "estimated_n_base": 4,
         "market_implied_n": 0.5,
-        "current_price": 1003
+        "current_price": 1000
       },
       "status": "000",
       "message": "정상",
@@ -19762,10 +19722,10 @@
       "corp_name": "베셀",
       "priority_snapshot": {
         "recommended_roe_base": -26.91,
-        "pbr": 0.22217,
+        "pbr": 0.2149,
         "estimated_n_base": 4,
         "market_implied_n": 0.0,
-        "current_price": 866
+        "current_price": 857
       },
       "status": "000",
       "message": "정상",
@@ -19844,10 +19804,10 @@
       "corp_name": "SAMG엔터",
       "priority_snapshot": {
         "recommended_roe_base": -55.73,
-        "pbr": 1.72429,
+        "pbr": 1.76275,
         "estimated_n_base": 6,
         "market_implied_n": 0.8,
-        "current_price": 15530
+        "current_price": 15750
       },
       "status": "000",
       "message": "정상",
@@ -19886,10 +19846,10 @@
       "corp_name": "진코스텍",
       "priority_snapshot": {
         "recommended_roe_base": -56.75,
-        "pbr": 1.02549,
+        "pbr": 1.01839,
         "estimated_n_base": 6,
         "market_implied_n": 0.0,
-        "current_price": 11370
+        "current_price": 11550
       },
       "status": "000",
       "message": "정상",
@@ -19931,7 +19891,7 @@
         "pbr": 0.22314,
         "estimated_n_base": 2,
         "market_implied_n": 0.0,
-        "current_price": 35600
+        "current_price": 37000
       },
       "status": "000",
       "message": "정상",
