@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T10:25:22.960705+00:00",
+  "generated_at_utc": "2026-12-10T11:35:07.303846+00:00",
   "file_count": 38,
   "files": [
     {
@@ -144,20 +144,20 @@
     },
     {
       "file": "data/market_heatmap.json",
-      "bytes": 1396187,
+      "bytes": 1396065,
       "source": [
         "Naver Finance market cap and sectors",
         "Nasdaq screener and Yahoo Finance snapshot"
       ],
       "count": 3600,
-      "data_date": "2026-12-09T22:42:31.672215+00:00"
+      "data_date": "2026-12-10T11:35:05.415187+00:00"
     },
     {
       "file": "data/market_indices.json",
-      "bytes": 645131,
+      "bytes": 645164,
       "source": "Yahoo Finance Chart + Naver Finance index daily",
       "count": 8,
-      "data_date": "2026-12-09T22:38:37.274626+00:00"
+      "data_date": "2026-12-10T11:23:26.798372+00:00"
     },
     {
       "file": "data/market_sum.json",
@@ -213,48 +213,48 @@
     },
     {
       "file": "data/treasury_yields.json",
-      "bytes": 7466,
+      "bytes": 7468,
       "source": null,
       "count": null,
-      "data_date": "2026-12-09T07:46:54Z"
+      "data_date": "2026-12-10T11:23:26Z"
     },
     {
       "file": "data/us_finnhub.json",
-      "bytes": 18359193,
+      "bytes": 18359162,
       "source": "Finnhub API",
       "count": 100,
-      "data_date": "2026-12-09T07:57:07.922858+00:00"
+      "data_date": "2026-12-10T11:35:03.130533+00:00"
     },
     {
       "file": "data/us_finra_short_interest.json",
-      "bytes": 10623709,
+      "bytes": 10630296,
       "source": "FINRA Consolidated Short Interest API",
-      "count": 22538,
-      "data_date": "2026-11-13"
+      "count": 22555,
+      "data_date": "2026-11-30"
     },
     {
       "file": "data/us_finra_short_volume.json",
-      "bytes": 4393360,
+      "bytes": 4346456,
       "source": "FINRA Reg SHO Daily Short Sale Volume",
-      "count": 15239,
-      "data_date": "2026-12-08"
+      "count": 15073,
+      "data_date": "2026-12-09"
     },
     {
       "file": "data/us_market_snapshot.json",
-      "bytes": 8857150,
+      "bytes": 8855692,
       "source": [
         "Nasdaq stock screener",
         "Yahoo Finance Chart"
       ],
       "count": 6965,
-      "data_date": "2026-12-09T07:47:08.494035+00:00"
+      "data_date": "2026-12-10T11:23:52.342595+00:00"
     },
     {
       "file": "data/us_sec_filings.json",
-      "bytes": 774577,
+      "bytes": 772736,
       "source": "SEC EDGAR Full-Text Search and company ticker mapping",
       "count": 200,
-      "data_date": "2026-12-09T07:49:58.423142+00:00"
+      "data_date": "2026-12-10T11:27:49.844665+00:00"
     },
     {
       "file": "data/valuation_gap_progress.json",
