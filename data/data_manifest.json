@@ -1,13 +1,13 @@
 {
-  "generated_at_utc": "2026-12-11T23:32:00.022064+00:00",
+  "generated_at_utc": "2026-12-12T01:44:15.832472+00:00",
   "file_count": 38,
   "files": [
     {
       "file": "data/ai_market_briefing.json",
-      "bytes": 3251,
+      "bytes": 3321,
       "source": "Gemini API + locally collected market JSON",
       "count": null,
-      "data_date": "2026-12-11T00:51:51.816315+00:00"
+      "data_date": "2026-12-12T01:44:14.139354+00:00"
     },
     {
       "file": "data/dart_corp_codes.json",
@@ -25,20 +25,20 @@
     },
     {
       "file": "data/dart_disclosures.json",
-      "bytes": 780952,
+      "bytes": 871015,
       "source": "OpenDART disclosure list API",
-      "count": 2303,
-      "data_date": "2026-12-11T00:41:05.293746+00:00"
+      "count": 2565,
+      "data_date": "2026-12-12T01:36:15.258506+00:00"
     },
     {
       "file": "data/dart_event_details.json",
-      "bytes": 42507,
+      "bytes": 43998,
       "source": [
         "OpenDART document.xml",
         "OpenDART DS005 major event APIs"
       ],
       "count": null,
-      "data_date": "2026-12-11T00:51:14.898631+00:00"
+      "data_date": "2026-12-12T01:43:50.766931+00:00"
     },
     {
       "file": "data/dart_financial_interim.json",
@@ -70,20 +70,20 @@
     },
     {
       "file": "data/dart_insider_trades.json",
-      "bytes": 480584,
+      "bytes": 454493,
       "source": [
         "OpenDART elestock.json",
         "OpenDART document.xml"
       ],
-      "count": 342,
-      "data_date": "2026-12-11T00:51:14.898744+00:00"
+      "count": 331,
+      "data_date": "2026-12-12T01:43:50.767048+00:00"
     },
     {
       "file": "data/dart_major_holders.json",
-      "bytes": 619034,
+      "bytes": 619822,
       "source": "OpenDART majorstock.json",
       "count": 384,
-      "data_date": "2026-12-11T00:39:53.078531+00:00"
+      "data_date": "2026-12-12T01:35:15.916247+00:00"
     },
     {
       "file": "data/financial_n_estimates.json",
@@ -127,41 +127,41 @@
     },
     {
       "file": "data/krx_openapi.json",
-      "bytes": 38936,
+      "bytes": 4077,
       "source": "KRX Data Marketplace Open API",
       "count": null,
-      "data_date": "2026-12-11T00:27:57.211885+00:00",
+      "data_date": "2026-12-12T01:25:35.468359+00:00",
       "dataset_status": {
-        "kospi_stocks": "not_authorized",
-        "kosdaq_stocks": "not_authorized",
-        "konex_stocks": "not_authorized",
-        "etf": "not_authorized",
-        "krx_indices": "ok",
-        "kospi_indices": "ok",
-        "kosdaq_indices": "ok",
-        "government_bonds": "not_authorized"
+        "kospi_stocks": "empty",
+        "kosdaq_stocks": "empty",
+        "konex_stocks": "empty",
+        "etf": "empty",
+        "krx_indices": "empty",
+        "kospi_indices": "empty",
+        "kosdaq_indices": "empty",
+        "government_bonds": "empty"
       }
     },
     {
       "file": "data/market_heatmap.json",
-      "bytes": 1396317,
+      "bytes": 1397806,
       "source": [
         "Naver Finance market cap and sectors",
         "Nasdaq screener and Yahoo Finance snapshot"
       ],
       "count": 3600,
-      "data_date": "2026-12-11T12:23:42.327044+00:00"
+      "data_date": "2026-12-12T01:28:57.063541+00:00"
     },
     {
       "file": "data/market_indices.json",
-      "bytes": 645183,
+      "bytes": 645184,
       "source": "Yahoo Finance Chart + Naver Finance index daily",
       "count": 8,
-      "data_date": "2026-12-11T12:09:49.888609+00:00"
+      "data_date": "2026-12-12T00:41:20.249071+00:00"
     },
     {
       "file": "data/market_sum.json",
-      "bytes": 4325997,
+      "bytes": 4330967,
       "source": [
         "https://stock.naver.com/api/domestic/market/stock/default?marketType=KOSPI",
         "https://stock.naver.com/api/domestic/market/stock/default?marketType=KOSDAQ",
@@ -169,11 +169,11 @@
         "https://m.stock.naver.com/api/stocks/marketValue/KOSDAQ"
       ],
       "count": 4327,
-      "data_date": "2026-12-11T00:30:44.872021+00:00"
+      "data_date": "2026-12-12T01:27:44.270323+00:00"
     },
     {
       "file": "data/market_sum_by_roe.json",
-      "bytes": 4326019,
+      "bytes": 4330989,
       "source": [
         "https://stock.naver.com/api/domestic/market/stock/default?marketType=KOSPI",
         "https://stock.naver.com/api/domestic/market/stock/default?marketType=KOSDAQ",
@@ -181,21 +181,21 @@
         "https://m.stock.naver.com/api/stocks/marketValue/KOSDAQ"
       ],
       "count": 4327,
-      "data_date": "2026-12-11T00:30:44.872021+00:00"
+      "data_date": "2026-12-12T01:27:44.270323+00:00"
     },
     {
       "file": "data/naver_etf_brands.json",
-      "bytes": 23799,
+      "bytes": 23886,
       "source": "Naver Finance ETF",
       "count": null,
-      "data_date": "2026-12-11T00:27:52Z"
+      "data_date": "2026-12-12T00:41:18Z"
     },
     {
       "file": "data/naver_news.json",
-      "bytes": 268880,
+      "bytes": 329240,
       "source": "NAVER Search API / news",
-      "count": 349,
-      "data_date": "2026-12-11T23:31:58.645311+00:00"
+      "count": 430,
+      "data_date": "2026-12-12T01:44:09.443368+00:00"
     },
     {
       "file": "data/naver_year_end_prices.json",
@@ -265,10 +265,10 @@
     },
     {
       "file": "data/valuation_metrics.json",
-      "bytes": 9215859,
+      "bytes": 9216157,
       "source": "OpenDART full financial statements",
       "count": null,
-      "data_date": "2026-12-11T12:42:20.288686+00:00"
+      "data_date": "2026-12-12T01:28:51.423367+00:00"
     },
     {
       "file": "data/valuation_original_audit_progress.json",
