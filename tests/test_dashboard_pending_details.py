@@ -125,10 +125,15 @@ class DashboardPendingDetailTests(unittest.TestCase):
         )
         self.assertNotIn('id="growth-rate-input"', html)
         self.assertNotIn("growthRate", script)
-        # Terminal growth is an independent FCFE input. It must never
-        # participate in the existing book-value fair price or A/B/C cards.
-        before, cashflow = script.split("function renderMarketCashflow(", 1)
+        # Only the two discounted series share terminal growth. The
+        # book-value scenario and A/B/C fair price remain independent.
+        before, expectations = script.split("function renderMarketExpectations(", 1)
+        earnings, cashflow = expectations.split("function renderMarketCashflow(", 1)
         cashflow, after = cashflow.split("function renderSelectedSummary(", 1)
+        self.assertIn("영구성장률", earnings)
+        self.assertIn("reverseDiscountedEarnings(cap, metrics.owners_net_income, discount, g,", earnings)
+        self.assertIn("reverseFcfe(cap, scenario.base, discount, g)", cashflow)
+        self.assertNotIn("perpetual", earnings.split("function updatePbr()", 1)[1])
         self.assertIn("영구성장률", cashflow)
         self.assertNotIn("영구성장률", before + after)
         fair_price = script.split("function compoundFairPrice(", 1)[1].split("function marketImpliedN(", 1)[0]

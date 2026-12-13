@@ -6,7 +6,7 @@ const context = { console, Intl };
 vm.createContext(context);
 const source = fs.readFileSync("script.js", "utf8").split("\nbindFeatureControls();")[0];
 vm.runInContext(source, context);
-const { reverseThreeYearEarnings, issuerMarketCap, marketAnnualHistory, reverseFcfe, cashflowScenario } = context;
+const { reverseThreeYearEarnings, reverseDiscountedEarnings, issuerMarketCap, marketAnnualHistory, reverseFcfe, cashflowScenario } = context;
 const close = (a, b) => assert.ok(Math.abs(a - b) < Math.max(1, Math.abs(b)) * 1e-10, `${a} != ${b}`);
 const read = name => JSON.parse(fs.readFileSync(`data/${name}.json`, "utf8"));
 const annual = [
@@ -25,6 +25,32 @@ close(reverseThreeYearEarnings(1000, 800, 10, model.impliedPbr, 15, annual).requ
 assert.equal(reverseThreeYearEarnings(1000, 800, 10, 0, 15, annual), null);
 assert.equal(reverseThreeYearEarnings(1000, 800, 10, 1, 15, annual.slice(1)).future[0].revenue, null);
 assert.equal(reverseThreeYearEarnings(100, 800, 10, 1, 15, annual).future[0].revenue, null);
+
+// Independent forward valuation with a year-four perpetuity.
+function presentValue(series, r, g) {
+  const terminal = series[2] * (1 + g) / (r - g);
+  return series[0] / (1 + r) + series[1] / (1 + r) ** 2 + (series[2] + terminal) / (1 + r) ** 3;
+}
+// COSMAX, 2026-12 snapshot. Keep amounts in won, including the TTM numerator.
+const shares = 11349509;
+const cap = 344000 * shares;
+const lastIncome = 217899620931;
+const earnings = reverseDiscountedEarnings(cap, lastIncome, 10, 3, 0.04194005341327407, shares);
+close(earnings.growthPct, 10.444220447126163);
+close(earnings.incomePV + earnings.terminalPV, cap);
+close(earnings.future[2].income / 1e8, 2935.522795269499);
+close(earnings.future[0].revenue / 1e8, 57381.31406821659);
+close(presentValue(earnings.future.map(row => row.eps), 0.1, 0.03), 344000);
+const alternate = reverseDiscountedEarnings(cap, lastIncome, 10, 3, 0.0585, null);
+close(alternate.future[0].income, earnings.future[0].income);
+close(alternate.future[0].revenue, earnings.future[0].income / 0.0585);
+assert.equal(alternate.future[0].eps, null);
+assert.equal(reverseDiscountedEarnings(cap, lastIncome, 10, 3, null, shares).future[0].revenue, null);
+assert.equal(reverseDiscountedEarnings(cap, 0, 10, 3, 0.05, shares), null);
+assert.equal(reverseDiscountedEarnings(cap, -50, 10, 3, 0.05, shares), null);
+assert.equal(reverseDiscountedEarnings(cap, lastIncome, 3, 3, 0.05, shares), null);
+assert.ok(reverseDiscountedEarnings(cap, lastIncome, 10, 2).growthPct > earnings.growthPct);
+assert.ok(reverseDiscountedEarnings(cap, lastIncome, 11, 3).growthPct > earnings.growthPct);
 
 // A lumpy project counts once, averaged over three years. A 0 override is intentional.
 const plan = cashflowScenario(annual, [0, 80]);
@@ -66,6 +92,12 @@ for (const stock of quotes) {
   const rows = marketAnnualHistory(m, histories[m.financial_ticker], []);
   const res = reverseThreeYearEarnings(cap, m.owners_equity, 10, 1, m.roe_pct, rows);
   close(res.future[2].equity / 1.1 ** 3, cap);
+  const discounted = reverseDiscountedEarnings(cap, m.owners_net_income, 10, 3, res.margin);
+  if (m.owners_net_income > 0) {
+    close(presentValue(discounted.future.map(row => row.income), 0.1, 0.03), cap);
+  } else {
+    assert.equal(discounted, null);
+  }
   const cf = reverseFcfe(cap, cashflowScenario(rows, []).base, 10, 2);
   close(cf.required.reduce((s, f, i) => s + f / 1.1 ** (i + 1), cf.terminalPV), cap);
   count++;
