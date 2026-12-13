@@ -21,6 +21,10 @@
 상단의 고정 메뉴 아래에는 8개 주요 시장의 가격·등락률을 한 줄로 표시합니다.
 시장을 선택하면 확대 차트가 열리며, 모바일에서는 시장 요약과 메뉴를 가로로 넘겨 봅니다.
 헤더에서 국내 종목명·코드를 검색하면 해당 종목의 상세 가치평가로 이동합니다.
+가치평가 표에서 종목을 선택하면 상세 가치 계산 위에 네이버 증권의 최신 증권사 리포트가
+두 건씩 보입니다. 목록 안에서 스크롤하면 최근 90일간 종목별로 최대 10건까지 볼 수 있습니다.
+각 행을 누르면 원문 PDF가 열리며, 첨부 링크가 없을 때는 네이버 상세 페이지로 연결됩니다.
+PDF 파일은 저장하지 않습니다.
 버핏·퀄리티와 가치평가 표는 핵심 6개 열을 기본 표시하고 `상세 지표 보기`로 전체 열을 확인합니다.
 주시 종목 목록은 가치평가의 ROE·ROA 필터와 관계없이 표시되며, 종목명을 누르면 상세 가치평가로 이동합니다.
 매출 CAGR은 확보한 장기 재무 기간의 연평균 매출 성장률이며 계산 기간을 함께 표시합니다.
@@ -108,7 +112,7 @@ cd C:\stock
 8. KRX 로그인 기반 코스피·코스닥 투자자 수급·공매도
 9. 네이버 코스피·코스닥 전 종목 시세·상장주식수와 DART 재무 기반 가치평가 재계산
 10. OpenDART 지분, 최근 전체 공시와 자사주·배당·수주·CB·임원매수 상세
-11. NAVER 검색 뉴스와 Gemini 시장 브리핑
+11. 네이버 증권 종목 리포트, NAVER 검색 뉴스와 Gemini 시장 브리핑
 
 전체 실행:
 
@@ -166,7 +170,7 @@ OpenDART 상세 단계도 배당·수주 원문, 자사주·CB 구조화 API, �
 - `--skip-us-market`: Nasdaq·Yahoo 미국시장 수집 생략
 - `--skip-sec`: SEC 내부자·13D/G·8-K·IPO 공시 수집 생략
 - `--skip-finnhub`: Finnhub 보강 수집 생략
-- `--skip-news`: NAVER 검색 뉴스 수집 생략
+- `--skip-news`: 네이버 증권 종목 리포트와 NAVER 검색 뉴스 수집 생략
 - `--skip-ai-briefing`: Gemini 브리핑 생성 생략
 - `--us-history-limit`: Yahoo 1년 차트를 받을 미국 상위 종목 수, 기본 200
 - `--finnhub-limit`: Finnhub로 보강할 미국 상위 종목 수, 기본 100
@@ -203,6 +207,7 @@ OpenDART 상세 단계도 배당·수주 원문, 자사주·CB 구조화 API, �
 - `data/dart_event_details.json`: 자사주·배당·수주·CB 공시의 금액·수량·비율 상세
 - `data/dart_insider_trades.json`: 임원·주요주주 보유증감과 원문에서 확인한 매수 구분
 - `data/naver_news.json`: 카테고리별 NAVER 검색 뉴스
+- `data/naver_research.json`: 종목별 최신 증권사 리포트, 목표주가·투자의견, 원문 PDF 주소
 - `data/ai_market_briefing.json`: 수집 데이터 기반 Gemini 브리핑
 - `data/us_sec_filings.json`: SEC 내부자·13D/G·8-K·IPO 공시 메타데이터
 - `data/data_manifest.json`: 생성된 JSON의 출처·건수·기준일·파일 크기 목록
@@ -271,7 +276,8 @@ http://localhost:8000
 & "C:\Users\rende\AppData\Local\Programs\Python\Python313\python.exe" crawler_dart_disclosures.py
 & "C:\Users\rende\AppData\Local\Programs\Python\Python313\python.exe" crawler_dart_event_details.py
 
-# 뉴스·AI 브리핑·텔레그램 시험 알림
+# 종목 리포트(별도 키 불필요)·뉴스·AI 브리핑·텔레그램 시험 알림
+python crawler_naver_research.py
 & "C:\Users\rende\AppData\Local\Programs\Python\Python313\python.exe" crawler_naver_news.py
 & "C:\Users\rende\AppData\Local\Programs\Python\Python313\python.exe" crawler_gemini_briefing.py
 & "C:\Users\rende\AppData\Local\Programs\Python\Python313\python.exe" telegram_notify.py --status success
@@ -337,8 +343,9 @@ GitHub Actions에서 다음 일정으로 실행됩니다.
 선택합니다. 같은 저장소의 데이터 쓰기는 충돌을 방지하기 위해 순서대로 실행됩니다.
 
 `Update dashboard news`는 전체 크롤링과 분리되어 2시간마다 반도체·IT·미국·코스피·
-코스닥 뉴스를 갱신합니다. 뉴스 JSON이 바뀌면 `Deploy dashboard page`가 자동으로
-기존 시장 데이터와 함께 페이지를 다시 배포합니다.
+코스닥 뉴스와 국내 종목 리포트를 갱신합니다. 리포트는 직전 최신 발행일의 전날부터
+목록을 다시 조회하고, 기존 원문 주소를 재사용합니다. 수집이 실패하면 직전 파일을 유지합니다.
+갱신 후 `Deploy dashboard page`가 기존 시장 데이터와 함께 페이지를 다시 배포합니다.
 
 Gemini 브리핑은 신규 키에서 지원되는 `gemini-3.5-flash-lite`를 기본 모델로 사용하며,
 429·일시적인 5xx 응답은 최대 4회까지 지수적으로 재시도합니다.

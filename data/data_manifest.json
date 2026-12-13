@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-13T09:39:46.081802+00:00",
-  "file_count": 39,
+  "generated_at_utc": "2026-12-13T14:27:45.961748+00:00",
+  "file_count": 40,
   "files": [
     {
       "file": "data/ai_market_briefing.json",
@@ -196,6 +196,13 @@
       "source": "NAVER Search API / news",
       "count": 449,
       "data_date": "2026-12-13T09:32:40.235679+00:00"
+    },
+    {
+      "file": "data/naver_research.json",
+      "bytes": 1160289,
+      "source": "https://stock.naver.com/research/company",
+      "count": 2264,
+      "data_date": "2026-12-13T14:26:42.080966+00:00"
     },
     {
       "file": "data/naver_year_end_prices.json",

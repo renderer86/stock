@@ -23,6 +23,7 @@ const US_MARKET_URL = "./data/us_market_snapshot.json";
 const US_SHORT_INTEREST_URL = "./data/us_finra_short_interest.json";
 const US_SHORT_VOLUME_URL = "./data/us_finra_short_volume.json";
 const NAVER_NEWS_URL = "./data/naver_news.json";
+const NAVER_RESEARCH_URL = "./data/naver_research.json";
 const AI_BRIEFING_URL = "./data/ai_market_briefing.json";
 const SEC_FILINGS_URL = "./data/us_sec_filings.json";
 const FINNHUB_URL = "./data/us_finnhub.json";
@@ -2116,7 +2117,7 @@ function bindMarketMap() {
         renderDashboard();
         setTimeout(() => {
           document.getElementById("selected-stock-workbench")
-            ?.scrollIntoView({ behavior: "smooth", block: "center" });
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 120);
       }
     } else {
@@ -4237,6 +4238,54 @@ function renderMarketCashflow(container, { ticker, annual, cap, discount, growth
   updateCash();
 }
 
+function brokerReportLink(row, source) {
+  const pdf = /^https:\/\/stock\.pstatic\.net\/stock-research\/company\/[\w./-]+\.pdf$/.test(row.pdf_url)
+    && !row.pdf_url.includes("..");
+  const href = pdf ? row.pdf_url : `${source}/${row.id}`;
+  const opinionClass = row.opinion_type === "buy" ? "buy" : row.opinion_type === "sell" ? "sell" : "";
+  return `
+    <a class="broker-report" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+      <strong class="broker-report-title" title="${escapeHtml(row.title)}">${escapeHtml(row.title)}</strong>
+      <time datetime="${escapeHtml(row.date)}">${escapeHtml(row.date.replaceAll("-", "."))}</time>
+      <span class="broker-report-summary">${escapeHtml(row.summary || "")}</span>
+      <span class="broker-report-byline">
+        <span>${escapeHtml(row.broker || "발행사 미표기")}</span>
+        <b>${pdf ? "PDF 원문" : "네이버 상세"} ↗</b>
+      </span>
+      <span class="broker-report-metrics">
+        <span>목표주가 <strong>${row.target_price > 0 ? formatPrice(row.target_price) : "없음"}</strong></span>
+        <span>투자의견 <strong class="${opinionClass}">${escapeHtml(row.opinion || "없음")}</strong></span>
+      </span>
+    </a>`;
+}
+
+function renderBrokerReports() {
+  const panel = document.getElementById("broker-reports");
+  const stock = state.rawStockByCode.get(state.selectedCode);
+  panel.hidden = !stock;
+  if (!stock) return;
+
+  const data = state.featureData.research;
+  const list = document.getElementById("broker-report-list");
+  // Keep the reader's scroll position when only valuation assumptions change.
+  if (list.dataset.code === stock.code && list.dataset.asOf === data?.crawled_at_utc && data?.reports) return;
+  const source = `https://stock.naver.com/domestic/stock/${encodeURIComponent(stock.code)}/research`;
+  document.getElementById("broker-stock-name").textContent = stock.name;
+  document.getElementById("broker-reports-source").href = source;
+  const rows = data?.reports?.[stock.code] || [];
+  const status = document.getElementById("broker-report-status");
+  status.textContent = !data ? "리포트를 불러오는 중입니다."
+    : !data.reports ? "리포트를 불러오지 못했습니다. 네이버 증권에서 확인해 주세요."
+    : !rows.length ? `최근 ${data.window_days}일간 수집된 리포트가 없습니다.`
+    : `최신순 ${rows.length}건 · ${formatCompactDateTime(data.crawled_at_utc)} 수집`;
+  list.hidden = !rows.length;
+  list.tabIndex = rows.length > 2 ? 0 : -1;
+  list.dataset.code = data?.reports ? stock.code : "";
+  list.dataset.asOf = data?.crawled_at_utc || "";
+  list.innerHTML = rows.map(row => brokerReportLink(row, source)).join("");
+  list.scrollTop = 0;
+}
+
 function renderSelectedSummary(stock) {
   const container = document.getElementById("selected-stock-summary");
   const name = document.getElementById("selected-workbench-name");
@@ -4625,6 +4674,7 @@ function renderDashboard() {
   renderPriorityCandidates(stocks);
   renderQualityCandidates(stocks);
   renderTable(stocks, roeTenStocks);
+  renderBrokerReports();
   renderMarketExpectations(selectedStock);
   renderSelectedSummary(selectedStock);
   renderDurationPanel(selectedStock);
@@ -4925,7 +4975,7 @@ function setWorkspaceLoading(name, loading) {
 }
 
 async function loadWorkspaceData(name, force = false) {
-  if (["valuation", "priority", "screens"].includes(name)) {
+  if (["priority", "screens"].includes(name)) {
     return;
   }
   if ((!force && state.loadedWorkspaces.has(name)) || state.loadingWorkspaces.has(name)) {
@@ -4934,7 +4984,11 @@ async function loadWorkspaceData(name, force = false) {
   state.loadingWorkspaces.add(name);
   setWorkspaceLoading(name, true);
   try {
-    if (name === "korea") {
+    if (name === "valuation") {
+      state.featureData.research = await fetchOptionalJson(NAVER_RESEARCH_URL);
+      renderBrokerReports();
+      if (!state.featureData.research.reports) return;
+    } else if (name === "korea") {
       const [flow, short] = await Promise.all([
         fetchOptionalJson(KOREA_FLOW_URL, { markets: {} }),
         fetchOptionalJson(KOREA_SHORT_URL, { markets: {} })
@@ -5745,6 +5799,7 @@ function friendlyDataName(path) {
     "data/us_finra_short_interest.json": "FINRA 공매도 잔고",
     "data/us_finra_short_volume.json": "FINRA 일일 공매도",
     "data/naver_news.json": "NAVER 뉴스",
+    "data/naver_research.json": "네이버 증권 국내 종목 리포트",
     "data/ai_market_briefing.json": "AI 시장 브리핑",
     "data/treasury_yields.json": "한·미 국채 금리",
     "data/market_indices.json": "주요 지수·가상자산 차트",
@@ -5798,6 +5853,7 @@ function renderDataWorkspace() {
     "data/us_finra_short_interest.json",
     "data/us_finra_short_volume.json",
     "data/naver_news.json",
+    "data/naver_research.json",
     "data/ai_market_briefing.json"
   ];
   const known = new Set(files.map((row) => row.file));

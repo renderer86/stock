@@ -50,6 +50,11 @@ jobs:
         # This lightweight pass also resolves thumbnails for the visible news cards.
         run: python crawler_naver_news.py --display 40
 
+      - name: Refresh domestic broker reports and PDF links
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -u crawler_naver_research.py
+
       - name: Refresh data manifest
         run: python build_data_manifest.py
 
@@ -60,6 +65,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/naver_news.json data/data_manifest.json
+          if [[ -f data/naver_research.json ]]; then
+            git add data/naver_research.json
+          fi
           if git diff --cached --quiet; then
             echo "No news changes to commit."
             exit 0

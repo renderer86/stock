@@ -268,7 +268,7 @@ def main() -> None:
     parser.add_argument(
         "--skip-news",
         action="store_true",
-        help="Skip NAVER Search API news.",
+        help="Skip NAVER Search API news and domestic broker reports.",
     )
     parser.add_argument(
         "--skip-ai-briefing",
@@ -464,12 +464,10 @@ def main() -> None:
                 "OpenDART event details and insider ownership changes",
             ]
         )
-    if (
-        not args.skip_news
-        and os.environ.get("NAVER_CLIENT_ID", "").strip()
-        and os.environ.get("NAVER_CLIENT_SECRET", "").strip()
-    ):
-        remaining_after_naver.append("NAVER categorized market news")
+    if not args.skip_news:
+        remaining_after_naver.append("NAVER domestic broker reports")
+        if os.environ.get("NAVER_CLIENT_ID", "").strip() and os.environ.get("NAVER_CLIENT_SECRET", "").strip():
+            remaining_after_naver.append("NAVER categorized market news")
     if not args.skip_ai_briefing and os.environ.get("GEMINI_API_KEY", "").strip():
         remaining_after_naver.append("Gemini market briefing")
     remaining_after_naver.append("Build data manifest")
@@ -539,6 +537,12 @@ def main() -> None:
         )
 
     if not args.skip_news:
+        run_step(
+            "NAVER domestic broker reports",
+            "crawler_naver_research.py",
+            [],
+            optional=True,
+        )
         if (
             os.environ.get("NAVER_CLIENT_ID", "").strip()
             and os.environ.get("NAVER_CLIENT_SECRET", "").strip()
