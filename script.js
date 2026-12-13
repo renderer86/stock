@@ -1,5 +1,6 @@
 const MARKET_DATA_URL = "./data/market_sum.json";
 const VALUATION_METRICS_URL = "./data/valuation_metrics.json";
+const VALUATION_HISTORY_URL = "./data/valuation_history.json";
 const FINANCIAL_N_URL = "./data/financial_n_estimates.json";
 const INVESTMENT_SCREENS_URL = "./data/investment_screens.json";
 const DART_MAJOR_URL = "./data/dart_major_holders.json";
@@ -52,6 +53,10 @@ const state = {
   rawStockByCode: new Map(),
   marketDataUpdatedAt: null,
   valuationMetricsPayload: null,
+  valuationHistory: {},
+  exitPbrByCode: new Map(),
+  investmentByCode: new Map(),
+  perpetualGrowthByCode: new Map(),
   financialNByCode: new Map(),
   financialNPeriod: null,
   investmentScreenByCode: new Map(),
@@ -3809,6 +3814,351 @@ function renderTable(stocks, roeTenStocks) {
   });
 }
 
+// A price fixes one unknown. Set the exit multiple to solve for a constant
+// opening-equity ROE, or fix today's ROE to solve for an exit multiple.
+function reverseThreeYearEarnings(cap, equity, discountPct, exitPbr, currentRoePct, annual) {
+  if (![cap, equity, exitPbr].every(x => Number.isFinite(x) && x > 0)
+      || !Number.isFinite(discountPct) || discountPct <= -100) return null;
+  const factor = 1 + discountPct / 100;
+  const targetCap = cap * factor ** 3;
+  const targetEquity = targetCap / exitPbr;
+  const growth = Math.cbrt(targetEquity / equity);
+  if (![growth, targetEquity, targetCap].every(x => Number.isFinite(x) && x > 0)) return null;
+  const sum = key => annual.length === 3 && annual.every(row => Number.isFinite(row[key]))
+    ? annual.reduce((total, row) => total + row[key], 0) : null;
+  const priorIncome = sum("income");
+  const priorRevenue = sum("revenue");
+  const margin = priorIncome > 0 && priorRevenue > 0 && annual.every(row => row.revenue > 0)
+    ? priorIncome / priorRevenue : null;
+  const impliedPbr = Number.isFinite(currentRoePct) && currentRoePct > -100
+    ? targetCap / (equity * (1 + currentRoePct / 100) ** 3) : null;
+  const future = [1, 2, 3].map(year => {
+    const opening = equity * growth ** (year - 1);
+    const closing = year === 3 ? targetEquity : equity * growth ** year;
+    const income = closing - opening;
+    return {
+      year, income, equity: closing,
+      revenue: margin && income > 0 ? income / margin : null,
+      pbr: cap * factor ** year / closing
+    };
+  });
+  return { priorIncome, margin, future, impliedPbr, currentPbr: cap / equity,
+    requiredRoe: (growth - 1) * 100, totalIncome: targetEquity - equity };
+}
+
+function issuerMarketCap(stock, stocks) {
+  const metrics = stock.valuationMetrics;
+  const ticker = metrics.financial_ticker || stock.code;
+  const classes = metrics.share_count_includes_preferred
+    ? stocks.filter(s => (s.valuationMetrics?.financial_ticker || s.code) === ticker)
+    : [stock];
+  if (metrics.share_count_includes_preferred && (classes.length < 2 || !classes.some(s => s.code === ticker))) return null;
+  let total = 0;
+  for (const share of classes) {
+    if (!Number.isFinite(share.current_price) || share.current_price <= 0 || share.is_suspended || share.trade_stop) return null;
+    const value = Number.isFinite(share.listed_shares_exact) && share.listed_shares_exact > 0
+      ? share.current_price * share.listed_shares_exact : share.market_cap_krw_100m * 1e8;
+    if (!Number.isFinite(value) || value <= 0) return null;
+    total += value;
+  }
+  return total;
+}
+
+function marketAnnualHistory(metrics, history, annualPrices) {
+  if (!history || history.corp_code !== metrics.corp_code || history.basis !== metrics.basis
+      || !Number.isInteger(history.end_year) || !Array.isArray(history.annual)) return [];
+  const month = String(metrics.fiscal_month || 12).padStart(2, "0");
+  const lastEnd = metrics.income_inputs?.annual?.period_end;
+  if (lastEnd && Number(lastEnd.slice(0, 4)) !== history.end_year) return [];
+  return [2, 1, 0].map(offset => {
+    const year = history.end_year - offset;
+    const label = `${year}-${month}`;
+    const row = history.annual.find(item => item.end?.slice(0, 7) === label);
+    const quote = annualPrices.find(item => item.year === year);
+    // Calendar year-end prices cannot stand in for a non-December closing price.
+    const pbr = row?.equity > 0 && month === "12" && String(quote?.year_end_price_date).startsWith(`${year}12`)
+      ? quote.pbr : null;
+    return { ...row, label, pbr };
+  });
+}
+
+function averageThreeYears(annual, key) {
+  return annual.length === 3 && annual.every(row => Number.isFinite(row[key]))
+    ? annual.reduce((total, row) => total + row[key], 0) / 3 : null;
+}
+
+// Independent equity DCF. The terminal value starts with year 4, so the
+// third payment is neither skipped nor counted in the perpetuity twice.
+function reverseFcfe(cap, base, discountPct, perpetualPct) {
+  if (![cap, discountPct, perpetualPct].every(Number.isFinite)
+      || cap <= 0 || perpetualPct <= -100 || discountPct <= perpetualPct) return null;
+  const r = discountPct / 100, g = perpetualPct / 100;
+  const terminalFactor = (1 + g) / (r - g);
+  const normalized = Number.isFinite(base) && base > 0;
+  let growth = 1 + g;
+  if (normalized) {
+    // x is the growth factor divided by the discount factor.
+    const ratio = cap / base;
+    let lo = 0, hi = Math.cbrt(ratio / (1 + terminalFactor));
+    for (let i = 0; i < 80; i++) {
+      const x = (lo + hi) / 2;
+      if (x + x ** 2 + x ** 3 * (1 + terminalFactor) < ratio) lo = x;
+      else hi = x;
+    }
+    growth = (lo + hi) / 2 * (1 + r);
+  }
+  // If no positive starting cash flow exists, only show the explicitly
+  // labeled steady-growth benchmark, without claiming an implied growth rate.
+  const first = normalized ? base * growth : cap * (r - g);
+  const required = [first, first * growth, first * growth ** 2];
+  const terminalPV = required[2] * terminalFactor / (1 + r) ** 3;
+  return { required, terminalPV, growthPct: normalized ? (growth - 1) * 100 : null };
+}
+
+function cashflowScenario(annual, investments) {
+  const cash = averageThreeYears(annual, "cash");
+  const capex = averageThreeYears(annual, "capex");
+  const lease = averageThreeYears(annual, "lease");
+  const interest = averageThreeYears(annual, "outside_interest");
+  const available = [cash, lease, interest].every(Number.isFinite) ? cash - lease - interest : null;
+  const base = available !== null && capex !== null ? available - capex : null;
+  const future = [1, 2, 3].map(year => {
+    const spend = investments[year - 1] ?? capex;
+    const fcfe = available !== null && Number.isFinite(spend) && spend >= 0 ? available - spend : null;
+    return { year, cash, capex: spend, lease, outside_interest: interest, beforeDebt: fcfe, net_borrowing: 0, fcfe };
+  });
+  return { base, capex, future };
+}
+
+function renderMarketExpectations(stock) {
+  const container = document.getElementById("market-expectations-panel");
+  if (!container) return;
+  if (!stock) {
+    container.innerHTML = "<div class='empty-state'>가치평가 표에서 종목을 선택하세요.</div>";
+    return;
+  }
+  const metrics = stock.valuationMetrics || {};
+  const ticker = metrics.financial_ticker || stock.code;
+  const prices = state.investmentScreenByCode.get(ticker)?.long_term_financials?.annual || [];
+  const annual = marketAnnualHistory(metrics, state.valuationHistory[ticker], prices);
+  const cap = issuerMarketCap(stock, state.rawStocks);
+  const equity = metrics.owners_equity;
+  const discount = state.discountRate;
+  const exit = state.exitPbrByCode.get(ticker) ?? 1;
+  const amount = n => Number.isFinite(n) ? formatNumber(n / 1e8, 1) : "—";
+  const multiple = n => Number.isFinite(n) ? `${formatNumber(n, 2)}배` : "—";
+  const won = n => Number.isFinite(n) ? `${amount(n)}억 원` : "—";
+  const basis = metrics.basis === "CFS" ? "연결 · 지배주주 기준" : metrics.basis === "OFS" ? "별도 기준" : "기준 미확인";
+  const unavailable = !stock.valuationEligible ? valuationQualityLabel(stock)
+    : !cap ? "유효한 현재가 또는 시가총액 부족" : !(equity > 0) ? "기준 자기자본 부족" : "";
+  const projection = value => reverseThreeYearEarnings(cap, equity, discount, value, stock.roe, annual);
+  const initial = stock.valuationEligible && !unavailable ? projection(exit) : null;
+  function table(rows, forecast, cashflow = false) {
+    if (!rows.length) return '<div class="annual-matrix-empty">같은 결산 기준의 연간 공시를 확인할 수 없습니다.</div>';
+    const line = (label, key, formatter = amount) => `
+      <tr class="${key === "income" || key === "fcfe" ? "is-emphasis" : ""}"><th scope="row">${label}</th>${rows.map(item => {
+        const value = item[key];
+        const title = formatter === amount && Number.isFinite(value) ? ` title="${formatInteger(value)}원"` : "";
+        return `<td${title}>${formatter(value)}</td>`;
+      }).join("")}</tr>`;
+    return `<div class="expectation-scroll" tabindex="0" aria-label="${forecast ? "향후 3년 역산" : "최근 세 사업연도 공시"} 금액 단위 억 원">
+      <table class="expectation-table">
+        <thead><tr><th scope="col">억 원</th>
+          ${rows.map(item => `<th scope="col">${forecast ? `${item.year}년 차` : escapeHtml(item.label.replace("-", "."))}</th>`).join("")}
+        </tr></thead>
+        <tbody>
+          ${cashflow ? `
+            ${line("영업현금흐름", "cash")}
+            ${line("− 투자액", "capex")}
+            ${line("− 리스 원금", "lease")}
+            ${line("− 영업 외 이자", "outside_interest")}
+            ${line("순차입 전 현금", "beforeDebt")}
+            ${line("+ 순차입", "net_borrowing")}
+            ${line(forecast ? "투자 후 FCFE" : "FCFE 추정", "fcfe")}
+          ` : `
+            ${line("매출액", "revenue")}
+            ${line("순이익", "income")}
+            ${line("기말 자기자본", "equity")}
+            ${line("기말 PBR", "pbr", multiple)}
+          `}
+        </tbody>
+      </table>
+    </div>`;
+  }
+  container.innerHTML = `
+    <div class="expectation-basis">
+      <span>시세 ${escapeHtml(valuationPriceDate())}</span>
+      <span>${metrics.share_count_includes_preferred ? "보통주·우선주 합산 시총" : "시가총액"} ${won(cap)}</span>
+      <span>${escapeHtml(metrics.period_end || "기준일 미확인")} 자기자본 ${won(equity)} · ${basis}</span>
+    </div>
+    <div class="expectation-grid">
+      <div>
+        <h3>최근 3년 <span>DART 공시</span></h3>
+        ${table(annual, false)}
+      </div>
+      <div class="expectation-future">
+        <h3>향후 3년 <span>현재가에 필요한 실적 · 순이익 전액 유보 가정</span></h3>
+        <div data-expectation-output aria-live="polite"></div>
+      </div>
+    </div>
+    ${initial ? `
+      <div class="expectation-assumptions">
+        <div><span>현재 PBR${metrics.share_count_includes_preferred ? " · 합산" : ""}</span><strong>${multiple(initial.currentPbr)}</strong></div>
+        <div><span>공통 요구수익률</span><strong>${formatPercent(discount)}</strong></div>
+        <div><span>실적 ROE ${formatPercent(stock.roe)} 유지 시 3년 후 내재 PBR</span><strong>${multiple(initial.impliedPbr)}</strong></div>
+        <label><span>3년 후 PBR 가정</span>
+          <span class="expectation-input"><input data-exit-pbr type="number" inputmode="decimal" min="0.01" step="0.01" value="${exit}" aria-label="3년 후 PBR 가정" required>배</span>
+        </label>
+      </div>
+      <div class="expectation-summary" data-expectation-summary aria-live="polite"></div>` : ""}
+    <details class="expectation-method">
+      <summary>순이익과 PBR을 역산하는 방법</summary>
+      <p>현재 주가 하나로 미래 실적과 PBR을 동시에 확정할 수 없습니다. 이 표는 선택한 가정에 따른 계산이며 증권사 전망치와 다릅니다.</p>
+      <p>시세 기준일부터 1년씩 계산합니다. 순이익을 모두 유보하고 배당·증자 등 다른 자본 변동은 없다고 가정합니다. 매년 기초 자기자본에 같은 ROE를 적용합니다.</p>
+      <p>필요 ROE = (현재 PBR ÷ 3년 후 가정 PBR)<sup>1/3</sup> × (1 + 요구수익률) − 1. 기말 PBR은 요구수익률로 늘어난 시총을 해당 연도 말 자기자본으로 나눈 값입니다. 실적 ROE를 유지할 때의 내재 PBR은 별도 비교값입니다.</p>
+      <p>필요 매출 = 필요 순이익 ÷ 최근 3년 합산 순이익률. 3개 연도 매출·순이익이 부족하거나 순이익률 또는 필요 순이익이 양수가 아니면 매출을 표시하지 않습니다.</p>
+      <p>과거 PBR은 10년 표의 보통주 연말 종가와 BPS 기준입니다. 결산기 또는 자료가 맞지 않는 값은 —로 표시합니다. 3년 후 PBR의 기본값은 1배이며 변경값은 이 화면에서 기업별로 유지합니다.</p>
+    </details>
+    <section class="expectation-cash" aria-labelledby="expectation-cash-title">
+      <h3 id="expectation-cash-title">투자 후 주주에게 남는 현금 · FCFE</h3>
+      <p>설비와 재고에 투자하면 당장 남는 현금은 줄어도 미래에 더 벌 수 있습니다. 순차입은 새로 빌린 돈에서 상환한 원금을 뺀 금액입니다.</p>
+      <div class="expectation-grid">
+        <div>
+          <h3>최근 3년 <span>현금흐름표 기준${metrics.basis === "CFS" ? " · 연결 전체" : ""}</span></h3>
+          ${table(annual.map(row => ({ ...row, beforeDebt: Number.isFinite(row.fcf) && Number.isFinite(row.outside_interest)
+            ? row.fcf - row.outside_interest : null })), false, true)}
+          ${annual.some(row => !Number.isFinite(row.fcfe))
+            ? "<p>— 표시는 공시 세부 항목이 부족하거나 합계가 맞지 않아 계산을 보류한 값입니다.</p>" : ""}
+        </div>
+        <div class="expectation-future">
+          <h3>향후 3년 <span>과거 평균 영업현금흐름 유지 · 순차입 0원 가정</span></h3>
+          <div data-cash-forecast aria-live="polite"></div>
+        </div>
+      </div>
+      <div data-investment-inputs></div>
+      <div data-fcfe-target></div>
+      <details class="expectation-method">
+        <summary>투자액과 FCFE를 읽는 방법</summary>
+        <p>유형·무형자산 취득액을 투자액으로 사용합니다. 재고 등 운전자본 증감은 영업현금흐름에 이미 반영됩니다. 리스 원금과 영업현금흐름에 포함되지 않은 지급이자만 별도로 차감합니다.</p>
+        <p>과거 순차입은 차입·사채 조달액에서 상환액을 뺀 값입니다. 재무활동 내역을 공시 총액과 대조할 수 없으면 순차입과 FCFE를 비워 둡니다. 연결 기준은 비지배주주 몫을 포함합니다.</p>
+        <p>향후 영업현금흐름·리스 원금·영업 외 이자는 각각 최근 3년 평균입니다. 투자액을 바꾸면 해당 연도의 투자 후 FCFE만 변합니다. 차입으로 늘어난 현금은 반복 수익으로 가정하지 않습니다.</p>
+        <p>주가에 필요한 FCFE는 별도의 역산 DCF입니다. 1~3년 차 FCFE와 4년 차 이후 계속가치의 현재가치 합이 시가총액과 같아지도록 계산합니다. 3년 후 PBR과 순이익은 여기에 더하지 않습니다.</p>
+      </details>
+    </section>`;
+  const output = container.querySelector("[data-expectation-output]");
+  if (!initial) {
+    output.innerHTML = `<div class="annual-matrix-empty">역산 보류 · ${escapeHtml(unavailable || "계산 조건 미충족")}</div>`;
+    container.querySelector(".expectation-cash").hidden = true;
+    return;
+  }
+  const input = container.querySelector("[data-exit-pbr]");
+  const summary = container.querySelector("[data-expectation-summary]");
+  function update() {
+    const result = input.validity.valid ? projection(input.valueAsNumber) : null;
+    if (!result) {
+      input.setAttribute("aria-invalid", "true");
+      output.innerHTML = "";
+      summary.textContent = "3년 후 PBR을 0.01배 이상, 소수 둘째 자리까지 입력하세요.";
+      return;
+    }
+    input.removeAttribute("aria-invalid");
+    state.exitPbrByCode.set(ticker, input.valueAsNumber);
+    const margin = result.margin ? `3년 합산 순이익률 ${formatPercent(result.margin * 100, 2)} 적용` : "3년 합산 순이익률 산출 불가";
+    const note = result.totalIncome <= 0 ? "필요 순이익이 0 이하라 매출 역산 보류" : margin;
+    output.innerHTML = table(result.future, true) + `<div class="expectation-margin">${note}</div>`;
+    summary.innerHTML = `<span>필요 ROE <strong>${formatPercent(result.requiredRoe, 2)}</strong></span>
+      <span>과거 3년 순이익 <strong>${won(result.priorIncome)}</strong></span>
+      <span>향후 3년 필요 순이익 <strong>${won(result.totalIncome)}</strong></span>`;
+  }
+  input.addEventListener("input", update);
+  update();
+  if (state.investmentScreenByCode.get(ticker)?.buffett?.valuation?.fcf_applicable === false) {
+    container.querySelector(".expectation-cash").innerHTML = '<p>금융업은 일반 기업과 차입의 성격이 달라 설비투자·순차입 방식의 FCFE 계산을 적용하지 않습니다.</p>';
+    return;
+  }
+  renderMarketCashflow(container, { ticker, annual, cap, discount, table, amount, won });
+}
+
+function renderMarketCashflow(container, { ticker, annual, cap, discount, table, amount, won }) {
+  const cashForecast = container.querySelector("[data-cash-forecast]");
+  const investmentInputs = container.querySelector("[data-investment-inputs]");
+  const target = container.querySelector("[data-fcfe-target]");
+  const scenario = cashflowScenario(annual, []);
+  const edits = state.investmentByCode.get(ticker) || [];
+  const annualMean = scenario.capex;
+  investmentInputs.innerHTML = `
+    <div class="expectation-investments">
+      <div><strong>연도별 투자액 조정</strong>
+        <span>${annualMean === null ? "3년 평균 미확인 · 직접 입력" : `기본값은 3년 평균 ${won(annualMean)}`}</span>
+      </div>
+      ${[1, 2, 3].map(year => `<label>${year}년 차 (억 원)
+        <input type="number" min="0" step="any" inputmode="decimal" aria-label="${year}년 차 투자액 (억 원)" placeholder="${annualMean === null ? "미확인" : amount(annualMean)}" value="${edits[year - 1] == null ? "" : edits[year - 1] / 1e8}">
+      </label>`).join("")}
+      <button type="button">초기화</button>
+    </div>
+    <p role="status"></p>`;
+  const fields = Array.from(investmentInputs.querySelectorAll("input"));
+  const feedback = investmentInputs.querySelector("[role=status]");
+  let projected = [];
+  function updateCash() {
+    const values = fields.map(field => field.value ? field.valueAsNumber * 1e8 : null);
+    if (fields.some(field => !field.validity.valid) || values.some(n => n !== null && !Number.isFinite(n))) {
+      feedback.textContent = "투자액은 0 이상의 숫자로 입력하세요.";
+      cashForecast.innerHTML = "";
+      projected = [];
+      updateTarget();
+      return;
+    }
+    state.investmentByCode.set(ticker, values);
+    const { future } = cashflowScenario(annual, values);
+    projected = future;
+    cashForecast.innerHTML = table(future, true, true);
+    feedback.textContent = future.every(item => Number.isFinite(item.fcfe))
+      ? `3년 투자액 ${won(future.reduce((s, item) => s + item.capex, 0))} · 투자 후 누적 FCFE ${won(future.reduce((s, item) => s + item.fcfe, 0))}`
+      : "연간 공시가 부족한 항목은 —로 표시하며, 해당 금액을 0원으로 처리하지 않습니다.";
+    updateTarget();
+  }
+  investmentInputs.addEventListener("input", updateCash);
+  investmentInputs.querySelector("button").addEventListener("click", () => {
+    fields.forEach(field => { field.value = ""; });
+    updateCash();
+  });
+  target.innerHTML = `
+    <div class="expectation-target-head">
+      <h3>현재 주가에 필요한 FCFE</h3>
+      <label>4년 차 이후 영구성장률
+        <select>${[0, 1, 2, 3, 4].map(rate => `<option value="${rate}" ${rate === 2 ? "selected" : ""}>${rate}%</option>`).join("")}</select>
+      </label>
+    </div><div data-target-results aria-live="polite"></div>`;
+  const growth = target.querySelector("select");
+  growth.value = String(state.perpetualGrowthByCode.get(ticker) ?? 2);
+  const results = target.querySelector("[data-target-results]");
+  function updateTarget() {
+    const g = Number(growth.value);
+    state.perpetualGrowthByCode.set(ticker, g);
+    const model = reverseFcfe(cap, scenario.base, discount, g);
+    if (!model) {
+      results.textContent = "영구성장률은 요구수익률보다 낮아야 합니다.";
+      return;
+    }
+    const explanation = model.growthPct === null
+      ? `최근 3년 평균 현금이 0 이하이거나 자료가 부족해 첫해부터 연 ${g}% 성장을 가정했습니다.`
+      : `최근 3년 평균 순차입 전 현금 ${won(scenario.base)}을 기준으로 필요한 연평균 성장률은 ${formatPercent(model.growthPct, 2)}입니다.`;
+    results.innerHTML = `<div class="expectation-required">
+      ${model.required.map((value, i) => {
+        const plan = projected[i]?.fcfe;
+        const delta = Number.isFinite(plan) ? Math.round((plan - value) / 1e7) / 10 : null;
+        const comparison = delta === null ? "투자 후 금액 미확인" : delta === 0 ? "투자 후 금액과 동일"
+          : `투자 후 ${formatNumber(Math.abs(delta), 1)}억 ${delta < 0 ? "미달" : "초과"}`;
+        return `<div><span>${i+1}년 차</span><strong>${won(value)}</strong><span>${comparison}</span></div>`;
+      }).join("")}
+      <div><span>4년 차 이후 가치 비중</span><strong>${formatPercent(model.terminalPV / cap * 100)}</strong></div>
+    </div><p>${explanation} 요구수익률 ${formatPercent(discount)} 기준이며 위 투자 계획과 독립적으로 역산합니다.</p>`;
+  }
+  growth.addEventListener("change", updateTarget);
+  updateCash();
+}
+
 function renderSelectedSummary(stock) {
   const container = document.getElementById("selected-stock-summary");
   const name = document.getElementById("selected-workbench-name");
@@ -4197,6 +4547,7 @@ function renderDashboard() {
   renderPriorityCandidates(stocks);
   renderQualityCandidates(stocks);
   renderTable(stocks, roeTenStocks);
+  renderMarketExpectations(selectedStock);
   renderSelectedSummary(selectedStock);
   renderDurationPanel(selectedStock);
   renderFairValuePanel(selectedStock);
@@ -4338,6 +4689,10 @@ async function loadStocks() {
       })
       .catch(() => null);
 
+    const historyPromise = fetch(`${VALUATION_HISTORY_URL}?v=${Date.now()}`, { cache: "no-store" })
+      .then(response => response.ok ? response.json() : null)
+      .catch(() => null);
+
     const dartPromise = fetch(DART_MAJOR_URL)
       .then((response) => {
         if (!response.ok) {
@@ -4374,16 +4729,19 @@ async function loadStocks() {
       dartPayload,
       financialNPayload,
       investmentScreensPayload,
-      valuationPayload
+      valuationPayload,
+      historyPayload
     ] = await Promise.all([
       marketPromise,
       dartPromise,
       financialNPromise,
       investmentScreensPromise,
-      valuationPromise
+      valuationPromise,
+      historyPromise
     ]);
 
     state.valuationMetricsPayload = valuationPayload;
+    state.valuationHistory = historyPayload?.companies || {};
     state.rawStocks = (marketPayload.stocks || []).map((stock) => applyValuationMetrics(stock, valuationPayload));
     state.rawStockByCode = new Map(
       state.rawStocks.map((stock) => [stock.code, stock])
@@ -5318,6 +5676,7 @@ function friendlyDataName(path) {
     "data/market_sum.json": "국내 종목 시세",
     "data/market_sum_by_roe.json": "국내 가치평가 원본",
     "data/valuation_metrics.json": "최신 실적 ROE·ROA와 왜곡 검증",
+    "data/valuation_history.json": "시장 기대치 비교용 DART 3개년 실적",
     "data/fnguide_roe_history.json": "FnGuide ROE 이력",
     "data/dart_major_holders.json": "DART 주요주주",
     "data/financial_n_estimates.json": "고ROE 지속기간 N 엔진",
@@ -5344,6 +5703,7 @@ function renderDataWorkspace() {
     "data/dart_major_holders.json",
     "data/financial_n_estimates.json",
     "data/investment_screens.json",
+    "data/valuation_history.json",
     "data/treasury_yields.json",
     "data/market_indices.json",
     "data/market_heatmap.json",

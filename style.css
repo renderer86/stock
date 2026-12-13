@@ -5982,3 +5982,69 @@ body.report-mode { padding-bottom: env(safe-area-inset-bottom, 0px); }
 @media (max-width: 420px) {
   .risk-controls { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Match the two timelines row for row. Keep long won amounts inside their table. */
+.market-expectations { min-width: 0; box-shadow: none; font-variant-numeric: tabular-nums; }
+.market-expectations .section-head { align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.expectation-basis, .expectation-summary { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.expectation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 18px; }
+.expectation-grid h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 15px; margin: 0 0 8px; }
+.expectation-grid h3 span, .expectation-margin { color: var(--muted); font-size: 12px; font-weight: 400; }
+.expectation-margin { margin-top: 10px; text-align: right; }
+.expectation-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.expectation-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 13px; }
+.expectation-table :is(th, td) { position: static; padding: 9px 10px; border: none; text-align: right; white-space: nowrap; line-height: 1.45; }
+.expectation-table th:first-child { text-align: left; }
+.expectation-table th { color: var(--muted); font-weight: 500; cursor: default; }
+.expectation-table thead th { background: var(--bg); font-size: 12px; }
+.expectation-table tbody tr { cursor: default; border-top: 1px solid var(--line); }
+.expectation-table tbody tr:hover { background: var(--bg); }
+.expectation-table tbody tr.is-emphasis > * { font-weight: 700; color: var(--text); }
+.expectation-future h3, .expectation-summary strong { color: var(--accent); }
+.expectation-future .expectation-table thead th, .expectation-future .expectation-table tbody tr.is-emphasis > * { background: var(--accent-soft); color: var(--accent); }
+.expectation-assumptions { display: grid; grid-template-columns: 1fr 1fr 2fr 1.1fr; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 8px; background: var(--bg); }
+.expectation-assumptions > * { display: grid; gap: 5px; color: var(--muted); font-size: 12px; line-height: 1.5; word-break: keep-all; }
+.expectation-assumptions strong { color: var(--text); font-size: 16px; }
+.expectation-input { display: flex; align-items: center; gap: 6px; }
+.expectation-input input { width: 92px; max-width: 100%; padding: 6px 8px; color: var(--accent); background: white; border: 1px solid var(--line-strong); border-radius: 6px; font: inherit; font-size: 16px; font-weight: 700; }
+.expectation-input input:invalid { border-color: var(--positive); }
+.expectation-summary { margin-top: 12px; font-size: 13px; }
+.expectation-summary strong { margin-left: 4px; }
+.expectation-method { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.65; }
+.expectation-method summary { cursor: pointer; }
+.expectation-method p { margin: 6px 0 0; }
+.expectation-basis { word-break: keep-all; }
+.expectation-cash { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.expectation-cash > h3, .expectation-target-head h3 { margin: 0; font-size: 16px; }
+.expectation-cash p { color: var(--muted); font-size: 12px; line-height: 1.65; margin: 6px 0 0; word-break: keep-all; }
+.expectation-investments, .expectation-required { display: grid; grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 12px; padding: 14px 16px; border-radius: 8px; background: var(--bg); }
+.expectation-investments > div { align-self: center; }
+.expectation-investments > :is(label, div), .expectation-required > div { display: grid; gap: 6px; color: var(--muted); font-size: 12px; min-width: 0; word-break: keep-all; }
+.expectation-investments strong { color: var(--text); font-size: 14px; }
+.expectation-investments :is(input, button), .expectation-target-head select { padding: 7px 10px; font: inherit; font-size: 14px; min-width: 0; color: var(--text); background: white; border: 1px solid var(--line-strong); border-radius: 6px; }
+.expectation-investments input:invalid { border-color: var(--positive); }
+.expectation-investments button, .expectation-target-head select { cursor: pointer; }
+.expectation-investments button:hover { background: var(--accent-soft); }
+.expectation-investments + p { color: var(--text); font-weight: 500; }
+.expectation-target-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 20px 0 10px; }
+.expectation-target-head label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.expectation-target-head select { width: auto; }
+.expectation-required { align-items: start; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--accent-soft); }
+.expectation-required strong { font-size: 16px; color: var(--accent); overflow-wrap: anywhere; }
+@media (max-width: 1160px) {
+  .expectation-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 740px) {
+  .market-expectations { padding: 12px; }
+  .expectation-assumptions, .expectation-required { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
+  .expectation-investments { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+  .expectation-investments :is(div, button) { grid-column: 1 / -1; }
+  .expectation-investments :is(input, button), .expectation-target-head select { min-height: 44px; padding: 4px; font-size: 16px; }
+  .expectation-investments label { font-size: 11px; }
+  .expectation-cash p { word-break: normal; }
+  .expectation-table :is(th, td) { padding: 8px 5px; font-size: 12px; }
+  .expectation-table tr > :first-child { position: sticky; left: 0; background: var(--panel); }
+  .expectation-summary { display: grid; }
+  .expectation-summary span { display: flex; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+  .expectation-input input { min-height: 44px; }
+}

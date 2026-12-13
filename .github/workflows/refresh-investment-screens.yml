@@ -134,6 +134,7 @@ jobs:
             data/dart_financial_panel/ \
             data/investment_screens.json \
             data/valuation_metrics.json \
+            data/valuation_history.json \
             data/data_manifest.json
           if [[ -f data/valuation_gap_progress.json ]]; then
             git add data/valuation_gap_progress.json
@@ -196,6 +197,7 @@ jobs:
             data/naver_year_end_prices.json
             data/investment_screens.json
             data/valuation_metrics.json
+            data/valuation_history.json
             data/dart_financial_interim.json
             data/dart_financial_interim_progress/*.json
             data/dart_financial_raw/index.json

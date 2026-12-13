@@ -19,6 +19,7 @@ from crawler_dart_financial_interim import latest_due_period
 from dart_financial_raw_storage import bulk_group_tables, read_gzip_json, load_bulk_raw_statement, write_bulk_raw_shards
 from dart_financial_storage import load_financial_panel
 from financial_engine.valuation import evaluate_returns, trailing_income, component_identity_issues
+from financial_engine.market_cashflow import add_annual_fcfe
 from stock_codes import normalize_stock_code
 
 
@@ -455,7 +456,47 @@ def ensure_prior_balances(data_dir, year, code):
             write_bulk_raw_shards(root, year=year - 1, statement=scoped, source_file=source, raw_groups=raw)
 
 
-def build_metrics(panel, market, interim, store, as_of, corp_lookup=None):
+def valuation_history(reports, annual_candidates, ticker, basis, corp_code,
+                      fiscal_month, annual_year, periods, require_dates):
+    """Keep three fiscal slots. Never backfill a gap with an older year or a YTD flow."""
+    history = []
+    for year in range(annual_year - 2, annual_year + 1):
+        end = report_period_end(year, "11011", fiscal_month)
+        report = reports.get(end) or {}
+        row = annual_candidates.get(year) or {}
+        period = periods.get(f"{ticker}:{year}:11011:{basis}", {})
+        start = date.fromisoformat(report_period_end(year - 1, "11011", fiscal_month)) + timedelta(days=1)
+        if (not report or report.get("report_code") != "11011" or report.get("basis") != basis
+                or report.get("fiscal_year") != year or row.get("corp_code") != corp_code
+                or ((require_dates or period) and
+                    (period.get("period_start") != start.isoformat() or period.get("period_end") != end))):
+            continue
+        amounts = report["current"]
+        validation = row.get("detail_validation") or {}
+        if (validation.get("calculation_blocked") and validation.get("basis", row.get("detail_basis")) == basis
+                or component_identity_issues(amounts) or component_identity_issues(amounts, capital_only=True)):
+            continue
+        item = {"end": end, "revenue": amounts.get("revenue"),
+                "income": amounts.get("owners_net_income"), "equity": amounts.get("owners_equity")}
+        # The annual panel has separate cash-flow statements. Do not mix a
+        # different consolidation basis or count a missing CAPEX line as zero.
+        accounts = row.get("detail_accounts") or {}
+        if (row.get("detail_basis") == basis and row.get("currency") == "KRW"
+                and not row.get("is_financial") and row.get("detail_status") == "complete"
+                and row.get("report_code") == "11011"
+                and (row.get("share_data") or {}).get("settlement_date") in (None, end)):
+            item["cash"] = accounts.get("operating_cash_flow")
+            if accounts.get("capex_ppe") is not None and accounts.get("capex_intangibles") is not None:
+                item["capex"] = abs(accounts["capex_ppe"]) + abs(accounts["capex_intangibles"])
+            if accounts.get("lease_principal_paid") is not None:
+                item["lease"] = abs(accounts["lease_principal_paid"])
+            if all(item.get(key) is not None for key in ("cash", "capex", "lease")):
+                item["fcf"] = item["cash"] - item["capex"] - item["lease"]
+        history.append(item)
+    return {"basis": basis, "corp_code": corp_code, "end_year": annual_year, "annual": history}
+
+
+def build_metrics(panel, market, interim, store, as_of, corp_lookup=None, *, histories=None):
     year, code, due_end = latest_due_period(as_of)
     annual_year = as_of.year - (1 if as_of >= date(as_of.year, 3, 31) else 2)
     required_end = max(due_end, f"{annual_year}-12-31")
@@ -513,7 +554,7 @@ def build_metrics(panel, market, interim, store, as_of, corp_lookup=None):
         reports = {}
         annual_candidates = {row["fiscal_year"]: row for row in candidates[-3:]}
         for annual_candidate in range(annual_year - 2, annual_year + 1):
-            annual_candidates.setdefault(annual_candidate, {**latest, "fiscal_year": annual_candidate, "detail_api_raw_refs": {}})
+            annual_candidates.setdefault(annual_candidate, {"corp_code": corp_code, "fiscal_year": annual_candidate})
         for row in annual_candidates.values():
             if row["fiscal_year"] < annual_year - 2:
                 continue
@@ -695,6 +736,12 @@ def build_metrics(panel, market, interim, store, as_of, corp_lookup=None):
                     result.update(bps=equity/shares if equity is not None and equity>0 else None,
                         eps=profit/shares if profit is not None else None,share_count_includes_preferred=len(classes)>1,
                         share_count_basis='exact' if all(s.get('listed_shares_exact') for s in classes) else 'rounded_thousand')
+        if (histories is not None and ticker == financial_ticker and corp_code
+                and basis in {"CFS", "OFS"} and result.get("basis") == basis
+                and result.get("corp_code") == corp_code):
+            histories[ticker] = valuation_history(
+                reports, annual_candidates, ticker, basis, corp_code, fiscal_month, annual_year,
+                getattr(store, "period_metadata", {}), stock.get("security_type") == "RT" or fiscal_month != 12 or not candidates)
         result["ticker"] = ticker
         result["financial_ticker"] = financial_ticker
         metrics[ticker] = result
@@ -722,9 +769,14 @@ def main():
     year, code, _ = latest_due_period(as_of)
     if args.fetch_prior_balances:
         ensure_prior_balances(root, year, code)
+    histories = {}
     payload = build_metrics(load_financial_panel(root / "dart_financial_panel.json"),
                             read_json(root / "market_sum.json"), read_json(root / "dart_financial_interim.json"),
-                            RawReports(root), as_of, read_json(root / "dart_corp_codes.json").get("companies", {}))
+                            RawReports(root), as_of, read_json(root / "dart_corp_codes.json").get("companies", {}),
+                            histories=histories)
+    add_annual_fcfe(root, histories)
+    atomic_write_json(root / "valuation_history.json",
+                      {"source": "OpenDART", "count": len(histories), "companies": histories}, compact=True)
     atomic_write_json(root / "valuation_metrics.json", payload, compact=True)
     print("[VALUATION]", payload["summary"], flush=True)
 

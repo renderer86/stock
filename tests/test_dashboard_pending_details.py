@@ -125,7 +125,19 @@ class DashboardPendingDetailTests(unittest.TestCase):
         )
         self.assertNotIn('id="growth-rate-input"', html)
         self.assertNotIn("growthRate", script)
-        self.assertNotIn("영구성장률", script)
+        # Terminal growth is an independent FCFE input. It must never
+        # participate in the existing book-value fair price or A/B/C cards.
+        before, cashflow = script.split("function renderMarketCashflow(", 1)
+        cashflow, after = cashflow.split("function renderSelectedSummary(", 1)
+        self.assertIn("영구성장률", cashflow)
+        self.assertNotIn("영구성장률", before + after)
+        fair_price = script.split("function compoundFairPrice(", 1)[1].split("function marketImpliedN(", 1)[0]
+        self.assertNotIn("perpetual", fair_price)
+
+    def test_market_expectations_precede_other_calculations(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertLess(html.index("상세 가치 계산"), html.index('id="market-expectations-panel"'))
+        self.assertLess(html.index('id="market-expectations-panel"'), html.index("이 종목의 계산 결과"))
 
     def test_valuation_title_shows_below_base_fair_price_ratio(self) -> None:
         html = (ROOT / "index.html").read_text(encoding="utf-8")
