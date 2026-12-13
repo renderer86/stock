@@ -19,7 +19,7 @@ from crawler_dart_financial_interim import latest_due_period
 from dart_financial_raw_storage import bulk_group_tables, read_gzip_json, load_bulk_raw_statement, write_bulk_raw_shards
 from dart_financial_storage import load_financial_panel
 from financial_engine.valuation import evaluate_returns, trailing_income, component_identity_issues
-from financial_engine.market_cashflow import add_annual_fcfe
+from financial_engine.market_cashflow import add_annual_fcfe, add_trailing_adjustments, trailing_cash_row
 from stock_codes import normalize_stock_code
 
 
@@ -664,6 +664,7 @@ def build_metrics(panel, market, interim, store, as_of, corp_lookup=None, *, his
                 "assets": selected["current"].get("assets"),
                 "liabilities": selected["current"].get("liabilities"),
                 "revenue_ytd": selected["current"].get("revenue"),
+                "revenue_ttm": income.get("revenue"),
                 "operating_income_ytd": selected["current"].get("operating_income"),
                 "revenue_yoy_pct": growth("revenue"),
                 "operating_income_yoy_pct": growth("operating_income"),
@@ -742,6 +743,9 @@ def build_metrics(panel, market, interim, store, as_of, corp_lookup=None, *, his
             histories[ticker] = valuation_history(
                 reports, annual_candidates, ticker, basis, corp_code, fiscal_month, annual_year,
                 getattr(store, "period_metadata", {}), stock.get("security_type") == "RT" or fiscal_month != 12 or not candidates)
+            trailing = trailing_cash_row(histories[ticker], annual_candidates.get(annual_year, {}), current, result)
+            if trailing:
+                histories[ticker]["ttm"] = trailing
         result["ticker"] = ticker
         result["financial_ticker"] = financial_ticker
         metrics[ticker] = result
@@ -770,11 +774,13 @@ def main():
     if args.fetch_prior_balances:
         ensure_prior_balances(root, year, code)
     histories = {}
+    interim = read_json(root / "dart_financial_interim.json")
     payload = build_metrics(load_financial_panel(root / "dart_financial_panel.json"),
-                            read_json(root / "market_sum.json"), read_json(root / "dart_financial_interim.json"),
+                            read_json(root / "market_sum.json"), interim,
                             RawReports(root), as_of, read_json(root / "dart_corp_codes.json").get("companies", {}),
                             histories=histories)
     add_annual_fcfe(root, histories)
+    add_trailing_adjustments(root, histories, interim.get("companies", {}))
     atomic_write_json(root / "valuation_history.json",
                       {"source": "OpenDART", "count": len(histories), "companies": histories}, compact=True)
     atomic_write_json(root / "valuation_metrics.json", payload, compact=True)

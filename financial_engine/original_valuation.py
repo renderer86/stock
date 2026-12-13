@@ -301,6 +301,9 @@ def original_metric(payload,as_of,*,is_reit=False,preferred_basis=None,documents
             **{k:g["accounts"][k] for k in INCOME}} for i,(sign,(a,b),g) in enumerate(path or [])},
         financials={"source":"OpenDART original XBRL","basis":basis,"period_end":latest_end,
             "assets":capital_end.get("assets"),"liabilities":capital_end.get("liabilities")})
+    # Revenue must cover the same reconstructed intervals as owner earnings.
+    if path and all(g["accounts"].get("revenue") is not None for _, _, g in path):
+        result["financials"]["revenue_ttm"] = sum(sign * g["accounts"]["revenue"] for sign, _, g in path)
     result["original_evidence"]={"latest_filings":[{"receipt":f["rcept_no"],"url":f["dart_url"],"sha256":f["archive_sha256"]} for f in latest_filings],
         "capital":{label:groups.get((None,p),{}).get("evidence",{}) for label,p in [("start",opening.isoformat()),("end",latest_end)]},
         "income_segments":[{"coefficient":sign,"start":a,"end_exclusive":b,"fields":g["evidence"]} for sign,(a,b),g in path or []],

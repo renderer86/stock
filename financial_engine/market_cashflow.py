@@ -1,4 +1,4 @@
-"""Reconcile annual DART financing cash flows before estimating FCFE."""
+"""Reconcile annual and trailing DART cash flows before estimating FCFE."""
 
 from collections import defaultdict
 from pathlib import Path
@@ -6,6 +6,7 @@ import re
 
 from crawler_dart_financial_details import ACCOUNT_SPECS, parse_amount
 from dart_financial_raw_storage import bulk_group_tables, read_gzip_json
+from financial_engine.interim import trailing_cash_components
 from stock_codes import normalize_stock_code
 
 
@@ -161,3 +162,89 @@ def add_annual_fcfe(data_dir: Path, histories: dict) -> None:
                 if adjustment and adjustment[:3] == (item["cash"], item.get("capex"), item.get("lease")):
                     borrowing = adjustment[3]
                     item.update(net_borrowing=borrowing, fcfe=item["fcf"] + borrowing - interest)
+
+
+def trailing_cash_row(history, annual, interim, metric):
+    """Only combine a validated full fiscal year and its two matching YTD flows."""
+    start, end = metric.get("period_start"), metric.get("period_end")
+    if (not start or not end or not interim or end != interim.get("period_end") or metric.get("method") == "annual"
+            or interim.get("report_code") not in {"11013", "11012", "11014"}
+            or metric.get("report_code") not in {interim["report_code"], "original"}
+            or history["basis"] != interim.get("basis") or history["corp_code"] != interim.get("corp_code")):
+        return None
+    prev = next((r for r in history["annual"] if int(r["end"][:4]) == annual.get("fiscal_year")), None)
+    if not prev or prev.get("cash") is None or not start <= prev["end"] < end:
+        return None
+    flows = trailing_cash_components(annual, interim)
+    if not flows:
+        return None
+    row = {"end": end, "annual_end": prev["end"], "cash": flows.get("operating_cash_flow"),
+           "lease": flows.get("lease_principal_paid")}
+    if "capex_ppe" in flows and "capex_intangibles" in flows:
+        row["capex"] = flows["capex_ppe"] + flows["capex_intangibles"]
+    if all(row.get(key) is not None for key in ("cash", "capex", "lease")):
+        row["fcf"] = row["cash"] - row["capex"] - row["lease"]
+    return row
+
+
+def _interim_rows(raw, targets):
+    """Read both YTD columns once per source shard, preserving financing indentation."""
+    grouped = defaultdict(list)
+    if "records_by_ticker" in raw:
+        for ticker, report in targets.items():
+            record = raw["records_by_ticker"].get(ticker, {})
+            params = record.get("request_parameters", {})
+            if (record.get("response_status") != "000" or params.get("fs_div") != report["basis"]
+                    or params.get("corp_code") != report["corp_code"]
+                    or params.get("bsns_year") != str(report["fiscal_year"])
+                    or params.get("reprt_code") != report["report_code"]):
+                continue
+            for row in record.get("rows", []):
+                if row.get("sj_div") == "CF" and row.get("currency") == "KRW":
+                    grouped[ticker].append((row["account_id"], row["account_nm"],
+                                            parse_amount(row.get("thstrm_amount")),
+                                            parse_amount(row.get("frmtrm_q_amount"))))
+    else:
+        for table in bulk_group_tables(raw):
+            header = table["header"]
+            if len(header) < 14 or not header[12].startswith("당기") or not header[13].startswith("전기"):
+                continue
+            for cells in table["rows"]:
+                if len(cells) < 14 or cells[9].strip() != "KRW":
+                    continue
+                ticker = normalize_stock_code(cells[1])
+                report = targets.get(ticker)
+                if report and raw["basis"] == report["basis"] and cells[7].strip() == report["period_end"]:
+                    grouped[ticker].append((cells[10].strip(), cells[11], parse_amount(cells[12]), parse_amount(cells[13])))
+    return grouped
+
+
+def add_trailing_adjustments(data_dir: Path, histories: dict, companies: dict) -> None:
+    targets = defaultdict(dict)
+    for ticker, history in histories.items():
+        if "ttm" not in history:
+            continue
+        report = companies[ticker]
+        ref = report.get("raw_ref") or (report.get("raw_financial_statements") or {}).get("CF")
+        if ref:
+            targets[ref][ticker] = report
+    for ref, reports in targets.items():
+        for ticker, pairs in _interim_rows(read_gzip_json(data_dir / ref), reports).items():
+            history = histories[ticker]
+            item = history["ttm"]
+            annual = next(r for r in history["annual"] if r["end"] == item["annual_end"])
+            periods = [[(row[0], row[1], row[i]) for row in pairs] for i in (2, 3)]
+            latest, prior = map(outside_interest, periods)
+            if None in (annual.get("outside_interest"), latest, prior):
+                continue
+            interest = annual["outside_interest"] + latest - prior
+            if interest < 0:
+                continue
+            item["outside_interest"] = interest
+            if annual.get("net_borrowing") is None or item.get("fcf") is None:
+                continue
+            latest, prior = map(cashflow_adjustments, periods)
+            if latest and prior and all(annual[k] + latest[i] - prior[i] == item[k]
+                                        for i, k in enumerate(("cash", "capex", "lease"))):
+                debt = annual["net_borrowing"] + latest[3] - prior[3]
+                item.update(net_borrowing=debt, fcfe=item["fcf"] - interest + debt)

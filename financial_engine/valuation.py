@@ -96,7 +96,7 @@ def evaluate_returns(start: dict, end: dict, income: dict, *, period_end: str,
 
 def trailing_income(annual: dict, current: dict, previous: dict) -> dict:
     """Use comparable YTD flows; never annualize an isolated quarter."""
-    keys = ("net_income", "owners_net_income", "continuing_net_income", "discontinued_net_income")
+    keys = ("net_income", "owners_net_income", "continuing_net_income", "discontinued_net_income", "revenue")
     return {key: annual[key] + current[key] - previous[key]
             for key in keys if all(number(source.get(key)) is not None
                                    for source in (annual, current, previous))}

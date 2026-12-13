@@ -42,7 +42,11 @@ class ValuationMetricTests(unittest.TestCase):
                                 period_end="2026-09-30", basis="CFS", method="ttm", **kwargs)
 
     def test_ttm_uses_annual_plus_ytd_less_comparative_ytd(self):
-        income = trailing_income(accounts(owners_net_income=100), accounts(owners_net_income=90), accounts(owners_net_income=60))
+        income = trailing_income(accounts(owners_net_income=100, revenue=1000),
+                                 accounts(owners_net_income=90, revenue=850),
+                                 accounts(owners_net_income=60, revenue=700))
+        self.assertEqual(income["revenue"], 1150)
+        self.assertNotIn("revenue", trailing_income(accounts(revenue=1000), accounts(revenue=850), accounts()))
         result = self.evaluate(end=accounts(owners_equity=1100), income=income)
         self.assertEqual(result["roe_pct"], 13)
         self.assertEqual(result["period_start"], "2025-10-01")
