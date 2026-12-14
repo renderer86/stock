@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261213-ttm-forecast">
+  <link rel="stylesheet" href="style.css?v=20261214-stock-detail">
 </head>
 <body>
   <a class="skip-link" href="#dashboard-main">본문으로 이동</a>
@@ -264,40 +264,57 @@
       </section>
 
       <section id="selected-stock-workbench" class="selected-stock-workbench" aria-labelledby="selected-workbench-title">
-        <section id="broker-reports" class="broker-reports" aria-labelledby="broker-reports-title" hidden>
-          <div class="broker-reports-head">
-            <h2 id="broker-reports-title"><span id="broker-stock-name"></span> 최신 증권사 리포트</h2>
-            <a id="broker-reports-source" target="_blank" rel="noopener noreferrer">네이버 증권 전체보기 ↗</a>
-          </div>
-          <div id="broker-report-status" role="status"></div>
-          <div id="broker-report-list" class="broker-report-list" role="region" aria-labelledby="broker-reports-title" hidden></div>
-        </section>
-
-        <header class="selected-workbench-head">
+        <header class="selected-workbench-head" aria-live="polite">
           <div>
-            <div class="selected-workbench-breadcrumb" aria-label="상세 계산 위치">
-              <span>가치평가 테이블</span>
-              <span aria-hidden="true">→</span>
-              <strong>선택 종목</strong>
-              <span aria-hidden="true">→</span>
-              <span>상세 계산</span>
-            </div>
-            <p class="section-kicker">Selected Stock Workbench</p>
-            <h2 id="selected-workbench-title"><span id="selected-workbench-name">선택 종목</span> 상세 가치 계산</h2>
-            <p>현재 주가에 필요한 3년 실적을 과거 실적과 비교하고, 아래에서 10년 재무 이력과 적정가, 기대수익률을 확인하세요.</p>
+            <h2 id="selected-workbench-title"><span id="selected-workbench-name">선택 종목</span></h2>
+            <span id="selected-workbench-code">종목 데이터 준비 중</span>
           </div>
-          <div class="selected-workbench-identity" aria-live="polite">
-            <span>현재 선택</span>
-            <strong id="selected-workbench-code">Loading</strong>
-            <small id="selected-workbench-market">종목 데이터 준비 중</small>
+          <div class="selected-quote">
+            <span id="selected-quote-time">현재가</span>
+            <strong id="selected-quote-price">—</strong>
           </div>
         </header>
+
+        <section id="broker-reports" class="broker-reports" aria-labelledby="broker-reports-title" hidden>
+          <div class="broker-reports-head">
+            <h3 id="broker-reports-title">증권사 리포트</h3>
+            <a id="broker-reports-source" target="_blank" rel="noopener noreferrer">네이버 증권 ↗</a>
+            <button type="button" id="broker-reports-toggle" aria-controls="broker-reports-body" aria-expanded="true">접기</button>
+          </div>
+          <div id="broker-reports-body">
+            <div id="broker-report-list" class="broker-report-list" role="region" aria-labelledby="broker-reports-title" hidden></div>
+            <div class="broker-reports-footer">
+              <span id="broker-report-status" role="status"></span>
+              <div id="broker-pager" hidden>
+                <button type="button" id="broker-prev" aria-label="이전 리포트 두 건" aria-controls="broker-report-list">이전</button>
+                <span id="broker-range" aria-live="polite"></span>
+                <button type="button" id="broker-next" aria-label="다음 리포트 두 건" aria-controls="broker-report-list">다음</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="valuation-overview" aria-labelledby="valuation-overview-title">
+          <header class="valuation-overview-head">
+            <h3 id="valuation-overview-title">상세 가치 계산</h3>
+            <span id="valuation-overview-mode"></span>
+          </header>
+          <div id="valuation-overview-prices" role="group" aria-label="시나리오별 적정가와 계산 가정"></div>
+          <div id="valuation-overview-basis" aria-live="polite"></div>
+          <nav class="valuation-shortcuts" aria-label="상세 계산 바로가기">
+            <button type="button" data-calculation="market-expectations-title">실적·현금흐름</button>
+            <button type="button" data-calculation="annual-history-title">10년 재무</button>
+            <button type="button" data-calculation="duration-title">고ROE 지속기간</button>
+            <button type="button" data-calculation="fair-value-title">적정가 설정</button>
+            <button type="button" data-calculation="position-risk-title">수익률·투자 비중</button>
+          </nav>
+        </section>
 
         <section class="panel market-expectations" aria-labelledby="market-expectations-title">
           <div class="section-head">
             <div>
               <p class="section-kicker">Market Expectations</p>
-              <h2 id="market-expectations-title">시장이 가정하고 있는 정보</h2>
+              <h2 id="market-expectations-title" tabindex="-1">시장이 가정하고 있는 정보</h2>
             </div>
             <span class="selected-child-badge">현재가 기준 · 가정별 3년 역산</span>
           </div>
@@ -314,9 +331,8 @@
           <div class="section-head selected-panel-head">
             <div>
               <p class="section-kicker">Selected Overview</p>
-              <h2>10년 연도별 재무·밸류에이션</h2>
+              <h2 id="annual-history-title" tabindex="-1">10년 연도별 재무·밸류에이션</h2>
             </div>
-            <span class="selected-child-badge">현재 선택에 연결됨</span>
           </div>
 
           <div id="selected-stock-summary" class="selected-stock-summary"></div>
@@ -326,7 +342,7 @@
           <div class="calc-head">
             <span class="calc-tag">A</span>
             <div>
-              <h3>고ROE 지속기간 비교</h3>
+              <h3 id="duration-title" tabindex="-1">고ROE 지속기간 비교</h3>
               <p>시장 내재 N과 자체 추정 N을 살펴봅니다. PBR이 1배 미만이면 시장 N을 비교용 1년 고정값으로 표시하고 배지를 붙입니다.</p>
             </div>
           </div>
@@ -337,7 +353,7 @@
           <div class="calc-head">
             <span class="calc-tag">B</span>
             <div>
-              <h3>적정가 범위 계산기</h3>
+              <h3 id="fair-value-title" tabindex="-1">적정가 범위 계산기</h3>
               <p>자동 초깃값에서 시작해, 이 종목의 보수·기준·낙관 ROE와 지속기간 N을 판단 근거와 함께 설정합니다.</p>
             </div>
           </div>
@@ -348,7 +364,7 @@
           <div class="calc-head">
             <span class="calc-tag">C</span>
             <div>
-              <h3>기대수익률과 투자 비중</h3>
+              <h3 id="position-risk-title" tabindex="-1">기대수익률과 투자 비중</h3>
               <p>B 카드에 적용한 시나리오별 ROE·N으로 장기 수익률을 살펴보고, 실패 시 손실과 계좌 손실예산으로 비중 상한을 정합니다.</p>
             </div>
           </div>
@@ -953,6 +969,6 @@
     </button>
   </aside>
 
-  <script src="script.js?v=20261213-ttm-forecast"></script>
+  <script src="script.js?v=20261214-stock-detail"></script>
 </body>
 </html>

@@ -24,6 +24,7 @@ const US_SHORT_INTEREST_URL = "./data/us_finra_short_interest.json";
 const US_SHORT_VOLUME_URL = "./data/us_finra_short_volume.json";
 const NAVER_NEWS_URL = "./data/naver_news.json";
 const NAVER_RESEARCH_URL = "./data/naver_research.json";
+const BROKER_COLLAPSED_KEY = "value-dashboard-reports-collapsed";
 const AI_BRIEFING_URL = "./data/ai_market_briefing.json";
 const SEC_FILINGS_URL = "./data/us_sec_filings.json";
 const FINNHUB_URL = "./data/us_finnhub.json";
@@ -4356,18 +4357,67 @@ function brokerReportLink(row, source) {
   const opinionClass = row.opinion_type === "buy" ? "buy" : row.opinion_type === "sell" ? "sell" : "";
   return `
     <a class="broker-report" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
-      <strong class="broker-report-title" title="${escapeHtml(row.title)}">${escapeHtml(row.title)}</strong>
-      <time datetime="${escapeHtml(row.date)}">${escapeHtml(row.date.replaceAll("-", "."))}</time>
-      <span class="broker-report-summary">${escapeHtml(row.summary || "")}</span>
-      <span class="broker-report-byline">
-        <span>${escapeHtml(row.broker || "발행사 미표기")}</span>
-        <b>${pdf ? "PDF 원문" : "네이버 상세"} ↗</b>
+      <span class="broker-report-copy">
+        <span class="broker-report-byline">${escapeHtml(row.broker || "발행사 미표기")}
+          <time datetime="${escapeHtml(row.date)}">${escapeHtml(row.date.replaceAll("-", "."))}</time>
+        </span>
+        <strong class="broker-report-title" title="${escapeHtml(row.title)}">${escapeHtml(row.title)}</strong>
+        <span class="broker-report-summary">${escapeHtml(row.summary || "")}</span>
       </span>
       <span class="broker-report-metrics">
-        <span>목표주가 <strong>${row.target_price > 0 ? formatPrice(row.target_price) : "없음"}</strong></span>
-        <span>투자의견 <strong class="${opinionClass}">${escapeHtml(row.opinion || "없음")}</strong></span>
+        <span>목표주가</span>
+        <strong>${row.target_price > 0 ? formatPrice(row.target_price) : "없음"}</strong>
+        <span class="${opinionClass}"><span class="sr-only">투자의견 </span>${escapeHtml(row.opinion || "없음")}</span>
       </span>
+      <span class="broker-report-original">${pdf ? "PDF 원문" : "네이버 상세"} ↗</span>
     </a>`;
+}
+
+function updateBrokerPager(list, step = 0) {
+  const total = list.childElementCount;
+  const height = list.firstElementChild?.getBoundingClientRect().height;
+  if (!height || total <= 2) return;
+  const start = clamp(Math.round(list.scrollTop / height) + step, 0, total - 2);
+  if (step) list.scrollTop = start * height;
+  const range = document.getElementById("broker-range");
+  const label = `${start + 1}–${start + 2} / ${total}`;
+  if (range.textContent !== label) range.textContent = label;
+  document.getElementById("broker-prev").disabled = start === 0;
+  document.getElementById("broker-next").disabled = start === total - 2;
+}
+
+function bindStockWorkbench() {
+  const list = document.getElementById("broker-report-list");
+  const toggle = document.getElementById("broker-reports-toggle");
+  const body = document.getElementById("broker-reports-body");
+  function setCollapsed(collapsed) {
+    body.hidden = collapsed;
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    toggle.textContent = collapsed ? "펼치기" : "접기";
+    if (!collapsed) updateBrokerPager(list);
+  }
+  try {
+    setCollapsed(localStorage.getItem(BROKER_COLLAPSED_KEY) === "true");
+  } catch {
+    setCollapsed(false);
+  }
+  toggle.addEventListener("click", () => {
+    setCollapsed(!body.hidden);
+    try {
+      localStorage.setItem(BROKER_COLLAPSED_KEY, String(body.hidden));
+    } catch { /* The current page can still keep the user's preference. */ }
+  });
+  list.addEventListener("scroll", () => updateBrokerPager(list), { passive: true });
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => updateBrokerPager(list)).observe(list);
+  document.getElementById("broker-prev").addEventListener("click", () => updateBrokerPager(list, -2));
+  document.getElementById("broker-next").addEventListener("click", () => updateBrokerPager(list, 2));
+  document.querySelectorAll("[data-calculation]").forEach(button => {
+    button.addEventListener("click", () => {
+      const heading = document.getElementById(button.dataset.calculation);
+      heading.focus({ preventScroll: true });
+      heading.closest(".panel").scrollIntoView({ block: "start" });
+    });
+  });
 }
 
 function renderBrokerReports() {
@@ -4381,40 +4431,73 @@ function renderBrokerReports() {
   // Keep the reader's scroll position when only valuation assumptions change.
   if (list.dataset.code === stock.code && list.dataset.asOf === data?.crawled_at_utc && data?.reports) return;
   const source = `https://stock.naver.com/domestic/stock/${encodeURIComponent(stock.code)}/research`;
-  document.getElementById("broker-stock-name").textContent = stock.name;
   document.getElementById("broker-reports-source").href = source;
   const rows = data?.reports?.[stock.code] || [];
   const status = document.getElementById("broker-report-status");
   status.textContent = !data ? "리포트를 불러오는 중입니다."
     : !data.reports ? "리포트를 불러오지 못했습니다. 네이버 증권에서 확인해 주세요."
     : !rows.length ? `최근 ${data.window_days}일간 수집된 리포트가 없습니다.`
-    : `최신순 ${rows.length}건 · ${formatCompactDateTime(data.crawled_at_utc)} 수집`;
+    : `최근 ${data.window_days}일 · 최신순 ${rows.length}건`;
+  status.title = data?.crawled_at_utc ? `${formatCompactDateTime(data.crawled_at_utc)} 수집` : "";
+  document.getElementById("broker-pager").hidden = rows.length <= 2;
   list.hidden = !rows.length;
   list.tabIndex = rows.length > 2 ? 0 : -1;
   list.dataset.code = data?.reports ? stock.code : "";
   list.dataset.asOf = data?.crawled_at_utc || "";
   list.innerHTML = rows.map(row => brokerReportLink(row, source)).join("");
   list.scrollTop = 0;
+  updateBrokerPager(list);
+}
+
+function renderValuationOverview(stock) {
+  document.getElementById("selected-workbench-name").textContent = stock?.name || "선택 종목";
+  document.getElementById("selected-workbench-code").textContent = stock
+    ? `${stock.code} · ${getMarketLabel(stock)}` : "가치평가 테이블에서 종목을 선택하세요";
+  document.getElementById("selected-quote-time").textContent = stock ? `현재가 · ${valuationPriceDate()}` : "현재가";
+  document.getElementById("selected-quote-price").textContent = stock ? formatPrice(stock.current_price) : "—";
+
+  const mode = document.getElementById("valuation-overview-mode");
+  const prices = document.getElementById("valuation-overview-prices");
+  const basis = document.getElementById("valuation-overview-basis");
+  prices.hidden = !stock?.valuationEligible;
+  if (prices.hidden) {
+    mode.textContent = stock ? "산출 제외" : "";
+    prices.replaceChildren();
+    prices.dataset.code = "";
+    basis.textContent = stock ? valuationQualityLabel(stock) : "선택된 종목이 없습니다.";
+    return;
+  }
+
+  mode.textContent = stock.scenarioMode === "manual" ? "직접 설정" : "자동 초깃값 · 미검토";
+  if (prices.dataset.code !== stock.code) prices.dataset.selected = "base";
+  prices.dataset.code = stock.code;
+  // Switch only the displayed assumptions. The editor below owns the saved scenarios.
+  prices.innerHTML = VALUATION_SCENARIOS.map(([key, label]) => `
+    <button type="button" data-overview-scenario="${key}" aria-controls="valuation-overview-basis">
+      ${label} 적정가<strong>${formatPrice(stock.scenarios[key].fairPrice)}</strong>
+    </button>`).join("");
+  function selectScenario(key) {
+    prices.dataset.selected = key;
+    prices.querySelectorAll("button").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.overviewScenario === key));
+    });
+    const { assumedRoe, durationYears, discountRate } = stock.scenarios[key].params;
+    const label = VALUATION_SCENARIOS.find(([id]) => id === key)[1];
+    basis.innerHTML = `<span>${label} ROE <b>${formatPercent(assumedRoe, 1)}</b></span>
+      <span>지속기간 <b>${formatYears(durationYears)}</b></span>
+      <span>요구수익률 <b>${formatPercent(discountRate, 1)}</b></span>`;
+  }
+  prices.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => selectScenario(button.dataset.overviewScenario));
+  });
+  selectScenario(prices.dataset.selected);
 }
 
 function renderSelectedSummary(stock) {
   const container = document.getElementById("selected-stock-summary");
-  const name = document.getElementById("selected-workbench-name");
-  const code = document.getElementById("selected-workbench-code");
-  const market = document.getElementById("selected-workbench-market");
-
   if (!stock) {
-    if (name) name.textContent = "선택 종목";
-    if (code) code.textContent = "선택 없음";
-    if (market) market.textContent = "가치평가 테이블에서 종목을 선택하세요";
     container.innerHTML = "<div class='empty-state'>선택된 종목이 없습니다.</div>";
     return;
-  }
-
-  if (name) name.textContent = stock.name;
-  if (code) code.textContent = stock.code;
-  if (market) {
-    market.textContent = `${getMarketLabel(stock)} · 현재가 ${formatPrice(stock.current_price)}`;
   }
 
   const financials = stock.investmentScreen?.long_term_financials || {};
@@ -4484,17 +4567,9 @@ function renderSelectedSummary(stock) {
 
   container.innerHTML = `
     <div class="summary-hero">
-      <div class="summary-identity-row">
-        <div>
-          <div class="summary-code">${escapeHtml(stock.code)}</div>
-          <div class="summary-name">${escapeHtml(stock.name)}</div>
-        </div>
-        <span>10년 연도별 비교</span>
-      </div>
       <div class="summary-period">${escapeHtml(periodLabel)} · ${escapeHtml(observationLabel)}</div>
       ${annualMatrix}
       <div class="summary-market-strip">
-        <div><span>현재가</span><strong>${formatPrice(stock.current_price)}</strong></div>
         <div><span>시가총액</span><strong>${formatMarketCap(stock.market_cap_krw_100m)}</strong></div>
         <div><span>자동 추정 N</span><strong>${formatYears(stock.estimatedNBase)}</strong></div>
       </div>
@@ -4785,6 +4860,7 @@ function renderDashboard() {
   renderPriorityCandidates(stocks);
   renderQualityCandidates(stocks);
   renderTable(stocks, roeTenStocks);
+  renderValuationOverview(selectedStock);
   renderBrokerReports();
   renderMarketExpectations(selectedStock);
   renderSelectedSummary(selectedStock);
@@ -5995,6 +6071,7 @@ function renderDataWorkspace() {
 }
 
 function bindFeatureControls() {
+  bindStockWorkbench();
   document.querySelectorAll("[data-workspace]").forEach((button) => {
     button.addEventListener("click", () => switchWorkspace(button.dataset.workspace));
   });
