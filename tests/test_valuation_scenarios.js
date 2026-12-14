@@ -2,129 +2,138 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 
-const stored = new Map();
-const context = { console, Intl, localStorage: {
-  getItem: key => stored.get(key) ?? null,
-  setItem: (key, value) => stored.set(key, value)
-} };
+const legacy = {
+  conservative: { assumedRoe: 12, durationYears: 3 },
+  base: { assumedRoe: 16, durationYears: 6, rationale: '<img src=x onerror="alert(1)">', reviewTrigger: "계약 감소" },
+  optimistic: { assumedRoe: 20, durationYears: 10 }
+};
+const writes = [];
+const elements = new Map();
+const element = id => {
+  if (!elements.has(id)) elements.set(id, { dataset: {}, innerHTML: "", querySelectorAll: () => [],
+    replaceChildren() { this.innerHTML = ""; } });
+  return elements.get(id);
+};
+const context = { console, Intl, document: { getElementById: element, querySelectorAll: () => [] },
+  localStorage: {
+    getItem: key => key === "value-dashboard-valuation-scenarios-v1"
+      ? JSON.stringify({ 192820: legacy, "00088K": legacy }) : null,
+    setItem: key => writes.push(key), removeItem: key => writes.push(key)
+  } };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync("script.js", "utf8").split("\nbindFeatureControls();")[0]
-  + "\nglobalThis.api = { state, enrichStock, saveValuationScenarios, loadValuationScenarios, renderFairValuePanel, renderTable, portfolioScenarioReturn };", context);
+  + "\nglobalThis.api = { state, enrichStock, comparisonStock, beginValuationComparison, loadValuationScenarios, renderFairValuePanel, renderValuationOverview, renderTable, renderPortfolioBoard, matchesValuationComparison };", context);
 const a = context.api;
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} != ${expected}`);
-const quote = { code: "000001", name: "시나리오 검증", pbr: 1.5, roe: 16, current_price: 15000,
-  valuationEligible: true, valuationMetrics: { bps: 10000, period_end: "2026-09-30",
+const bps = 56259.91169380103;
+const quote = { code: "192820", name: "코스맥스", pbr: 344000 / bps, roe: 39.7664, current_price: 344000,
+  valuationEligible: true, valuationMetrics: { bps, period_end: "2026-09-30",
     clean_roe_history: [{ roe: 12 }, { roe: 20 }] } };
 a.state.rawStocks = [quote];
-a.state.financialNByCode.set(quote.code, { estimate: { conservative_years: 3, base_years: 6, optimistic_years: 10 } });
+a.state.financialNByCode.set(quote.code, { estimate: { conservative_years: 1, base_years: 1.6, optimistic_years: 3 } });
 const automatic = a.enrichStock(quote);
+const original = JSON.stringify(automatic);
+
+// Previously saved assumptions remain readable but never drive new calculations.
+assert.equal(a.state.previousScenarios.get("00088K").base.durationYears, 6);
 assert.equal(automatic.scenarioMode, "automatic");
-close(automatic.fairPriceBase, 10000 * (1.16 / 1.1) ** 6);
+close(automatic.fairPriceBase, 82530.6368603091);
+assert.equal(automatic.expectedReturnBase.toFixed(2), "-54.93");
+a.renderFairValuePanel(automatic);
+assert.doesNotMatch(element("fair-value-panel").innerHTML, /<img src=x|valuation-scenario-form/);
+assert.match(element("fair-value-panel").innerHTML, /&lt;img src=x/);
+assert.match(element("fair-value-panel").innerHTML, /계약 감소/);
 
-const assumptions = {
-  conservative: { assumedRoe: "12", durationYears: "3", rationale: "경쟁 심화", reviewTrigger: "고객 이탈" },
-  base: { assumedRoe: "16", durationYears: "6", rationale: "계약 및 재투자 기회", reviewTrigger: "신규 계약 감소" },
-  optimistic: { assumedRoe: "20", durationYears: "10", rationale: "경쟁 우위 확대", reviewTrigger: "경쟁사 진입" }
-};
-assert.equal(a.saveValuationScenarios(quote.code, assumptions).persisted, true);
-const manual = a.enrichStock(quote);
-assert.equal(manual.scenarioMode, "manual");
-close(manual.fairPriceLow, 10555.432006010522);
-close(manual.fairPriceBase, 13752.822075085187);
-close(manual.fairPriceHigh, 23871.824275727347);
-close(manual.gapRateLow, (manual.fairPriceLow / 15000 - 1) * 100);
-close(manual.gapRateHigh, (manual.fairPriceHigh / 15000 - 1) * 100);
-assert.equal(a.loadValuationScenarios().get(quote.code).base.rationale, "계약 및 재투자 기회");
-close(a.portfolioScenarioReturn(manual, "base", 3), ((manual.fairPriceBase / 15000) ** (1 / 3) - 1) * 100);
+a.renderValuationOverview(automatic);
+const preview = a.beginValuationComparison(automatic);
+preview.inputs.base.assumedRoe = "30";
+preview.inputs.base.durationYears = "10";
+const ten = a.comparisonStock(automatic);
+assert.equal(ten.scenarioMode, "preview");
+close(ten.fairPriceBase, 299023.7734461229);
+close(ten.gapRateBase, (ten.fairPriceBase / 344000 - 1) * 100);
+close(ten.expectedReturnBase, 8.469443660019206);
+close(ten.requiredNBase, 10.83876175534841);
+close(ten.durationGapBase, 10 - ten.requiredNBase);
+close(ten.scenarios.base.requiredRoe, 31.834362908886593);
+close(ten.returnSpreadBase, ten.expectedReturnBase - 10);
+a.renderValuationOverview(automatic);
+assert.match(element("valuation-overview-basis").innerHTML, /10.84년/);
+assert.match(element("valuation-overview-mode").textContent, /임시 비교/);
+assert.equal(element("overview-automatic").hidden, false);
+a.renderTable([automatic], [automatic]);
+assert.match(element("roe-table-body").innerHTML, /82,531원/);
+assert.doesNotMatch(element("roe-table-body").innerHTML, /299,024원/);
 
-// Saved ROE and N are absolute assumptions, independent of automatic offsets
-// and market-implied N. The common required return still changes valuation.
-a.state.roeAdjustment = 5;
-a.state.durationOffset = 3;
-close(a.enrichStock(quote).fairPriceBase, manual.fairPriceBase);
-a.state.discountRate = 12;
-close(a.enrichStock(quote).fairPriceBase, 10000 * (1.16 / 1.12) ** 6);
-close(a.enrichStock(quote).expectedReturnBase, manual.expectedReturnBase);
-a.state.discountRate = 10;
-const belowBook = a.enrichStock({ ...quote, pbr: 0.8, current_price: 8000 });
+preview.inputs.base.durationYears = "11";
+const eleven = a.comparisonStock(automatic);
+assert.equal(eleven.expectedReturnBase.toFixed(2), "10.27");
+for (const filter of ["duration", "base"]) {
+  a.state.valuationCondition = filter;
+  assert.equal(a.matchesValuationComparison(ten), false);
+  assert.equal(a.matchesValuationComparison(eleven), true);
+}
+a.state.valuationCondition = "conservative";
+assert.equal(a.matchesValuationComparison(eleven), false);
+a.state.valuationCondition = "all";
+preview.rate = 12;
+const higherRate = a.comparisonStock(automatic);
+close(higherRate.fairPriceBase, bps * (1.3 / 1.12) ** 11);
+close(higherRate.expectedReturnBase, eleven.expectedReturnBase);
+close(higherRate.returnSpreadBase, eleven.expectedReturnBase - 12);
+close(higherRate.requiredNBase, Math.log(quote.pbr) / Math.log(1.3 / 1.12));
+close(higherRate.marketImpliedN, automatic.marketImpliedN);
+assert.equal(a.state.discountRate, 10);
+assert.equal(JSON.stringify(automatic), original);
+assert.equal(JSON.stringify(a.enrichStock(quote)), original);
+
+// The historical one-year marker and unstable estimates never become a duration gap.
+preview.rate = 10;
+const belowBook = a.comparisonStock(a.enrichStock({ ...quote, pbr: 0.8, current_price: 0.8 * bps }));
 assert.equal(belowBook.marketImpliedN, 1);
-assert.equal(belowBook.scenarios.base.params.durationYears, 6);
-close(belowBook.fairPriceBase, manual.fairPriceBase);
+assert.equal(belowBook.requiredNBase, null);
+assert.equal(belowBook.durationGapBase, null);
+assert.equal(belowBook.durationBase, 11);
 assert.equal(a.enrichStock({ ...quote, valuationEligible: false }).fairPriceBase, null);
-assert.equal(a.enrichStock({ ...quote, code: "000002" }).scenarioMode, "automatic");
-assert.equal(a.saveValuationScenarios("00088K", assumptions).ok, true);
-assert.equal(a.loadValuationScenarios().get("00088K").base.durationYears, 6);
-
-// Bounds must include all three values, even if names and economic outcomes
-// disagree. Negative ROE is a supported stress assumption, not clamped to 1%.
-const inverted = {
-  conservative: { assumedRoe: 5, durationYears: 1 },
-  base: { assumedRoe: -10, durationYears: 7 },
-  optimistic: { assumedRoe: 5, durationYears: 20 }
-};
-assert.equal(a.saveValuationScenarios(quote.code, inverted).ok, true);
-const stress = a.enrichStock(quote);
-assert.equal(stress.scenarios.base.params.assumedRoe, -10);
-close(stress.fairPriceLow, Math.min(stress.fairPriceBase, stress.fairPriceConservative, stress.fairPriceOptimistic));
-close(stress.gapRateHigh, Math.max(stress.gapRateBase, stress.gapRateConservative, stress.gapRateOptimistic));
+preview.inputs.base.assumedRoe = 11;
+assert.equal(a.comparisonStock(automatic).requiredNBase, null);
+preview.inputs.base = { assumedRoe: -10, durationYears: 7 };
+const stress = a.comparisonStock(automatic);
+assert.equal(stress.requiredNBase, null);
 assert.equal(stress.fairPriceLow, stress.fairPriceBase);
-
+close(stress.gapRateHigh, Math.max(stress.gapRateBase, stress.gapRateConservative, stress.gapRateOptimistic));
+a.renderFairValuePanel(stress);
+assert.match(element("fair-value-panel").innerHTML, /적정가 순서가 다릅니다/);
 for (const [field, bad] of [["assumedRoe", ""], ["assumedRoe", -100], ["assumedRoe", 101],
   ["assumedRoe", [12]], ["durationYears", 0], ["durationYears", 31], ["durationYears", "Infinity"]]) {
-  assert.equal(a.saveValuationScenarios(quote.code, { ...assumptions, base: { ...assumptions.base, [field]: bad } }).ok, false);
-  assert.equal(a.enrichStock(quote).fairPriceBase, stress.fairPriceBase);
+  preview.inputs.base = { ...legacy.base, [field]: bad };
+  assert.equal(a.comparisonStock(automatic), null);
 }
-assert.equal(a.saveValuationScenarios("invalid", assumptions).ok, false);
-assert.equal(a.saveValuationScenarios(quote.code, {}).ok, false);
+a.renderValuationOverview(automatic);
+assert.equal(element("valuation-overview-prices").hidden, true);
+assert.match(element("valuation-overview-basis").innerHTML, /입력하세요/);
+const other = a.enrichStock({ ...quote, code: "000002" });
+assert.equal(a.comparisonStock(other), other);
+a.renderValuationOverview(other);
+assert.equal(a.state.valuationPreview, null);
+a.renderValuationOverview(automatic);
+assert.equal(a.comparisonStock(automatic), automatic);
+assert.equal(element("valuation-overview-prices").hidden, false);
+assert.equal(element("overview-automatic").hidden, true);
 
-// Exercise the actual form submit/reset handlers and rendered source labels.
-const elements = new Map();
-context.document = { getElementById(id) {
-  if (!elements.has(id)) elements.set(id, { innerHTML: "", textContent: "", values: new Map(),
-    addEventListener(name, callback) { this[name] = callback; }, querySelectorAll: () => [] });
-  return elements.get(id);
-}, querySelectorAll: () => [] };
-context.FormData = class { constructor(form) { this.values = form.values; } get(key) { return this.values.get(key); } };
-let renders = 0;
-context.renderDashboard = () => { renders++; a.renderFairValuePanel(a.enrichStock(quote)); };
-context.renderPortfolioBoard = () => {};
-a.renderFairValuePanel(stress);
-assert.match(elements.get("fair-value-panel").innerHTML, /가치가 보수 ≤ 기준 ≤ 낙관 순서가 아닙니다/);
-assert.match(elements.get("fair-value-panel").innerHTML, /판단 근거나 가정 변경 조건이 비어/);
-const form = elements.get("valuation-scenario-form");
-for (const [scenario, inputs] of Object.entries(assumptions)) {
-  for (const [field, value] of Object.entries(inputs)) form.values.set(`${scenario}-${field}`, value);
-}
-form.input();
-assert.match(elements.get("valuation-scenario-feedback").textContent, /수정 중/);
-form.submit({ preventDefault() {} });
-assert.equal(renders, 1);
-assert.match(elements.get("valuation-scenario-feedback").textContent, /저장했습니다/);
-close(a.enrichStock(quote).fairPriceBase, manual.fairPriceBase);
-a.renderTable([a.enrichStock(quote)], [a.enrichStock(quote)]);
-assert.match(elements.get("roe-table-body").innerHTML, /직접 설정/);
-assert.match(elements.get("roe-table-body").innerHTML, /-29\.6% ~ 59\.1%/);
-form.values.set("base-durationYears", "");
-form.submit({ preventDefault() {} });
-assert.equal(renders, 1);
-assert.match(elements.get("valuation-scenario-feedback").textContent, /기존 계산은 유지/);
-
-// Escape notes when returning to the form; stored inputs never become markup.
-a.saveValuationScenarios(quote.code, { ...assumptions, base: { ...assumptions.base, rationale: '</textarea><img src=x onerror="alert(1)">' } });
-a.renderFairValuePanel(a.enrichStock(quote));
-assert.doesNotMatch(elements.get("fair-value-panel").innerHTML, /<img src=x/);
-assert.match(elements.get("fair-value-panel").innerHTML, /&lt;\/textarea&gt;/);
-elements.get("valuation-scenario-reset").click();
-assert.equal(a.enrichStock(quote).scenarioMode, "automatic");
-assert.equal(a.loadValuationScenarios().has(quote.code), false);
-assert.equal(a.loadValuationScenarios().has("00088K"), true);
-assert.match(elements.get("fair-value-panel").innerHTML, /자동 초깃값 · 미검토/);
-
-context.localStorage.setItem = () => { throw new Error("storage disabled"); };
-assert.equal(a.saveValuationScenarios(quote.code, assumptions).persisted, false);
-assert.equal(a.enrichStock(quote).scenarioMode, "manual");
+a.state.portfolioData = { holdings: [
+  { code: quote.code, name: quote.name, position: "CF", type: "stock", weight_pct: 90 },
+  { code: "CASH", name: "현금", position: "GK", type: "cash", weight_pct: 10 }
+] };
+a.renderPortfolioBoard();
+const board = element("portfolio-board").innerHTML;
+assert.match(board, /코스맥스/);
+assert.match(board, /주식 90.0%/);
+assert.match(board, /현금 10.0%/);
+assert.doesNotMatch(board, /수익률|수렴 기간|적정가/);
+assert.deepEqual(writes, []);
 context.localStorage.getItem = () => "not-json";
 assert.equal(a.loadValuationScenarios().size, 0);
-context.localStorage.getItem = () => JSON.stringify({ [quote.code]: { ...assumptions, base: { durationYears: 5 } } });
+context.localStorage.getItem = () => JSON.stringify({ [quote.code]: { ...legacy, base: { durationYears: 5 } } });
 assert.equal(a.loadValuationScenarios().size, 0);
-console.log("Scenario formulas, actual bounds, common return, market N independence, validation, form events and per-stock storage passed.");
+console.log("Scenario comparison, duration and return thresholds, reset, read-only legacy data and portfolio isolation passed.");

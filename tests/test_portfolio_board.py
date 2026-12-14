@@ -65,7 +65,11 @@ class PortfolioBoardTests(unittest.TestCase):
 
         self.assertLess(html.index('id="portfolio-board"'), html.index('id="market-map-board"'))
         self.assertIn("function renderPortfolioBoard", script)
-        self.assertIn("function portfolioScenarioReturn", script)
+        self.assertNotIn("function portfolioScenarioReturn", script)
+        self.assertNotIn("portfolio-return-section", script)
+        board = script.split("function renderPortfolioBoard", 1)[1].split("function portfolioHoldingByCode", 1)[0]
+        self.assertNotIn("enrichStock", board)
+        self.assertNotIn("수익률", board)
         self.assertIn("data-portfolio-code", script)
         self.assertIn("const PORTFOLIO_POSITIONS", script)
         self.assertIn('WF: { x:', script)

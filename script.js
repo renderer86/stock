@@ -73,7 +73,10 @@ const state = {
   durationOffset: 0,
   roeAdjustment: 0,
   positionRiskByCode: loadPositionRiskInputs(),
-  valuationScenariosByCode: loadValuationScenarios(),
+  // Old browser notes remain available for reference. Comparisons are transient.
+  previousScenarios: loadValuationScenarios(),
+  valuationPreview: null,
+  valuationCondition: "all",
   sortKey: "roe",
   sortDirection: "desc",
   prioritySortKey: "buffettRank",
@@ -1098,49 +1101,6 @@ function portfolioLayoutHoldings(holdings) {
   });
 }
 
-function portfolioScenarioReturn(stock, scenario, years) {
-  const fairPriceKeys = {
-    conservative: "fairPriceConservative",
-    base: "fairPriceBase",
-    optimistic: "fairPriceOptimistic"
-  };
-  const currentPrice = Number(stock?.current_price);
-  const fairPrice = Number(stock?.[fairPriceKeys[scenario]]);
-  const annualDividend = Math.max(0, Number(stock?.dividend) || 0);
-  if (!(currentPrice > 0) || !(fairPrice > 0) || !(years > 0)) {
-    return null;
-  }
-  const terminalValue = fairPrice + annualDividend * years;
-  return ((terminalValue / currentPrice) ** (1 / years) - 1) * 100;
-}
-
-function portfolioExpectedReturn(holdings, stocks, scenario, years) {
-  let weightedReturn = 0;
-  let coveredWeight = 0;
-  holdings.forEach((holding) => {
-    const weight = Number(holding.weight_pct);
-    const expectedReturn = holding.type === "cash"
-      ? 0
-      : portfolioScenarioReturn(stocks.get(holding.code), scenario, years);
-    if (expectedReturn === null || !Number.isFinite(weight) || weight <= 0) {
-      return;
-    }
-    weightedReturn += expectedReturn * weight;
-    coveredWeight += weight;
-  });
-  return coveredWeight > 0 ? weightedReturn / coveredWeight : null;
-}
-
-function portfolioScenarioMarkup(label, value, scenario) {
-  return `
-    <div class="portfolio-return-card is-${scenario}">
-      <span>${escapeHtml(label)}</span>
-      <strong class="${marketTone(value)}">${formatSignedPercent(value, 1)}</strong>
-      <small>연환산</small>
-    </div>
-  `;
-}
-
 function portfolioNamesByGroup(holdings, group) {
   const names = holdings
     .filter((holding) => holding.layout.group === group)
@@ -1182,19 +1142,6 @@ function renderPortfolioBoard() {
   const holdings = portfolioLayoutHoldings(Array.isArray(payload.holdings) ? payload.holdings : []);
   const stockHoldings = holdings.filter((holding) => holding.type !== "cash");
   const cashHolding = holdings.find((holding) => holding.type === "cash");
-  const rawByCode = new Map(state.rawStocks.map((stock) => [stock.code, stock]));
-  const enrichedByCode = new Map();
-  stockHoldings.forEach((holding) => {
-    const rawStock = rawByCode.get(holding.code);
-    if (rawStock) {
-      enrichedByCode.set(holding.code, enrichStock(rawStock));
-    }
-  });
-  const convergenceYears = Number(payload.convergence_years) || 3;
-  const conservative = portfolioExpectedReturn(holdings, enrichedByCode, "conservative", convergenceYears);
-  const base = portfolioExpectedReturn(holdings, enrichedByCode, "base", convergenceYears);
-  const optimistic = portfolioExpectedReturn(holdings, enrichedByCode, "optimistic", convergenceYears);
-  const covered = stockHoldings.filter((holding) => enrichedByCode.has(holding.code)).length;
   const changes = Array.isArray(payload.changes) ? payload.changes.slice(0, 3) : [];
   const stockWeight = stockHoldings.reduce((sum, holding) => sum + (Number(holding.weight_pct) || 0), 0);
   const cashWeight = Number(cashHolding?.weight_pct) || 0;
@@ -1223,8 +1170,6 @@ function renderPortfolioBoard() {
     <div class="portfolio-kpis">
       <div><span>보유 종목</span><strong>${stockHoldings.length}개</strong><small>현금은 별도 GK</small></div>
       <div><span>현재 배분</span><strong>주식 ${formatNumber(stockWeight, 1)}%</strong><small>현금 ${formatNumber(cashWeight, 1)}%</small></div>
-      <div><span>수익률 산출</span><strong>${covered}/${stockHoldings.length}</strong><small>가치평가 연결 종목</small></div>
-      <div><span>수렴 기간</span><strong>${convergenceYears}년</strong><small>적정가 도달 가정</small></div>
     </div>
 
     <div class="portfolio-layout">
@@ -1278,18 +1223,6 @@ function renderPortfolioBoard() {
       </aside>
     </div>
 
-    <div class="portfolio-return-section">
-      <div class="portfolio-return-copy">
-        <p>Annualized Expectation</p>
-        <h3>연간 기대수익률</h3>
-        <span>${convergenceYears}년 안에 현재 적정가 시나리오로 수렴하고 현재 배당이 유지된다는 가정입니다.</span>
-      </div>
-      <div class="portfolio-return-grid">
-        ${portfolioScenarioMarkup("약세", conservative, "bear")}
-        ${portfolioScenarioMarkup("기준", base, "base")}
-        ${portfolioScenarioMarkup("강세", optimistic, "bull")}
-      </div>
-    </div>
     <p class="portfolio-disclaimer">브라우저에서 수정한 내용은 이 기기에만 저장됩니다. JSON 내보내기 파일을 공개 저장소의 data/portfolio.json에 반영하면 모든 기기에 공개할 수 있습니다.</p>
   `;
 }
@@ -2158,7 +2091,6 @@ async function loadMarketMap() {
     }
     const payload = await response.json();
     state.marketMapData = payload;
-    renderPortfolioBoard();
     document.getElementById("market-map-market").value = state.marketMapMarket;
     const updated = new Date(payload.crawled_at_utc);
     document.getElementById("market-map-updated").textContent =
@@ -2770,21 +2702,6 @@ function loadValuationScenarios() {
   } catch { return new Map(); }
 }
 
-function persistValuationScenarios() {
-  try {
-    if (typeof localStorage === "undefined") return false;
-    localStorage.setItem(VALUATION_SCENARIO_STORAGE_KEY, JSON.stringify(Object.fromEntries(state.valuationScenariosByCode)));
-    return true;
-  } catch { return false; }
-}
-
-function saveValuationScenarios(code, inputs) {
-  const scenarios = normalizeValuationScenarios(inputs);
-  if (!/^[0-9A-Z]{6}$/i.test(code) || !scenarios) return { ok: false, persisted: false };
-  state.valuationScenariosByCode.set(code, scenarios);
-  return { ok: true, persisted: persistValuationScenarios() };
-}
-
 function isSuspendedLike(stock) {
   return stock.volume === 0 && stock.diff === 0 && stock.diff_rate === 0;
 }
@@ -2976,12 +2893,26 @@ function buildScenarioResult(stock, params) {
     ? ((fairPrice - stock.current_price) / stock.current_price) * 100
     : null;
   const expectedAnnualReturn = estimateLongTermReturn(stock, params);
+  // Compare the two horizons at the SAME forward ROE and required return.
+  // The legacy below-book marker is a display convention, never a forecast.
+  const { assumedRoe, durationYears, discountRate } = params;
+  const implied = marketImpliedDurationResult(assumedRoe, stock.pbr, discountRate);
+  const requiredN = stock.valuationEligible && implied.status === "calculated" ? implied.years : null;
+  const requiredRoe = stock.valuationEligible && stock.pbr > 0 && durationYears > 0
+    ? Math.expm1(Math.log1p(discountRate / 100) + Math.log(stock.pbr) / durationYears) * 100 : null;
+  const returnSpread = Number.isFinite(expectedAnnualReturn) && Number.isFinite(discountRate)
+    ? expectedAnnualReturn - discountRate : null;
 
   return {
     params,
     fairPrice,
     gapRate,
-    expectedAnnualReturn
+    expectedAnnualReturn,
+    requiredN,
+    durationStatus: implied.status,
+    durationGap: requiredN !== null && Number.isFinite(durationYears) ? durationYears - requiredN : null,
+    requiredRoe: Number.isFinite(requiredRoe) ? requiredRoe : null,
+    returnSpread
   };
 }
 
@@ -3019,18 +2950,7 @@ function enrichStock(stock) {
       discountRate: state.discountRate
     }
   };
-  const savedScenarios = state.valuationScenariosByCode.get(stock.code);
-  const scenarios = Object.fromEntries(VALUATION_SCENARIOS.map(([key]) => [key,
-    buildScenarioResult(stock, {
-      ...(savedScenarios?.[key] || automaticScenarioParams[key]),
-      discountRate: state.discountRate
-    })
-  ]));
-
-  const fairPrices = Object.values(scenarios).map(item => item.fairPrice).filter(Number.isFinite);
-  const gapRates = Object.values(scenarios).map(item => item.gapRate).filter(Number.isFinite);
-  const expectedReturns = Object.values(scenarios).map(item => item.expectedAnnualReturn).filter(Number.isFinite);
-  return {
+  return withValuationScenarios({
     ...stock,
     bps: getBookValuePerShare(stock),
     marketImpliedN: marketImpliedDuration.years,
@@ -3055,9 +2975,24 @@ function enrichStock(stock) {
     nModel,
     financialNEstimate,
     investmentScreen,
-    scenarios,
     automaticScenarioParams,
-    scenarioMode: savedScenarios ? "manual" : "automatic",
+    is_suspended: stock.is_suspended ?? isSuspendedLike(stock)
+  }, automaticScenarioParams, "automatic");
+}
+
+function withValuationScenarios(stock, assumptions, scenarioMode) {
+  const scenarios = Object.fromEntries(VALUATION_SCENARIOS.map(([key]) =>
+    [key, buildScenarioResult(stock, assumptions[key])]));
+  const fairPrices = Object.values(scenarios).map(item => item.fairPrice).filter(Number.isFinite);
+  const gapRates = Object.values(scenarios).map(item => item.gapRate).filter(Number.isFinite);
+  const expectedReturns = Object.values(scenarios).map(item => item.expectedAnnualReturn).filter(Number.isFinite);
+  return {
+    ...stock, scenarios, scenarioMode,
+    assumedRoeBase: scenarios.base.params.assumedRoe,
+    durationBase: scenarios.base.params.durationYears,
+    requiredNBase: scenarios.base.requiredN,
+    durationGapBase: scenarios.base.durationGap,
+    returnSpreadBase: scenarios.base.returnSpread,
     fairPriceLow: fairPrices.length ? Math.min(...fairPrices) : null,
     fairPriceHigh: fairPrices.length ? Math.max(...fairPrices) : null,
     gapRateLow: gapRates.length ? Math.min(...gapRates) : null,
@@ -3072,8 +3007,7 @@ function enrichStock(stock) {
     expectedReturnBase: scenarios.base.expectedAnnualReturn,
     expectedReturnOptimistic: scenarios.optimistic.expectedAnnualReturn,
     expectedReturnLow: expectedReturns.length ? Math.min(...expectedReturns) : null,
-    expectedReturnHigh: expectedReturns.length ? Math.max(...expectedReturns) : null,
-    is_suspended: stock.is_suspended ?? isSuspendedLike(stock)
+    expectedReturnHigh: expectedReturns.length ? Math.max(...expectedReturns) : null
   };
 }
 
@@ -3149,6 +3083,13 @@ function passesRoaFilter(stock) {
     return true;
   }
   return typeof stock.roa === "number" && stock.roa >= state.minRoa;
+}
+
+function matchesValuationComparison(stock) {
+  if (state.valuationCondition === "duration") return stock.durationGapBase > 0;
+  if (state.valuationCondition === "all") return true;
+  const spread = stock.scenarios[state.valuationCondition]?.returnSpread;
+  return Number.isFinite(spread) && spread >= -1e-10;
 }
 
 function getFilteredStocks(enrichedStocks = null) {
@@ -3311,6 +3252,7 @@ function formatRange(start, end, formatter) {
 function updateSortHeaders() {
   Array.from(document.querySelectorAll("th[data-sort-key]")).forEach((th) => {
     const isActive = th.dataset.sortKey === state.sortKey;
+    th.setAttribute("aria-sort", isActive ? (state.sortDirection === "asc" ? "ascending" : "descending") : "none");
     th.classList.toggle("is-active", isActive);
     th.classList.toggle("asc", isActive && state.sortDirection === "asc");
     th.classList.toggle("desc", isActive && state.sortDirection === "desc");
@@ -3744,6 +3686,28 @@ function bindPrioritySortHeaders() {
   });
 }
 
+function formatReturnSpread(value) {
+  return Number.isFinite(value) ? formatSignedPercent(Math.abs(value) < 0.005 ? 0 : value, 2) + "p" : "—";
+}
+
+function formatNeededYears(value) {
+  return Number.isFinite(value) ? formatNumber(value, 2) + "년" : "—";
+}
+
+function formatDurationGap(value) {
+  if (!Number.isFinite(value)) return "—";
+  return (value >= 0.005 ? "+" : "") + formatNeededYears(Math.abs(value) < 0.005 ? 0 : value);
+}
+
+function durationExplanation(scenario) {
+  return ({
+    calculated: "예상 ROE와 요구수익률로 현재가를 설명하는 기간",
+    fixed_below_book: "PBR 1배 미만 · 비교용 1년은 기간 차이에서 제외",
+    near_required_return: "ROE와 요구수익률의 차이가 2%p 미만이라 기간 역산 보류",
+    incompatible_assumptions: "이 ROE로는 양의 기간을 역산할 수 없습니다"
+  })[scenario.durationStatus] || "역산에 필요한 자료 부족";
+}
+
 function renderTable(stocks, roeTenStocks) {
   const tbody = document.getElementById("roe-table-body");
   const countBadge = document.getElementById("roe-count-badge");
@@ -3759,21 +3723,21 @@ function renderTable(stocks, roeTenStocks) {
     ? (belowBaseFairPriceCount / roeTenStocks.length) * 100
     : null;
 
-  countBadge.textContent = `${stocks.length} Stocks`;
+  countBadge.textContent = `${formatInteger(stocks.length)}종목`;
   summaryBadge.textContent = `검증 통과 · ROE ${state.threshold}% 이상 · ROA ${state.minRoa}% 이상${state.exemptFinancialRoa ? " (금융업 예외)" : ""}`;
   renderValuationCoverage();
   priceSummary.textContent = `ROE 10% 이상 종목 중 기준 적정가가 현재주가보다 낮은 종목: ${belowBaseFairPriceCount.toLocaleString("ko-KR")}개 / ${roeTenStocks.length.toLocaleString("ko-KR")}개 (${formatPercent(belowBaseFairPriceRatio, 1)})`;
 
+  document.getElementById("valuation-required-rate").textContent = `연 ${formatPercent(state.discountRate, 1)}`;
+  updateSortHeaders();
   if (!stocks.length) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="16" class="empty-state">조건에 맞는 종목이 없습니다.</td>
+        <td colspan="20" class="empty-state">조건에 맞는 종목이 없습니다.</td>
       </tr>
     `;
     return;
   }
-
-  updateSortHeaders();
 
   tbody.innerHTML = stocks.map((stock, index) => `
     <tr
@@ -3783,24 +3747,30 @@ function renderTable(stocks, roeTenStocks) {
       <td><span class="rank-chip">${index + 1}</span></td>
       <td>
         <span class="name-cell">
-          <span>${stock.name}</span>
+          <button type="button" class="valuation-stock-link">${escapeHtml(stock.name)}</button>
           <span class="${getMarketBadgeClass(stock)}">${getMarketLabel(stock)}</span>
           ${stock.is_suspended ? '<span class="status-badge">거래정지</span>' : ""}
         </span>
       </td>
-      <td><div>${formatPercent(stock.roe, 2)}</div><div class="table-subtext">${escapeHtml(valuationPeriodLabel(stock))}</div></td>
-      <td><div>${formatPercent(stock.roa, 2)}</div><div class="table-subtext">${escapeHtml(valuationPeriodLabel(stock))}</div></td>
-      <td><div>${formatNumber(stock.pbr, 2)}</div><div class="table-subtext">자본 ${escapeHtml(stock.valuationMetrics?.period_end || "미확인")}</div></td>
-      <td><div>${formatNumber(stock.per, 2)}</div><div class="table-subtext">${escapeHtml(valuationPeriodLabel(stock))} · 현재 주식수</div></td>
-      <td><div>${formatMarketCap(stock.market_cap_krw_100m)}</div><div class="table-subtext">${escapeHtml(valuationPriceDate())}</div></td>
-      <td><div>${formatYears(stock.estimatedNBase)}</div><div class="table-subtext">${nEstimateMethodLabel(stock.nModel)} · ${escapeHtml(nEstimatePeriodLabel(stock))}</div></td>
-      <td><div>${formatMarketImpliedN(stock)}</div><div class="table-subtext">${escapeHtml(marketImpliedNDescription(stock))}</div><div class="table-subtext">${escapeHtml(valuationPeriodLabel(stock))} · 최신 자본</div></td>
-      <td><div>${formatPrice(stock.current_price)}</div><div class="table-subtext">${escapeHtml(valuationPriceDate())}</div></td>
-      <td>${formatPrice(stock.fairPriceConservative)}</td>
-      <td><div>${formatPrice(stock.fairPriceBase)}</div><div class="table-subtext">${stock.scenarioMode === "manual" ? "직접 설정" : "자동 초깃값 · 미검토"}</div></td>
-      <td>${formatPrice(stock.fairPriceOptimistic)}</td>
-      <td class="${metricClass(stock.gapRateBase)}">${formatRange(stock.gapRateLow, stock.gapRateHigh, (value) => formatPercent(value, 1))}</td>
-      <td class="${metricClass(stock.expectedReturnBase)}"><div>${formatRange(stock.expectedReturnLow, stock.expectedReturnHigh, (value) => formatPercent(value, 1))}</div><div class="table-subtext">시나리오 ROE·N 가정 · 연환산</div></td>
+      <td title="${escapeHtml(valuationPriceDate())}">${formatPrice(stock.current_price)}</td>
+      <td title="자본 ${escapeHtml(stock.valuationMetrics?.period_end || "미확인")}">${formatNumber(stock.pbr, 2)}</td>
+      <td title="${escapeHtml(valuationPeriodLabel(stock))}">${formatPercent(stock.roe, 2)}</td>
+      <td>${formatPercent(stock.assumedRoeBase, 2)}</td>
+      <td title="${durationExplanation(stock.scenarios.base)}">${formatNeededYears(stock.requiredNBase)}</td>
+      <td>${formatYears(stock.durationBase)}</td>
+      <td class="${metricClass(stock.durationGapBase)}">${formatDurationGap(stock.durationGapBase)}</td>
+      <td title="보수 ${formatPrice(stock.fairPriceConservative)} · 낙관 ${formatPrice(stock.fairPriceOptimistic)}">${formatPrice(stock.fairPriceBase)}</td>
+      <td class="${metricClass(stock.gapRateBase)}">${formatSignedPercent(stock.gapRateBase, 1)}
+        <div class="table-subtext value-range">${formatRange(stock.gapRateLow, stock.gapRateHigh, value => formatPercent(value, 1))}</div></td>
+      <td class="return-column ${metricClass(stock.expectedReturnBase)}">${formatSignedPercent(stock.expectedReturnBase, 2)}
+        <div class="table-subtext value-range">${formatRange(stock.expectedReturnLow, stock.expectedReturnHigh, value => formatPercent(value, 1))}</div></td>
+      <td class="${metricClass(stock.returnSpreadBase)}">${formatReturnSpread(stock.returnSpreadBase)}</td>
+      <td>${formatSignedPercent(stock.expectedReturnConservative, 2)}</td>
+      <td>${formatPercent(stock.roa, 2)}</td>
+      <td>${formatNumber(stock.per, 2)}</td>
+      <td>${formatMarketCap(stock.market_cap_krw_100m)}</td>
+      <td>${formatYears(stock.estimatedNBase)}<div class="table-subtext">${nEstimateMethodLabel(stock.nModel)} · ${escapeHtml(nEstimatePeriodLabel(stock))}</div></td>
+      <td>${formatMarketImpliedN(stock)}<div class="table-subtext">${escapeHtml(marketImpliedNDescription(stock))}</div></td>
       <td>${stock.reporterCount ? `<div class="table-subtext">${stock.reporterCount}명</div><div class="table-subtext">${escapeHtml(summarizeReporterNames(stock.reporterNames))}</div>` : '<span class="table-subtext">공시 없음</span>'}</td>
     </tr>
   `).join("");
@@ -4047,7 +4017,8 @@ function renderMarketExpectations(stock) {
   const annual = marketAnnualHistory(metrics, state.valuationHistory[ticker], prices);
   const cap = issuerMarketCap(stock, state.rawStocks);
   const equity = metrics.owners_equity;
-  const discount = state.discountRate;
+  const discount = stock.scenarios?.base.params.discountRate ?? state.discountRate;
+  container.dataset.discountRate = String(discount);
   const exit = state.exitPbrByCode.get(ticker) ?? 1;
   const perpetual = state.perpetualGrowthByCode.get(ticker) ?? 3;
   const history = historicalEarnings(annual);
@@ -4160,7 +4131,7 @@ function renderMarketExpectations(stock) {
       <div class="expectation-target-head"><h3>3년 후 내재 PBR · 현재 ROE 유지 및 이익 전액 유보 가정</h3></div>
       <div class="expectation-assumptions">
         <div><span>현재 PBR${metrics.share_count_includes_preferred ? " · 합산" : ""}</span><strong>${multiple(initial.currentPbr)}</strong></div>
-        <div><span>공통 요구수익률</span><strong>${formatPercent(discount)}</strong></div>
+        <div><span>비교용 요구수익률</span><strong>${formatPercent(discount)}</strong></div>
         <div><span>실적 ROE</span><strong>${formatPercent(stock.roe, 2)}</strong></div>
         <div><span>3년 후 내재 PBR</span><strong>${multiple(initial.impliedPbr)}</strong></div>
       </div>
@@ -4449,6 +4420,169 @@ function renderBrokerReports() {
   updateBrokerPager(list);
 }
 
+// Only the selected detail has a working copy. The market table always uses
+// automatic inputs, and the portfolio never consumes a valuation scenario.
+function beginValuationComparison(stock) {
+  if (state.valuationPreview?.code !== stock.code) {
+    state.valuationPreview = {
+      code: stock.code, rate: state.discountRate,
+      inputs: Object.fromEntries(VALUATION_SCENARIOS.map(([key]) => [key, { ...stock.scenarios[key].params }]))
+    };
+  }
+  return state.valuationPreview;
+}
+
+function comparisonStock(stock) {
+  const preview = state.valuationPreview;
+  if (!stock?.valuationEligible || !preview || preview.code !== stock.code) return stock;
+  const inputs = normalizeValuationScenarios(preview.inputs);
+  if (!inputs) return null;
+  for (const params of Object.values(inputs)) params.discountRate = preview.rate;
+  return withValuationScenarios(stock, inputs, "preview");
+}
+
+function overviewResultMarkup(scenario, label) {
+  const { assumedRoe, durationYears, discountRate } = scenario.params;
+  const spread = scenario.returnSpread;
+  const duration = scenario.durationGap;
+  const comparison = !Number.isFinite(spread) ? "현재가를 확인할 수 없습니다."
+    : Math.abs(spread) < 0.005 ? "요구수익률과 같음"
+    : `요구수익률보다 ${formatNumber(Math.abs(spread), 2)}%p ${spread > 0 ? "높음" : "낮음"}`;
+  const durationNote = !Number.isFinite(duration) ? durationExplanation(scenario)
+    : Math.abs(duration) < 0.005 ? "예상 기간과 필요 기간이 같습니다."
+    : `예상 기간이 ${formatNeededYears(Math.abs(duration))} 더 ${duration > 0 ? "깁니다" : "짧습니다"}.`;
+  return `<div class="scenario-answer">
+    <div>
+      <span>${label} 가정 · 연 기대수익률</span>
+      <strong>${formatSignedPercent(scenario.expectedAnnualReturn, 2)}</strong>
+      <span class="${metricClass(spread)}">${comparison}</span>
+    </div>
+    <div class="scenario-requirement">
+      <div><span>ROE ${formatPercent(assumedRoe, 2)}라면 필요한 기간</span><b>${formatNeededYears(scenario.requiredN)}</b></div>
+      <div><span>${formatYears(durationYears)}이라면 필요한 ROE</span><b>${formatPercent(scenario.requiredRoe, 2)}</b></div>
+      <small>연 ${formatPercent(discountRate, 1)} 기준 · ${durationNote}</small>
+    </div>
+  </div>`;
+}
+
+function renderOverviewResults(stock) {
+  const prices = document.getElementById("valuation-overview-prices");
+  const basis = document.getElementById("valuation-overview-basis");
+  const comparison = comparisonStock(stock);
+  const scenarios = comparison?.scenarios;
+  const active = prices.dataset.selected;
+  const pending = state.valuationPreview?.code === stock.code;
+  document.getElementById("valuation-overview-mode").textContent = pending ? "임시 비교 · 저장 안 함" : "자동 추정";
+  document.getElementById("overview-cancel").disabled = !pending;
+  const automatic = document.getElementById("overview-automatic");
+  automatic.hidden = !pending;
+  if (pending) {
+    document.getElementById("overview-automatic-values").innerHTML = VALUATION_SCENARIOS.map(([key, name]) => {
+      const s = stock.scenarios[key];
+      return `<div><b>${name}</b><span>ROE ${formatPercent(s.params.assumedRoe, 2)} · ${formatYears(s.params.durationYears)}</span>
+        <span>${formatPrice(s.fairPrice)} · 연 ${formatSignedPercent(s.expectedAnnualReturn, 2)}</span></div>`;
+    }).join("");
+  }
+  if (!scenarios) {
+    basis.innerHTML = '<p class="risk-feedback" role="alert">ROE는 −99~100%, N은 0.1~30년 범위로 입력하세요. 입력이 끝나면 비교 결과가 표시됩니다.</p>';
+    prices.hidden = true;
+    return;
+  }
+  prices.hidden = false;
+  const label = VALUATION_SCENARIOS.find(([key]) => key === active)[1];
+  basis.innerHTML = overviewResultMarkup(scenarios[active], label);
+  const range = (field, formatter) => {
+    const values = Object.values(scenarios).map(item => item[field]).filter(Number.isFinite);
+    return values.length === 3 ? formatRange(Math.min(...values), Math.max(...values), formatter) : "—";
+  };
+  prices.innerHTML = `<div class="scenario-line scenario-headers" aria-hidden="true">
+      <span>시나리오</span><span>예상 ROE</span><span>예상 N</span><span>적정가</span><span>괴리율</span><span>연 기대수익률</span>
+    </div>
+    ${VALUATION_SCENARIOS.map(([key, name]) => {
+      const s = scenarios[key];
+      const roe = formatPercent(s.params.assumedRoe, 2), n = formatYears(s.params.durationYears);
+      return `<button type="button" class="scenario-line" data-overview-scenario="${key}" aria-controls="valuation-overview-basis"
+        aria-label="${name} 시나리오 선택, ROE ${roe}, 지속기간 ${n}, 적정가 ${formatPrice(s.fairPrice)}, 괴리율 ${formatPercent(s.gapRate)}, 연 기대수익률 ${formatPercent(s.expectedAnnualReturn, 2)}">
+        <span>${name}<small>${roe}<span>${n}</span></small></span><span>${roe}</span><span>${n}</span>
+        <span>${formatPrice(s.fairPrice)}</span><span class="${metricClass(s.gapRate)}">${formatSignedPercent(s.gapRate, 1)}</span>
+        <strong class="${metricClass(s.expectedAnnualReturn)}">${formatSignedPercent(s.expectedAnnualReturn, 2)}</strong>
+      </button>`;
+    }).join("")}
+    <div class="scenario-bounds">
+      <span>적정가 ${range("fairPrice", formatPrice)}</span>
+      <span>괴리율 ${range("gapRate", formatPercent)}</span>
+      <span>연 수익률 ${range("expectedAnnualReturn", formatPercent)}</span>
+    </div>`;
+  prices.querySelectorAll("[data-overview-scenario]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.overviewScenario === active));
+    button.addEventListener("click", () => {
+      prices.dataset.selected = button.dataset.overviewScenario;
+      renderOverviewFields(stock);
+      renderOverviewResults(stock);
+      prices.querySelector?.('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    });
+  });
+}
+
+function refreshComparison(stock) {
+  renderOverviewResults(stock);
+  // Keep the last valid values below while the user is typing a number.
+  const selected = comparisonStock(stock);
+  if (!selected) return;
+  renderDurationPanel(selected);
+  renderFairValuePanel(selected);
+  renderPositionRiskPanel(selected);
+  const panel = document.getElementById("market-expectations-panel");
+  if (panel?.dataset.discountRate !== String(selected.scenarios.base.params.discountRate)) {
+    renderMarketExpectations(selected);
+  }
+}
+
+function editScenario(stock, key, field, value) {
+  beginValuationComparison(stock).inputs[key][field] = value;
+  refreshComparison(stock);
+}
+
+function renderOverviewFields(stock) {
+  const selected = document.getElementById("valuation-overview-prices").dataset.selected;
+  const label = VALUATION_SCENARIOS.find(([key]) => key === selected)[1];
+  const inputs = document.getElementById("valuation-overview-inputs");
+  const preview = state.valuationPreview;
+  const params = preview?.inputs[selected] || stock.scenarios[selected].params;
+  const requiredRate = preview?.rate ?? state.discountRate;
+  inputs.innerHTML = `<label>${label} 예상 ROE (%)
+      <input data-field="assumedRoe" type="number" min="-99" max="100" step="any" required value="${escapeHtml(String(params.assumedRoe))}">
+    </label>
+    <div class="overview-years"><label for="overview-n">지속기간 N (년)</label>
+      <div><button type="button" data-delta="-1" aria-label="지속기간 1년 줄이기">−</button>
+        <input id="overview-n" data-field="durationYears" type="number" min="0.1" max="30" step="any" required value="${escapeHtml(String(params.durationYears))}">
+        <button type="button" data-delta="1" aria-label="지속기간 1년 늘리기">+</button></div>
+    </div>
+    <label>비교용 요구수익률
+      <select data-overview-rate>
+        ${Array.from({ length: 21 }, (_, i) => 5 + i / 2).map(rate =>
+          `<option value="${rate}" ${requiredRate === rate ? "selected" : ""}>${formatPercent(rate, 1)}</option>`).join("")}
+      </select>
+    </label>
+    <div class="overview-basis-note">현재 PBR ${formatNumber(stock.pbr, 2)}배 · BPS ${formatPrice(stock.bps)} · 실적 ROE ${formatPercent(stock.roe, 2)}
+      <span>이익 전액 유보 · N년 후 PBR 1배</span></div>`;
+  inputs.querySelectorAll?.("[data-field]").forEach(field => {
+    field.addEventListener("input", () => editScenario(stock, selected, field.dataset.field, field.value));
+  });
+  inputs.querySelectorAll?.("[data-delta]").forEach(button => {
+    button.addEventListener("click", () => {
+      const n = inputs.querySelector("#overview-n");
+      const current = Number.isFinite(n.valueAsNumber) ? n.valueAsNumber : stock.scenarios[selected].params.durationYears;
+      n.value = Number(clamp(current + Number(button.dataset.delta), 0.1, 30).toFixed(6));
+      editScenario(stock, selected, "durationYears", n.value);
+    });
+  });
+  inputs.querySelector?.("[data-overview-rate]")?.addEventListener("change", event => {
+    beginValuationComparison(stock).rate = Number(event.target.value);
+    refreshComparison(stock);
+  });
+}
+
 function renderValuationOverview(stock) {
   document.getElementById("selected-workbench-name").textContent = stock?.name || "선택 종목";
   document.getElementById("selected-workbench-code").textContent = stock
@@ -4458,39 +4592,30 @@ function renderValuationOverview(stock) {
 
   const mode = document.getElementById("valuation-overview-mode");
   const prices = document.getElementById("valuation-overview-prices");
-  const basis = document.getElementById("valuation-overview-basis");
-  prices.hidden = !stock?.valuationEligible;
+  const inputs = document.getElementById("valuation-overview-inputs");
+  prices.hidden = inputs.hidden = !stock?.valuationEligible;
+  if (!stock?.valuationEligible || state.valuationPreview?.code !== stock.code) state.valuationPreview = null;
+  document.getElementById("valuation-overview-actions").hidden = prices.hidden;
+  document.getElementById("overview-automatic").hidden = true;
   if (prices.hidden) {
     mode.textContent = stock ? "산출 제외" : "";
     prices.replaceChildren();
     prices.dataset.code = "";
-    basis.textContent = stock ? valuationQualityLabel(stock) : "선택된 종목이 없습니다.";
+    document.getElementById("valuation-overview-basis").textContent = stock ? valuationQualityLabel(stock) : "선택된 종목이 없습니다.";
     return;
   }
-
-  mode.textContent = stock.scenarioMode === "manual" ? "직접 설정" : "자동 초깃값 · 미검토";
-  if (prices.dataset.code !== stock.code) prices.dataset.selected = "base";
-  prices.dataset.code = stock.code;
-  // Switch only the displayed assumptions. The editor below owns the saved scenarios.
-  prices.innerHTML = VALUATION_SCENARIOS.map(([key, label]) => `
-    <button type="button" data-overview-scenario="${key}" aria-controls="valuation-overview-basis">
-      ${label} 적정가<strong>${formatPrice(stock.scenarios[key].fairPrice)}</strong>
-    </button>`).join("");
-  function selectScenario(key) {
-    prices.dataset.selected = key;
-    prices.querySelectorAll("button").forEach(button => {
-      button.setAttribute("aria-pressed", String(button.dataset.overviewScenario === key));
-    });
-    const { assumedRoe, durationYears, discountRate } = stock.scenarios[key].params;
-    const label = VALUATION_SCENARIOS.find(([id]) => id === key)[1];
-    basis.innerHTML = `<span>${label} ROE <b>${formatPercent(assumedRoe, 1)}</b></span>
-      <span>지속기간 <b>${formatYears(durationYears)}</b></span>
-      <span>요구수익률 <b>${formatPercent(discountRate, 1)}</b></span>`;
+  if (prices.dataset.code !== stock.code) {
+    prices.dataset.selected = "base";
+    document.getElementById("overview-automatic").open = false;
   }
-  prices.querySelectorAll("button").forEach(button => {
-    button.addEventListener("click", () => selectScenario(button.dataset.overviewScenario));
-  });
-  selectScenario(prices.dataset.selected);
+  prices.dataset.code = stock.code;
+  renderOverviewFields(stock);
+  renderOverviewResults(stock);
+  document.getElementById("overview-cancel").onclick = () => {
+    state.valuationPreview = null;
+    renderOverviewFields(stock);
+    refreshComparison(stock);
+  };
 }
 
 function renderSelectedSummary(stock) {
@@ -4613,11 +4738,25 @@ function renderDurationPanel(stock) {
   container.innerHTML = `
     <div class="calc-grid">
       <div class="calc-item">
+        <div class="label">기준 가정 · 예상 N</div>
+        <div class="value">${formatYears(stock.durationBase)}</div>
+        <div class="table-subtext">${stock.scenarioMode === "preview" ? "임시 비교" : "자동 추정"} · 예상 ROE ${formatPercent(stock.assumedRoeBase, 2)}</div>
+      </div>
+      <div class="calc-item">
+        <div class="label">연 ${formatPercent(stock.scenarios.base.params.discountRate, 1)}에 필요한 N</div>
+        <div class="value">${formatNeededYears(stock.requiredNBase)}</div>
+        <div class="table-subtext">${durationExplanation(stock.scenarios.base)}</div>
+      </div>
+      <div class="calc-item">
+        <div class="label">예상 N − 필요 N</div>
+        <div class="value ${metricClass(stock.durationGapBase)}">${formatDurationGap(stock.durationGapBase)}</div>
+      </div>
+      <div class="calc-item">
         <div class="label">자동 추정 지속기간 N</div>
         <div class="value">${formatYears(stock.estimatedNBase)}</div>
       </div>
       <div class="calc-item">
-        <div class="label">시장 내재 N</div>
+        <div class="label">참고 · 시장 내재 N (실적 기준)</div>
         <div class="value">${formatMarketImpliedN(stock)}</div>
         <div class="table-subtext">${escapeHtml(marketImpliedNDescription(stock))}</div>
       </div>
@@ -4654,108 +4793,55 @@ function renderDurationPanel(stock) {
       ${stock.nModel.engine === "empirical_persistence"
         ? `업종별 4년 ROE 자기상관, 고ROE 생존기간과 기업별 변동성·재투자율·GP/A 수정자를 결합한 향후 고ROE 지속기간입니다. 산출 상태는 ${nEstimateMethodLabel(stock.nModel)}입니다.`
         : "아직 실증 지속기간 데이터가 없는 종목이므로 기존 임시 점수표를 자동 초깃값으로 사용합니다."}
-      시장 내재 N은 현재 PBR과 현재 ROE를 할인율 10%로 역산합니다.
+      필요 N은 기준 시나리오의 예상 ROE와 비교용 요구수익률을 사용합니다. 실적 기준 시장 내재 N은 현재 PBR과 실적 ROE를 할인율 10%로 역산합니다.
       PBR이 1배 미만이면 비교용 기준으로 N을 1년 고정하고 배지를 붙입니다. 실제 ROE 지속기간을 1년으로 예측한 뜻은 아닙니다.
-      PBR이 1배 이상인 역산 대상은 |ROE − 10%|가 2%p 미만이면 N/A, 양의 기간으로 설명되지 않으면 역산 불가로 표시합니다.
-      시장 N은 비교값입니다. 적정가와 장기 추정 수익률에는 B 카드의 시나리오별 N을 사용하며, 직접 설정하기 전에는 자동 추정 N을 초깃값으로 사용합니다.
+      필요 N과 기간 차이는 PBR이 1배 미만이거나 ROE와 해당 할인율의 차이가 2%p 미만이면 표시하지 않습니다. 양의 기간으로 설명되지 않으면 역산을 보류합니다.
+      적정가와 장기 추정 수익률에는 상단에서 비교하는 시나리오별 N을 사용합니다.
     </div>
   `;
 }
 
 function renderFairValuePanel(stock) {
   const container = document.getElementById("fair-value-panel");
-
-  if (!stock) {
-    container.innerHTML = "<div class='empty-state'>선택 종목이 없습니다.</div>";
+  if (!stock?.valuationEligible) {
+    container.innerHTML = stock
+      ? `<div class="empty-state">가치평가 산출 제외 · ${escapeHtml(valuationQualityLabel(stock))}</div>`
+      : "<div class='empty-state'>선택 종목이 없습니다.</div>";
     return;
   }
 
-  if (!stock.valuationEligible) {
-    container.innerHTML = `<div class="empty-state">가치평가 산출 제외: ${escapeHtml(valuationQualityLabel(stock))}</div>`;
-    return;
-  }
-
-  const manual = stock.scenarioMode === "manual";
-  const needsEvidence = manual && VALUATION_SCENARIOS.some(([key]) =>
-    !stock.scenarios[key].params.rationale || !stock.scenarios[key].params.reviewTrigger);
-  const unordered = stock.scenarios.conservative.fairPrice > stock.scenarios.base.fairPrice
-    || stock.scenarios.base.fairPrice > stock.scenarios.optimistic.fairPrice;
+  const { conservative, base, optimistic } = stock.scenarios;
+  const unordered = conservative.fairPrice > base.fairPrice || base.fairPrice > optimistic.fairPrice;
+  const previous = state.previousScenarios.get(stock.code);
   container.innerHTML = `
     <div class="valuation-scenario-status">
-      <span class="status-badge">${manual ? "직접 설정" : "자동 초깃값 · 미검토"}</span>
-      <span>${manual ? "이 종목에 저장한 ROE·N을 적용합니다." : "과거 ROE와 자동 추정 N입니다. 지속 가능한 수익성과 경쟁력을 검토해 수정하세요."}</span>
+      <span class="status-badge">${stock.scenarioMode === "preview" ? "임시 비교" : "자동 추정"}</span>
+      <span>기준 시나리오 · 예상 ROE ${formatPercent(base.params.assumedRoe, 2)} · 지속기간 ${formatYears(base.params.durationYears)}</span>
+      <button class="ghost-button" type="button" data-compare-top>상단에서 가정 비교 ↑</button>
     </div>
-    <div class="calc-grid" aria-live="polite">
-      <div class="calc-item"><div class="label">가치 추정 범위</div><div class="value">${formatRange(stock.fairPriceLow, stock.fairPriceHigh, formatPrice)}</div></div>
-      <div class="calc-item"><div class="label">현재가 대비 괴리율 범위</div><div class="value">${formatRange(stock.gapRateLow, stock.gapRateHigh, value => formatPercent(value, 1))}</div></div>
-      <div class="calc-item"><div class="label">기준 가치 / 현재가</div><div class="value">${formatPrice(stock.fairPriceBase)} / ${formatPrice(stock.current_price)}</div></div>
-      <div class="calc-item"><div class="label">공통 요구수익률 / BPS</div><div class="value">${formatPercent(state.discountRate, 1)} / ${formatPrice(stock.bps)}</div></div>
+    <div class="calc-grid">
+      <div class="calc-item"><div class="label">기준 적정가 / 현재가</div><div class="value">${formatPrice(base.fairPrice)} / ${formatPrice(stock.current_price)}</div></div>
+      <div class="calc-item"><div class="label">기준 괴리율</div><div class="value">${formatSignedPercent(base.gapRate, 2)}</div></div>
+      <div class="calc-item"><div class="label">적정가 범위</div><div class="value">${formatRange(stock.fairPriceLow, stock.fairPriceHigh, formatPrice)}</div></div>
+      <div class="calc-item"><div class="label">괴리율 범위</div><div class="value">${formatRange(stock.gapRateLow, stock.gapRateHigh, formatPercent)}</div></div>
     </div>
-    <p class="risk-feedback">범위는 세 시나리오의 최저·최고 가치입니다. 주가의 예상 등락 범위나 통계적 신뢰구간이 아니며, 하단도 보장된 가격은 아닙니다.</p>
-    ${unordered ? '<p class="valuation-scenario-warning">가치가 보수 ≤ 기준 ≤ 낙관 순서가 아닙니다. ROE가 요구수익률보다 낮으면 N이 길수록 가치가 낮아질 수 있습니다. 가정을 확인하세요. 범위는 실제 최솟값·최댓값으로 표시합니다.</p>' : ""}
-    ${needsEvidence ? '<p class="valuation-scenario-warning">판단 근거나 가정 변경 조건이 비어 있는 시나리오가 있습니다. 검토 내용을 보완하세요.</p>' : ""}
-    <form id="valuation-scenario-form">
-      <div class="valuation-scenario-editors">
-        ${VALUATION_SCENARIOS.map(([key, label]) => {
-          const scenario = stock.scenarios[key];
-          const params = scenario.params;
-          const initial = stock.automaticScenarioParams[key];
-          return `<fieldset class="valuation-scenario-editor">
-            <legend>${label} 시나리오</legend>
-            <div class="valuation-scenario-value">${formatPrice(scenario.fairPrice)} <small>괴리율 ${formatPercent(scenario.gapRate, 1)}</small></div>
-            <div class="valuation-scenario-numbers">
-              <label><span>지속 가능한 ROE (%)</span><input name="${key}-assumedRoe" aria-label="${label} ROE" type="number" min="-99" max="100" step="any" required value="${params.assumedRoe}"></label>
-              <label><span>ROE 지속기간 N (년)</span><input name="${key}-durationYears" aria-label="${label} N" type="number" min="0.1" max="30" step="any" required value="${params.durationYears}"></label>
-            </div>
-            <small class="valuation-scenario-initial">자동 초깃값: ROE ${formatPercent(initial.assumedRoe, 1)} · N ${formatYears(initial.durationYears)}</small>
-            <label><span>판단 근거 (ROE·N)</span><textarea name="${key}-rationale" aria-label="${label} 판단 근거" rows="3" maxlength="2000" placeholder="정상 수익성, 경쟁 우위, 재투자 기회 등을 근거로 작성">${escapeHtml(params.rationale || "")}</textarea></label>
-            <label><span>가정 변경 조건</span><textarea name="${key}-reviewTrigger" aria-label="${label} 가정 변경 조건" rows="2" maxlength="1000" placeholder="경쟁사 진입, 고객 이탈, 수익성 변화 등 재검토할 조건">${escapeHtml(params.reviewTrigger || "")}</textarea></label>
-          </fieldset>`;
-        }).join("")}
-      </div>
-      <div class="valuation-scenario-actions">
-        <button type="submit" class="primary-button">시나리오 적용·저장</button>
-        <button type="button" id="valuation-scenario-reset" class="ghost-button">자동 초깃값으로 복원</button>
-      </div>
-      <p id="valuation-scenario-feedback" class="risk-feedback" role="status">입력 후 적용·저장을 누르면 표·괴리율·기대수익률에 함께 반영됩니다. 이 브라우저에 종목별로 저장됩니다.</p>
-    </form>
+    ${unordered ? '<p class="valuation-scenario-warning">보수·기준·낙관 순서와 적정가 순서가 다릅니다. ROE가 요구수익률보다 낮으면 N이 길수록 가치가 낮아질 수 있습니다.</p>' : ""}
     <div class="calc-note">
-      적정가 = BPS × [(1 + ROE) / (1 + 요구수익률)]<sup>N</sup>. ROE는 영업이익률이 아닌 자기자본이익률이며, N은 그 ROE의 지속기간입니다.<br>
-      시장 내재 N ${formatMarketImpliedN(stock)} (${escapeHtml(marketImpliedNDescription(stock))})은 비교값이며 시나리오 N에 대입하지 않습니다.<br>
-      직접 설정한 ROE·N에는 전체 자동 보정치를 더하지 않습니다. 요구수익률은 아래 기본 가정에서 세 시나리오에 공통 적용합니다. 이 식은 이익 전액 재투자와 N년 후 장부가치 회수를 단순화한 모델이므로 배당·자산가치 훼손 등은 별도 검토해야 합니다.
+      적정가 = BPS × [(1 + ROE) / (1 + 요구수익률)]<sup>N</sup>. 요구수익률 ${formatPercent(base.params.discountRate, 1)}, BPS ${formatPrice(stock.bps)} 기준입니다.<br>
+      괴리율은 현재가 대비 적정가의 차이입니다. 범위는 세 가정의 최솟값과 최댓값이며 미래 가격이나 손실 한도를 보장하지 않습니다.<br>
+      실적 기준 시장 내재 N ${formatMarketImpliedN(stock)} (${escapeHtml(marketImpliedNDescription(stock))})은 참고용입니다.
+      이익 전액 유보와 N년 후 장부가치 회수를 가정하므로 배당과 자산가치 훼손은 별도로 확인하세요.
     </div>
+    ${previous ? `<details class="screen-method"><summary>이 브라우저에 남아 있는 이전 가정과 메모</summary>
+      ${VALUATION_SCENARIOS.map(([key, label]) => {
+        const past = previous[key];
+        return `<p class="section-description"><b>${label}</b> · ROE ${formatPercent(past.assumedRoe, 2)} · N ${formatYears(past.durationYears)}
+          <br>판단 근거 · ${escapeHtml(past.rationale || "—")}<br>재검토 조건 · ${escapeHtml(past.reviewTrigger || "—")}</p>`;
+      }).join("")}</details>` : ""}
   `;
-  bindValuationScenarioForm(stock);
-}
-
-function bindValuationScenarioForm(stock) {
-  const form = document.getElementById("valuation-scenario-form");
-  if (!form?.addEventListener) return;
-  const showFeedback = text => {
-    document.getElementById("valuation-scenario-feedback").textContent = text;
-  };
-  form.addEventListener("input", () => showFeedback("수정 중입니다. 적용·저장을 누르면 계산과 저장에 반영됩니다."));
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const inputs = Object.fromEntries(VALUATION_SCENARIOS.map(([key]) => [key,
-      Object.fromEntries(["assumedRoe", "durationYears", "rationale", "reviewTrigger"].map(field => [field, data.get(`${key}-${field}`)]))
-    ]));
-    const result = saveValuationScenarios(stock.code, inputs);
-    if (!result.ok) {
-      showFeedback("세 시나리오의 ROE는 -99~100%, N은 0.1~30년으로 모두 입력하세요. 기존 계산은 유지됩니다.");
-      return;
-    }
-    renderDashboard();
-    renderPortfolioBoard();
-    showFeedback(result.persisted ? "이 종목의 시나리오를 적용하고 브라우저에 저장했습니다." : "시나리오를 적용했습니다. 브라우저 저장을 사용할 수 없어 현재 세션에서만 유지됩니다.");
-  });
-  document.getElementById("valuation-scenario-reset").addEventListener("click", () => {
-    state.valuationScenariosByCode.delete(stock.code);
-    const persisted = persistValuationScenarios();
-    renderDashboard();
-    renderPortfolioBoard();
-    showFeedback(persisted ? "이 종목을 자동 초깃값으로 복원했습니다." : "자동 초깃값으로 복원했습니다. 브라우저 저장을 사용할 수 없어 저장된 이전 가정은 다음 접속에 다시 나타날 수 있습니다.");
+  container.querySelector?.("[data-compare-top]")?.addEventListener("click", () => {
+    document.getElementById("valuation-overview-title").scrollIntoView({ behavior: "smooth", block: "center" });
+    document.querySelector("#valuation-overview-inputs input")?.focus({ preventScroll: true });
   });
 }
 
@@ -4859,14 +4945,15 @@ function renderDashboard() {
   renderWatchlist();
   renderPriorityCandidates(stocks);
   renderQualityCandidates(stocks);
-  renderTable(stocks, roeTenStocks);
+  renderTable(stocks.filter(matchesValuationComparison), roeTenStocks);
   renderValuationOverview(selectedStock);
+  const detail = comparisonStock(selectedStock) || selectedStock;
   renderBrokerReports();
-  renderMarketExpectations(selectedStock);
+  renderMarketExpectations(detail);
   renderSelectedSummary(selectedStock);
-  renderDurationPanel(selectedStock);
-  renderFairValuePanel(selectedStock);
-  renderPositionRiskPanel(selectedStock);
+  renderDurationPanel(detail);
+  renderFairValuePanel(detail);
+  renderPositionRiskPanel(detail);
 }
 
 function syncControlLabels() {
@@ -4905,8 +4992,16 @@ function bindControls() {
     renderDashboard();
   });
 
+  const condition = document.getElementById("valuation-condition");
+  condition.value = state.valuationCondition;
+  condition.addEventListener("change", () => {
+    state.valuationCondition = condition.value;
+    renderDashboard();
+  });
+
   discountRange.addEventListener("input", (event) => {
     state.discountRate = Number(event.target.value);
+    if (state.valuationPreview) state.valuationPreview.rate = state.discountRate;
     syncControlLabels();
     renderDashboard();
   });
@@ -4925,6 +5020,13 @@ function bindControls() {
 
 function bindTableSortHeaders() {
   Array.from(document.querySelectorAll("th[data-sort-key]")).forEach((th) => {
+    th.tabIndex = 0;
+    th.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        th.click();
+      }
+    });
     th.addEventListener("click", () => {
       const { sortKey } = th.dataset;
       if (state.sortKey === sortKey) {
@@ -4942,7 +5044,7 @@ function renderError(message) {
   renderWatchlist();
   document.getElementById("priority-candidates-body").innerHTML = `<tr><td colspan="12" class="empty-state">${message}</td></tr>`;
   document.getElementById("quality-candidates-body").innerHTML = `<tr><td colspan="11" class="empty-state">${message}</td></tr>`;
-  document.getElementById("roe-table-body").innerHTML = `<tr><td colspan="16" class="empty-state">${message}</td></tr>`;
+  document.getElementById("roe-table-body").innerHTML = `<tr><td colspan="20" class="empty-state">${message}</td></tr>`;
   document.getElementById("selected-stock-summary").innerHTML = `<div class="empty-state">${message}</div>`;
   document.getElementById("duration-panel").innerHTML = `<div class="empty-state">${message}</div>`;
   document.getElementById("fair-value-panel").innerHTML = `<div class="empty-state">${message}</div>`;
@@ -5072,7 +5174,6 @@ async function loadStocks() {
     bindPrioritySortHeaders();
     bindTableSortHeaders();
     renderDashboard();
-    renderPortfolioBoard();
     document.getElementById("stock-search-options").innerHTML = state.rawStocks.map((stock) =>
       `<option value="${escapeHtml(stock.code)}">${escapeHtml(stock.name)}</option>`
     ).join("");

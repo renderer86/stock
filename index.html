@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261214-stock-detail">
+  <link rel="stylesheet" href="style.css?v=20261215-valuation">
 </head>
 <body>
   <a class="skip-link" href="#dashboard-main">본문으로 이동</a>
@@ -222,7 +222,7 @@
         <div class="section-head">
           <div>
             <p class="section-kicker">1. Top Table</p>
-            <h2>DART 실적 기준 가치평가 테이블</h2>
+            <h2>DART 실적과 예상 수익률</h2>
             <p class="section-description" id="valuation-price-summary">기준 적정가와 현재주가 비교 계산 중</p>
           </div>
           <div class="section-side">
@@ -232,29 +232,47 @@
           </div>
         </div>
 
+        <details class="screen-method"><summary>가치평가 표 읽는 법과 데이터 기준</summary>
+        <p class="section-description">표의 예상 ROE와 N은 기준 시나리오에 적용한 값입니다. 기간 차이는 예상 N에서 필요 N을, 요구 대비는 연 기대수익률에서 요구수익률을 뺀 값입니다. 괴리율과 수익률 아래의 작은 숫자는 세 시나리오의 최솟값과 최댓값입니다.</p>
         <p class="section-description">ROE·ROA는 최신 보고서까지 최근 12개월(TTM), 결산 시에는 연간 실적을 사용합니다. ROE는 지배주주 순이익과 같은 기간의 기초·기말 평균 지배주주 자본으로 계산합니다. 중단영업이익이 순이익의 10% 이상이거나 계속영업 적자를 흑자로 바꾸는 경우, 자본잠식·최근 자본잠식 이력·자본/자산 5% 미만인 경우는 제외합니다. 자료가 부족하면 과거 ROE로 대체하지 않습니다.</p>
         <p class="section-description">PBR·적정가는 최신 자본을, PER는 최근 12개월 이익을 사용합니다. 우선주를 포함한 현재 총 상장주식수로 계산한 근사치이며, 정확한 주식수가 없는 종목은 천 주 단위 주식수를 사용합니다. PER는 공시된 가중평균 주당순이익 기준과 다를 수 있습니다. N과 장기 재무 이력의 기준기간은 상세 화면에 별도로 표시합니다.</p>
         <p class="section-description">재무지표와 과거 실적은 DART 공시를 사용하고, 현재가·시가총액·상장주식수는 네이버 전 종목 시세로 매일 갱신합니다. ROE·ROA 기준선은 화면 표시 조건이며 시세 수집 대상을 제한하지 않습니다.</p>
+        </details>
         <details class="screen-method"><summary id="valuation-exclusion-summary">제외 사유 확인 중</summary><div class="section-description" id="valuation-exclusion-details"></div></details>
+        <div class="valuation-comparison-tools">
+          <label>비교 조건
+            <select id="valuation-condition">
+              <option value="all">전체</option>
+              <option value="duration">예상 N이 필요 N보다 긴 종목</option>
+              <option value="base">기준 수익률이 요구수익률 이상</option>
+              <option value="conservative">보수 수익률도 요구수익률 이상</option>
+            </select>
+          </label>
+          <span>표는 자동 추정 기준입니다. 필요 N은 예상 ROE로 <b id="valuation-required-rate">연 10%</b>를 얻는 데 필요한 기간입니다. 종목을 선택해 다른 가정과 비교하세요.</span>
+        </div>
         <div class="table-wrap">
           <table id="valuation-table">
             <thead>
               <tr>
                 <th data-sort-key="rank">순위</th>
                 <th data-sort-key="name">종목명</th>
-                <th data-sort-key="roe">ROE</th>
-                <th data-sort-key="roa">ROA</th>
+                <th data-sort-key="current_price">현재가</th>
                 <th data-sort-key="pbr">PBR</th>
+                <th data-sort-key="roe">실적 ROE</th>
+                <th data-sort-key="assumedRoeBase">예상 ROE</th>
+                <th data-sort-key="requiredNBase" title="기준 ROE와 공통 요구수익률로 현재가를 설명하는 기간">필요 N</th>
+                <th data-sort-key="durationBase">예상 N</th>
+                <th data-sort-key="durationGapBase" title="예상 N에서 필요 N을 뺀 값">기간 차이</th>
+                <th data-sort-key="fairPriceBase">기준 적정가</th>
+                <th data-sort-key="gapRateBase">괴리율</th>
+                <th data-sort-key="expectedReturnBase">연 기대수익률</th>
+                <th data-sort-key="returnSpreadBase" title="기준 연 기대수익률에서 요구수익률을 뺀 값">요구 대비</th>
+                <th data-sort-key="expectedReturnConservative">보수 연 수익률</th>
+                <th data-sort-key="roa">ROA</th>
                 <th data-sort-key="per">PER</th>
                 <th data-sort-key="market_cap_krw_100m">시가총액</th>
                 <th data-sort-key="estimatedNBase">자동 추정 N</th>
-                <th data-sort-key="marketImpliedN">시장 내재 N</th>
-                <th data-sort-key="current_price">현재주가</th>
-                <th data-sort-key="fairPriceConservative">보수적 적정가</th>
-                <th data-sort-key="fairPriceBase">기준 적정가</th>
-                <th data-sort-key="fairPriceOptimistic">낙관적 적정가</th>
-                <th data-sort-key="gapRateBase">괴리율 범위</th>
-                <th data-sort-key="expectedReturnBase">장기 추정 수익률</th>
+                <th data-sort-key="marketImpliedN">시장 내재 N · 실적 ROE / 할인율 10%</th>
                 <th data-sort-key="reporterCount">5% 공시자</th>
               </tr>
             </thead>
@@ -296,16 +314,25 @@
 
         <section class="valuation-overview" aria-labelledby="valuation-overview-title">
           <header class="valuation-overview-head">
-            <h3 id="valuation-overview-title">상세 가치 계산</h3>
+            <h3 id="valuation-overview-title">현재가에 필요한 경쟁력</h3>
             <span id="valuation-overview-mode"></span>
           </header>
-          <div id="valuation-overview-prices" role="group" aria-label="시나리오별 적정가와 계산 가정"></div>
+          <div id="valuation-overview-inputs" hidden></div>
           <div id="valuation-overview-basis" aria-live="polite"></div>
+          <div id="valuation-overview-prices" role="group" aria-label="시나리오별 상세 가치 계산"></div>
+          <details id="overview-automatic" hidden>
+            <summary>자동 초깃값과 비교</summary>
+            <div id="overview-automatic-values"></div>
+          </details>
+          <div id="valuation-overview-actions" hidden>
+            <span id="overview-feedback">상세 화면에서만 비교합니다. 다른 종목을 열거나 새로고침하면 자동값으로 돌아갑니다.</span>
+            <button type="button" id="overview-cancel">자동값으로 초기화</button>
+          </div>
           <nav class="valuation-shortcuts" aria-label="상세 계산 바로가기">
             <button type="button" data-calculation="market-expectations-title">실적·현금흐름</button>
             <button type="button" data-calculation="annual-history-title">10년 재무</button>
             <button type="button" data-calculation="duration-title">고ROE 지속기간</button>
-            <button type="button" data-calculation="fair-value-title">적정가 설정</button>
+            <button type="button" data-calculation="fair-value-title">적정가 범위</button>
             <button type="button" data-calculation="position-risk-title">수익률·투자 비중</button>
           </nav>
         </section>
@@ -314,7 +341,7 @@
           <div class="section-head">
             <div>
               <p class="section-kicker">Market Expectations</p>
-              <h2 id="market-expectations-title" tabindex="-1">시장이 가정하고 있는 정보</h2>
+              <h2 id="market-expectations-title" tabindex="-1">현재가에 필요한 실적과 현금흐름</h2>
             </div>
             <span class="selected-child-badge">현재가 기준 · 가정별 3년 역산</span>
           </div>
@@ -343,7 +370,7 @@
             <span class="calc-tag">A</span>
             <div>
               <h3 id="duration-title" tabindex="-1">고ROE 지속기간 비교</h3>
-              <p>시장 내재 N과 자체 추정 N을 살펴봅니다. PBR이 1배 미만이면 시장 N을 비교용 1년 고정값으로 표시하고 배지를 붙입니다.</p>
+              <p>상단의 기준 시나리오에서 필요한 기간을 계산하고, 과거 실적 기반 추정치와 비교합니다.</p>
             </div>
           </div>
           <div id="duration-panel" class="calc-body"></div>
@@ -353,8 +380,8 @@
           <div class="calc-head">
             <span class="calc-tag">B</span>
             <div>
-              <h3 id="fair-value-title" tabindex="-1">적정가 범위 계산기</h3>
-              <p>자동 초깃값에서 시작해, 이 종목의 보수·기준·낙관 ROE와 지속기간 N을 판단 근거와 함께 설정합니다.</p>
+              <h3 id="fair-value-title" tabindex="-1">적정가와 괴리율 범위</h3>
+              <p>상단에서 비교한 보수·기준·낙관 가정에 따른 적정가와 현재가의 차이를 확인합니다.</p>
             </div>
           </div>
           <div id="fair-value-panel" class="calc-body"></div>
@@ -365,7 +392,7 @@
             <span class="calc-tag">C</span>
             <div>
               <h3 id="position-risk-title" tabindex="-1">기대수익률과 투자 비중</h3>
-              <p>B 카드에 적용한 시나리오별 ROE·N으로 장기 수익률을 살펴보고, 실패 시 손실과 계좌 손실예산으로 비중 상한을 정합니다.</p>
+              <p>상단의 시나리오별 ROE·N으로 장기 수익률을 살펴보고, 실패 시 손실과 계좌 손실예산으로 비중 상한을 정합니다.</p>
             </div>
           </div>
           <div id="position-risk-panel" class="calc-body"></div>
@@ -416,13 +443,13 @@
             <span class="control-label">자동 초깃값 N 보정치</span>
             <input id="duration-range" type="range" min="-3" max="3" step="1" value="0">
             <strong id="duration-value">0년</strong>
-            <small>직접 설정한 N에는 적용하지 않습니다.</small>
+            <small>전체 표의 자동 추정 기간을 조정합니다.</small>
           </label>
 
           <label class="control-card">
             <span class="control-label">자동 초깃값 ROE 보정치 (%p)</span>
             <input id="assumed-roe-input" type="number" min="-10" max="10" step="0.5" value="0">
-            <small>직접 설정한 ROE에는 적용하지 않습니다.</small>
+            <small>전체 표의 자동 추정 ROE를 조정합니다.</small>
           </label>
 
           <label class="control-card">
@@ -969,6 +996,6 @@
     </button>
   </aside>
 
-  <script src="script.js?v=20261214-stock-detail"></script>
+  <script src="script.js?v=20261215-valuation"></script>
 </body>
 </html>
