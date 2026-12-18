@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T23:39:30.655784+00:00",
+  "generated_at_utc": "2026-12-18T02:46:14.859501+00:00",
   "file_count": 40,
   "files": [
     {
@@ -150,14 +150,14 @@
         "Nasdaq screener and Yahoo Finance snapshot"
       ],
       "count": 3600,
-      "data_date": "2026-12-17T14:35:28.685443+00:00"
+      "data_date": "2026-12-18T02:46:13.309825+00:00"
     },
     {
       "file": "data/market_indices.json",
-      "bytes": 644849,
+      "bytes": 644823,
       "source": "Yahoo Finance Chart + Naver Finance index daily",
       "count": 8,
-      "data_date": "2026-12-17T14:31:06.740490+00:00"
+      "data_date": "2026-12-18T02:32:30.133106+00:00"
     },
     {
       "file": "data/market_sum.json",
@@ -220,17 +220,17 @@
     },
     {
       "file": "data/treasury_yields.json",
-      "bytes": 7458,
+      "bytes": 7455,
       "source": null,
       "count": null,
-      "data_date": "2026-12-17T03:22:44Z"
+      "data_date": "2026-12-18T02:32:29Z"
     },
     {
       "file": "data/us_finnhub.json",
-      "bytes": 18424836,
+      "bytes": 18426179,
       "source": "Finnhub API",
       "count": 100,
-      "data_date": "2026-12-17T03:34:03.038584+00:00"
+      "data_date": "2026-12-18T02:46:11.398366+00:00"
     },
     {
       "file": "data/us_finra_short_interest.json",
@@ -241,10 +241,10 @@
     },
     {
       "file": "data/us_finra_short_volume.json",
-      "bytes": 4378180,
+      "bytes": 4407122,
       "source": "FINRA Reg SHO Daily Short Sale Volume",
-      "count": 15202,
-      "data_date": "2026-12-16"
+      "count": 15332,
+      "data_date": "2026-12-17"
     },
     {
       "file": "data/us_market_snapshot.json",
@@ -258,10 +258,10 @@
     },
     {
       "file": "data/us_sec_filings.json",
-      "bytes": 720605,
+      "bytes": 732255,
       "source": "SEC EDGAR Full-Text Search and company ticker mapping",
       "count": 200,
-      "data_date": "2026-12-17T03:26:38.979743+00:00"
+      "data_date": "2026-12-18T02:38:54.571544+00:00"
     },
     {
       "file": "data/valuation_gap_progress.json",
