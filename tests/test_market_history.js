@@ -47,6 +47,16 @@ console.log("Market History checks passed");
 
 const samsung = issuer("005930");
 const hynix = issuer("000660");
+for (const mode of ["annual", "quarters", "both"]) {
+  const own = historyMarkup(hynix, "SK하이닉스", mode, false);
+  assert.ok(own.includes('scope="row">SK하이닉스 CCC'));
+  assert.ok(!own.includes("삼성전자"));
+  const compared = historyMarkup(hynix, "SK하이닉스", mode, false, {...samsung, name:"삼성전자"});
+  assert.ok(compared.includes('scope="row">비교 · 삼성전자 CCC'));
+  assert.ok(compared.includes('scope="row">SK하이닉스 CCC'));
+}
+assert.equal(historyColumns(hynix.annual, false).find(r => r.period === "2025").ccc.toFixed(1), "165.3");
+assert.equal(historyColumns(hynix.quarters, true).find(r => r.period === "2026Q3").ccc.toFixed(1), "157.5");
 const series = historyColumns(samsung.annual, false);
 const days = env.segmentRows(samsung, series, [null, ["", []]], {...hynix, name: "SK하이닉스"});
 for (const [name, values] of [["반도체", [30,42,69]],["IM",[25,28,24]],["DP",[19,24,20]]]) {

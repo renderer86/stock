@@ -88,7 +88,7 @@ function segmentRows(data, cols, groups, peer) {
       const target = byPeriod.get(r.period);
       if (target) target.peerCcc = r.ccc;
     }
-    groups[1][1].push(["peerCcc", peer.name + " CCC", "일"]);
+    groups[1][1].push(["peerCcc", "비교 · " + peer.name + " CCC", "일"]);
   }
   const days = [], detail = [];
   const names = Object.keys(data.segments || {}).sort((a,b) =>
@@ -159,7 +159,7 @@ function historyMarkup(data, name, mode, showMissing, peer = null) {
     r.period === String(Number(latest.period.slice(0, 4)) - 1) + latest.period.slice(4));
   const definitions = HISTORY_GROUPS.map(([title, rows]) => [title, [...rows]]);
   const segmentDays = segmentRows(data, cols, definitions, peer);
-  const cards = [["sales", "매출액", "억"], ["margin", "영업이익률", "%"], ["ccc", "현금전환주기", "일"], ["cfo", "영업현금흐름", "억"]];
+  const cards = [["sales", "매출액", "억"], ["margin", "영업이익률", "%"], ["ccc", name + " 현금전환주기 CCC", "일"], ["cfo", "영업현금흐름", "억"]];
   const summary = cards.map(([key, label, unit]) => {
     const n = latest[key], prev = samePeriod?.[key];
     const hasValue = Number.isFinite(n);
@@ -167,7 +167,7 @@ function historyMarkup(data, name, mode, showMissing, peer = null) {
     const compared = hasValue && Number.isFinite(prev) && Number.isFinite(delta)
       ? `${delta > 0 ? "+" : ""}${formatNumber(delta, 1)}${unit === "%" ? "%p" : unit === "일" ? "일" : "%"}`
       : "—";
-    return `<div><span>${label}</span><strong>${escapeHtml(historyValue(n, unit === "억" ? "" : unit))}${hasValue ? unit : ""}</strong><small>전년${latest.quarterly ? " 동기" : ""} 대비 ${compared}</small></div>`;
+    return `<div><span>${escapeHtml(label)}</span><strong>${escapeHtml(historyValue(n, unit === "억" ? "" : unit))}${hasValue ? unit : ""}</strong><small>전년${latest.quarterly ? " 동기" : ""} 대비 ${compared}</small></div>`;
   }).join("");
   const cells = cols.map((r, i) => {
     const divider = i && r.quarterly && !cols[i-1].quarterly;
@@ -178,7 +178,7 @@ function historyMarkup(data, name, mode, showMissing, peer = null) {
   const groups = definitions.map(([title, fields], index) => {
     const lines = fields.map(([key, label, unit]) => {
       if (!showMissing && !cols.some(r => Number.isFinite(r[key]))) return "";
-      const emphasis = key.endsWith("days") || key === "peerCcc" || ["sales", "margin", "ccc", "cfo", "cfi", "payroll", "promo", "assets"].includes(key);
+      const emphasis = key.endsWith("days") || ["sales", "margin", "ccc", "cfo", "cfi", "payroll", "promo", "assets"].includes(key);
       const values = cols.map((r, i) => {
         const n = r[key];
         const p = r.quarterly ? r.period : r.period + "Q4";
@@ -186,7 +186,8 @@ function historyMarkup(data, name, mode, showMissing, peer = null) {
         const detail = Number.isFinite(n) ? (unit ? formatNumber(n, 2) + unit : formatNumber(n, 0) + "원") : "자료 부족 또는 산출 불가";
         return `<td class="${cells[i]} ${n < 0 ? "history-negative" : ""}" title="${detail}${source}">${escapeHtml(historyValue(n, unit))}</td>`;
       }).join("");
-      return `<tr class="${emphasis ? "history-key" : ""}"><th scope="row">${escapeHtml(label)}${unit ? ` <small>${unit}</small>` : ""}</th>${values}</tr>`;
+      const rowLabel = key === "ccc" ? name + " CCC" : label;
+      return `<tr class="${emphasis ? "history-key" : ""}"><th scope="row">${escapeHtml(rowLabel)}${unit ? ` <small>${unit}</small>` : ""}</th>${values}</tr>`;
     }).join("");
     if (!lines) return "";
     links.push(`<button type="button" data-history-group="${index}">${escapeHtml(title)}</button>`);
@@ -267,7 +268,6 @@ function renderMarketHistory(stock) {
   }
   panel.innerHTML = '<p class="history-foot" role="status">과거 재무제표를 불러오는 중입니다.</p>';
   let peer = null;
-  const initial = {"005930": ["000660", "SK하이닉스"], "000660": ["005930", "삼성전자"]}[ticker];
   loadHistory(ticker).then(data => {
     if (panel.dataset.selected !== selected) return;
     const metrics = stock.valuationMetrics || {};
@@ -391,7 +391,6 @@ function renderMarketHistory(stock) {
       }
     }
     draw();
-    if (initial && panel.querySelector("[data-peer-status]")) compare(...initial);
   }).catch(() => {
     if (panel.dataset.selected !== selected) return;
     panel.innerHTML = '<p class="history-foot" role="alert">재무 이력을 불러오지 못했습니다. <button type="button">다시 시도</button></p>';
