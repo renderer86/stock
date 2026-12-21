@@ -5592,7 +5592,7 @@ body.report-mode { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .research-toc button span { color: #6d94b1; font-variant-numeric: tabular-nums; }
 .research-section { margin-top: 46px; }
 .research-report .research-section > h3 { display: flex; gap: 13px; align-items: baseline; margin: 0 0 25px; padding-bottom: 12px; border-bottom: 2px solid var(--research-blue); font-size: 24px; font-weight: 700; line-height: 1.5; letter-spacing: -0.04em; scroll-margin-top: 24px; }
-.research-section > h3 span { color: var(--research-blue); font-size: 16px; font-weight: 500; letter-spacing: 0; }
+.research-section > h3 span { flex: none; white-space: nowrap; color: var(--research-blue); font-size: 16px; font-weight: 500; letter-spacing: 0; }
 .research-section h4 { margin: 27px 0 12px; font-size: 17px; line-height: 1.6; letter-spacing: -0.025em; }
 .research-report .research-callout { margin: 24px 0; padding: 19px 22px; border: 1px solid #d5e3ed; background: #f6f9fc; }
 .research-callout strong { display: block; margin-bottom: 7px; color: #15587f; font-size: 14px; }
@@ -5651,6 +5651,10 @@ body.report-mode { padding-bottom: env(safe-area-inset-bottom, 0px); }
   .research-toc button { padding: 11px 0; }
   .research-report .research-section > h3 { gap: 10px; font-size: 21px; }
   .research-section { margin-top: 35px; }
+  .research-report table.research-financials { min-width: 0; font-size: 11px; }
+  .research-report .research-financials :is(th, td) { padding: 7px 3px; white-space: nowrap; }
+  .research-report .research-financials tbody th { white-space: normal; word-break: keep-all; }
+  .research-report .research-financials thead th { font-size: 10px; }
   .research-section h4 { font-size: 16px; }
   .research-report .research-callout { padding: 16px; }
   .research-metrics div { padding: 12px 5px; }
@@ -5910,6 +5914,71 @@ button.scenario-line[aria-pressed=true] > span:first-child::before { border: 4px
 }
 
 /* Match the two timelines row for row. Keep long won amounts inside their table. */
+/* Market History */
+.market-history { min-width: 0; box-shadow: none; font-variant-numeric: tabular-nums; }
+.market-history .section-head { flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 6px; }
+.history-periods { display: flex; padding: 3px; border-radius: 9px; background: #eef2f8; }
+.history-periods button, .history-tools button {
+  font: inherit; font-size: 12px; font-weight: 600; padding: 7px 13px; color: #536581;
+  border: 0; border-radius: 6px; background: transparent; cursor: pointer;
+}
+.history-periods button[aria-pressed="true"] { color: #fff; background: var(--accent); }
+.history-periods button:disabled { opacity: .45; cursor: default; }
+.history-basis, .history-foot, .history-guide { margin: 0; color: var(--muted); line-height: 1.65; font-size: 12px; }
+.history-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 16px 0; padding: 14px 0; border-block: 1px solid var(--line); }
+.history-summary > div { display: grid; gap: 4px; padding-inline: 16px; }
+.history-summary > div + div { border-left: 1px solid var(--line); }
+.history-summary strong { font-size: clamp(16px, 1.5vw, 22px); color: var(--text); }
+.history-summary > div:nth-child(3) strong { color: var(--accent); }
+.history-summary span, .history-summary small { color: var(--muted); font-size: 12px; }
+.history-tools, .history-tools > div { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.history-tools { justify-content: space-between; margin: 0 0 10px; }
+.history-tools button { padding: 6px 9px; background: var(--bg); }
+.history-tools button:hover { color: var(--accent); background: var(--accent-soft); }
+.history-tools label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.history-tools input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
+.history-scroll {
+  max-height: min(65vh, 650px); overflow: auto; position: relative; isolation: isolate;
+  border: 1px solid var(--line); border-radius: 8px; scrollbar-color: #a8b7cd #f5f7fa;
+}
+.history-table { width: 100%; border-spacing: 0; border-collapse: separate; font-size: 12px; }
+.history-table :is(th,td) {
+  white-space: nowrap; padding: 8px 10px; border: 0; border-bottom: 1px solid #e8ecf2;
+  font-size: 12px; text-align: right; line-height: 1.45; background: #fff; cursor: default;
+}
+.history-table tr { cursor: default; }
+.history-table thead th { position: sticky; z-index: 3; top: 0; color: #344865; background: #eef2f8; font-weight: 600; min-width: 82px; }
+.history-table th:first-child { text-align: left; }
+.history-table th[scope="row"], .history-table thead th:first-child {
+  left: 0; position: sticky; min-width: 154px; border-right: 1px solid #dce2ec;
+}
+.history-table thead th:first-child { z-index: 4; }
+.history-table th[scope="row"] { top: auto; font-weight: 500; color: #475467; z-index: 2; }
+.history-table small { font-weight: 400; color: var(--muted); font-size: 11px; }
+.history-table .history-band th { position: static; padding-block: 6px; background: #e9f0fe; color: #2f508b; font-weight: 700; }
+.history-band span { position: sticky; left: 10px; }
+.history-table .history-key > * { font-weight: 700; background: #f6f9fe; color: #203857; }
+.history-table tbody tr:not(.history-band):hover > * { background: #edf5ff; }
+.history-table tr > .history-negative { color: #c53330; }
+.history-table tr > .history-divider { border-left: 2px solid #9eb6da; }
+.history-table tr > td:last-child, .history-table thead th:last-child { font-weight: 700; box-shadow: inset 0 0 0 100px #315bc809; }
+.history-foot { margin: 10px 0 6px; }
+.history-guide summary { cursor: pointer; color: var(--accent); }
+.history-guide p { margin: 6px 0; }
+.history-guide a { color: var(--accent); }
+@media (max-width: 760px) {
+  .market-history { padding: 12px; }
+  .history-summary { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 14px; }
+  .history-summary > div { padding-inline: 7px; }
+  .history-summary > div:nth-child(3) { border: 0; }
+  .history-summary small { font-size: 11px; }
+  .history-tools { gap: 10px; }
+  .history-periods button, .history-tools button { min-height: 34px; }
+  .history-table :is(th,td) { padding: 8px 6px; }
+  .history-table thead th { min-width: 72px; }
+  .history-table th[scope="row"], .history-table thead th:first-child { min-width: 124px; }
+}
+
 .market-expectations { min-width: 0; box-shadow: none; font-variant-numeric: tabular-nums; }
 .market-expectations .section-head { align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
 .expectation-basis, .expectation-summary { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--muted); font-size: 12px; line-height: 1.65; }
@@ -6029,4 +6098,18 @@ button.scenario-line[aria-pressed=true] > span:first-child::before { border: 4px
   .expectation-summary { display: grid; }
   .expectation-summary span { display: flex; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
   .expectation-input input { min-height: 44px; }
+}
+
+.history-compare, .history-segment { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--muted); }
+.history-compare label, .history-segment label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 650; color: var(--text); }
+.history-compare input, .history-segment select { max-width: 100%; width: auto; font: inherit; font-weight: 500; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; background: var(--panel); }
+.history-compare button { border: 0; border-radius: 6px; padding: 7px 12px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 650; cursor: pointer; }
+.history-segment { padding: 12px 14px; border-left: 3px solid var(--accent); background: #f5f8fe; line-height: 1.65; }
+.history-segment span { color: #204687; font-weight: 600; }
+.history-segment p { margin: 0; }
+.history-table tr > .history-picked { box-shadow: inset 0 0 0 100px #315bc816; }
+@media(max-width: 600px) {
+  .history-compare input { width: 143px; }
+  .history-compare button, .history-segment select { min-height: 34px; }
+
 }

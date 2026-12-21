@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215-valuation">
+  <link rel="stylesheet" href="style.css?v=20261220-notes">
 </head>
 <body>
   <a class="skip-link" href="#dashboard-main">본문으로 이동</a>
@@ -330,6 +330,7 @@
           </div>
           <nav class="valuation-shortcuts" aria-label="상세 계산 바로가기">
             <button type="button" data-calculation="market-expectations-title">실적·현금흐름</button>
+            <button type="button" data-calculation="market-history-title">과거 실적·CCC</button>
             <button type="button" data-calculation="annual-history-title">10년 재무</button>
             <button type="button" data-calculation="duration-title">고ROE 지속기간</button>
             <button type="button" data-calculation="fair-value-title">적정가 범위</button>
@@ -346,6 +347,21 @@
             <span class="selected-child-badge">현재가 기준 · 가정별 3년 역산</span>
           </div>
           <div id="market-expectations-panel"></div>
+        </section>
+
+        <section class="panel market-history" aria-labelledby="market-history-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Market History</p>
+              <h2 id="market-history-title" tabindex="-1">과거 실적과 현금전환주기</h2>
+            </div>
+            <div class="history-periods" role="group" aria-label="과거 실적 표시 기간">
+              <button type="button" data-history-mode="annual" aria-pressed="true">연간</button>
+              <button type="button" data-history-mode="quarters" aria-pressed="false">분기</button>
+              <button type="button" data-history-mode="both" aria-pressed="false">함께 보기</button>
+            </div>
+          </div>
+          <div id="market-history-panel"></div>
         </section>
 
         <div class="selected-workbench-connector">
@@ -996,6 +1012,7 @@
     </button>
   </aside>
 
-  <script src="script.js?v=20261215-valuation"></script>
+  <script src="assets/market-history.js?v=20261220-notes"></script>
+  <script src="script.js?v=20261220-history"></script>
 </body>
 </html>

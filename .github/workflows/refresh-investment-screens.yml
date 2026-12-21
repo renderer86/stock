@@ -44,7 +44,7 @@ jobs:
   refresh:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       TARGET_BRANCH: ${{ github.event.repository.default_branch }}
       DART_API_KEY: ${{ secrets.DART_API_KEY }}
@@ -121,6 +121,17 @@ jobs:
           python -u build_valuation_metrics.py --fetch-prior-balances
           python -u build_data_manifest.py
 
+      - name: Build annual and quarterly market history
+        if: inputs.bulk_mode != 'skip'
+        id: history
+        continue-on-error: true
+        run: |
+          python -u build_market_history.py --download-missing
+          python -u crawler_market_history_notes.py --quarters 9 --refresh --seconds 300 --max-filings 500
+          python -u crawler_market_segments.py --seconds 120 --max-documents 150
+          python -u crawler_market_history_notes.py --quarters 9 --offline
+          python -u build_market_history.py
+
       - name: Commit refreshed screens
         shell: bash
         run: |
@@ -135,6 +146,7 @@ jobs:
             data/investment_screens.json \
             data/valuation_metrics.json \
             data/valuation_history.json \
+            data/market_history/ \
             data/data_manifest.json
           if [[ -f data/valuation_gap_progress.json ]]; then
             git add data/valuation_gap_progress.json
@@ -159,6 +171,9 @@ jobs:
           fi
           if [[ -f data/dart_debt_notes.json ]]; then
             git add data/dart_debt_notes.json
+          fi
+          if [[ -f data/market_history_receipts.json ]]; then
+            git add data/market_history_receipts.json data/market_history_notes/
           fi
 
           if git diff --cached --quiet; then
@@ -198,6 +213,7 @@ jobs:
             data/investment_screens.json
             data/valuation_metrics.json
             data/valuation_history.json
+            data/market_history/*.json
             data/dart_financial_interim.json
             data/dart_financial_interim_progress/*.json
             data/dart_financial_raw/index.json
@@ -208,7 +224,7 @@ jobs:
           retention-days: 14
 
       - name: Report quarterly collection failure after saving checkpoints
-        if: steps.interim.outcome == 'failure'
+        if: steps.interim.outcome == 'failure' || steps.history.outcome == 'failure'
         run: |
-          echo "::error::Quarterly collection failed. Saved ZIPs and partial progress were retained; rerun the same inputs to resume."
+          echo "::error::Quarterly or history collection failed. Check the collection logs and saved checkpoints."
           exit 1

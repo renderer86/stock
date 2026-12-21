@@ -18,6 +18,7 @@ on:
       - "data/investment_screens.json"
       - "data/valuation_metrics.json"
       - "data/valuation_history.json"
+      - "data/market_history/**"
       - "data/data_manifest.json"
       - "data/us_sec_filings.json"
       # AI briefing updates can be deployed without rerunning the full collectors.
@@ -65,6 +66,8 @@ jobs:
             --exclude 'data/dart_financial_panel.json' \
             --exclude 'data/dart_financial_panel/' \
             --exclude 'data/dart_financial_raw/' \
+            --exclude 'data/market_history_notes/' \
+            --exclude 'data/market_history_receipts.json' \
             ./ _site/
 
       - name: Upload dashboard artifact
