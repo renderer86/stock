@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T00:23:42.918248+00:00",
+  "generated_at_utc": "2026-12-24T03:45:07.402232+00:00",
   "file_count": 41,
   "files": [
     {
@@ -150,7 +150,7 @@
         "Nasdaq screener and Yahoo Finance snapshot"
       ],
       "count": 3600,
-      "data_date": "2026-12-23T15:05:44.334872+00:00"
+      "data_date": "2026-12-24T03:45:05.476133+00:00"
     },
     {
       "file": "data/market_history_receipts.json",
@@ -161,10 +161,10 @@
     },
     {
       "file": "data/market_indices.json",
-      "bytes": 644887,
+      "bytes": 644901,
       "source": "Yahoo Finance Chart + Naver Finance index daily",
       "count": 8,
-      "data_date": "2026-12-23T15:01:18.155442+00:00"
+      "data_date": "2026-12-24T03:32:14.926293+00:00"
     },
     {
       "file": "data/market_sum.json",
@@ -227,17 +227,17 @@
     },
     {
       "file": "data/treasury_yields.json",
-      "bytes": 7467,
+      "bytes": 7462,
       "source": null,
       "count": null,
-      "data_date": "2026-12-23T03:28:02Z"
+      "data_date": "2026-12-24T03:32:14Z"
     },
     {
       "file": "data/us_finnhub.json",
-      "bytes": 18426004,
+      "bytes": 18425940,
       "source": "Finnhub API",
       "count": 100,
-      "data_date": "2026-12-23T03:47:13.025555+00:00"
+      "data_date": "2026-12-24T03:45:03.214348+00:00"
     },
     {
       "file": "data/us_finra_short_interest.json",
@@ -248,10 +248,10 @@
     },
     {
       "file": "data/us_finra_short_volume.json",
-      "bytes": 4385269,
+      "bytes": 4373356,
       "source": "FINRA Reg SHO Daily Short Sale Volume",
-      "count": 15223,
-      "data_date": "2026-12-22"
+      "count": 15188,
+      "data_date": "2026-12-23"
     },
     {
       "file": "data/us_market_snapshot.json",
