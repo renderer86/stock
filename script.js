@@ -35,7 +35,6 @@ const PUBLISHED_REPORTS = {
   "lncbio-2026-11-15": { company: "엘앤씨바이오", title: "리투오의 성장, 증설 이후의 수익성을 확인할 때" }
 };
 const MARKET_IMPLIED_DISCOUNT_PCT = 10;
-const MARKET_IMPLIED_ROE_GUARD_PP = 2;
 const WATCHLIST_STOCKS = [
   { code: "032350", name: "롯데관광개발", interpretation: "카지노 실적 성장 기대" },
   { code: "093050", name: "LF", interpretation: "저평가 자산가치 및 주주환원" },
@@ -2344,11 +2343,19 @@ const VALUATION_REASON_LABELS = {
   invalid_assets: "자산 검증 실패",
   missing_income: "최근 12개월 이익 산출자료 부족",
   unverified_discontinued_operations: "중단영업 손익 확인 불가",
-  material_discontinued_profit: "중단영업이익의 영향이 큼",
-  continuing_loss: "계속영업 순손실",
-  owners_loss: "지배주주 순손실",
+  material_discontinued_profit: "중단영업이익 포함",
+  continuing_loss: "계속영업 순이익 0 이하",
+  owners_loss: "지배주주 순이익 0 이하",
+  missing_roe: "최근 12개월 ROE 자료 부족",
+  invalid_bps: "양수인 원화 BPS 확인 불가",
+  unverified_inputs: "재무 입력값 검증 미완료",
   conflicting_financial_sources: "재무 원본 간 수치 불일치"
 };
+
+// These are screening warnings, not missing or inconsistent inputs to the formula.
+const VALUATION_WARNINGS = new Set([
+  "continuing_loss", "owners_loss", "material_discontinued_profit", "recent_capital_impairment"
+]);
 
 function requiredValuationPeriod(now = new Date(), fiscalMonth = 12, reportingSchedule = null) {
   const kst = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
@@ -2401,6 +2408,12 @@ function applyValuationMetrics(stock, payload) {
   }
   const bps = metrics.bps;
   const eps = metrics.eps;
+  const blockers = metrics.quality_reasons.filter(reason => !VALUATION_WARNINGS.has(reason));
+  if (!blockers.length) {
+    if (!Number.isFinite(metrics.roe_pct)) blockers.push("missing_roe");
+    if (!Number.isFinite(bps) || bps <= 0) blockers.push("invalid_bps");
+    if (!metrics.eligible && !metrics.quality_reasons.length) blockers.push("unverified_inputs");
+  }
   const price = Number.isFinite(stock.current_price) && stock.current_price > 0 ? stock.current_price : null;
   const financials = metrics.financials || {};
   const inHundredMillion = (value) => Number.isFinite(value) ? value / 1e8 : null;
@@ -2421,7 +2434,8 @@ function applyValuationMetrics(stock, payload) {
     operating_profit_increasing_rate: financials.operating_income_yoy_pct ?? null,
     reserve_ratio: null,
     valuationMetrics: metrics,
-    valuationEligible: metrics.eligible === true
+    valuationBlockers: blockers,
+    valuationEligible: blockers.length === 0
   };
 }
 
@@ -2443,8 +2457,9 @@ function valuationQualityLabel(stock) {
       .filter(([key]) => !Number.isFinite(input[key])).map(([, label]) => label);
     return fields.length ? [`${input.period_end || "기간 미확인"} ${phase === "annual" ? "연간" : "누적"}: ${fields.join("·")}`] : [];
   });
-  return stock.valuationEligible ? "왜곡 검증 통과"
-    : (stock.valuationMetrics?.quality_reasons || ["missing_latest_report"])
+  const reasons = stock.valuationEligible ? stock.valuationMetrics?.quality_reasons : stock.valuationBlockers;
+  return !reasons?.length ? (stock.valuationEligible ? "재무 검증 통과" : "재무 입력값 미확인")
+    : reasons
       .map((reason) => reason === "missing_income" && missing.length
         ? `실적 항목 미확인 (${missing.join(" / ")})`
         : reason === "missing_capital" && missingCapital.length
@@ -2469,13 +2484,13 @@ function nEstimatePeriodLabel(stock) {
 function renderValuationCoverage() {
   const excluded = state.rawStocks.filter((stock) => !stock.valuationEligible);
   const reasons = new Map();
-  excluded.forEach((stock) => (stock.valuationMetrics?.quality_reasons || []).forEach((reason) => {
+  excluded.forEach((stock) => (stock.valuationBlockers || []).forEach((reason) => {
     reasons.set(reason, (reasons.get(reason) || 0) + 1);
   }));
   const summary = document.getElementById("valuation-exclusion-summary");
   const content = document.getElementById("valuation-exclusion-details");
   if (!summary || !content) return;
-  summary.textContent = `전체 시장에서 적정가 산출 제외 ${excluded.length.toLocaleString("ko-KR")}개 · 사유 보기`;
+  summary.textContent = `전체 시장에서 재무 입력값 사용 불가 ${excluded.length.toLocaleString("ko-KR")}개 · 사유 보기`;
   const requiredEnd = [state.valuationMetricsPayload?.required_period_end || "", requiredValuationPeriod()].sort().at(-1);
   content.innerHTML = `<p>필요 기준기간: ${escapeHtml(requiredEnd)}. 아래 사유는 중복될 수 있습니다. 종목을 선택하면 개별 사유를 확인할 수 있습니다.</p><p>${[...reasons].map(([key, count]) => `${escapeHtml(VALUATION_REASON_LABELS[key] || key)} ${count.toLocaleString("ko-KR")}개`).join(" · ")}</p>`;
 }
@@ -2494,7 +2509,7 @@ function getBookValuePerShare(stock) {
 
 function compoundFairPrice(stock, params) {
   const bps0 = getBookValuePerShare(stock);
-  if (!bps0 || !Number.isFinite(params.assumedRoe)) {
+  if (!(bps0 > 0) || !Number.isFinite(params.assumedRoe)) {
     return null;
   }
 
@@ -2535,35 +2550,23 @@ function marketImpliedDurationResult(
     || !Number.isFinite(pbr)
     || !Number.isFinite(discountPercent)
     || pbr <= 0
-    || roePercent <= -100
     || discountPercent <= -100
   ) {
     return { years: null, status: "invalid_inputs" };
   }
 
-  // A comparison convention for below-book prices, not an inferred horizon.
-  if (pbr < 1) {
-    return { years: 1, status: "fixed_below_book" };
+  if (roePercent <= -100) return { years: null, status: "nonpositive_growth" };
+  if (roePercent === discountPercent) {
+    return { years: null, status: pbr === 1 ? "any_duration" : "equal_rates" };
   }
-  if (Math.abs(roePercent - discountPercent) < MARKET_IMPLIED_ROE_GUARD_PP) {
-    return { years: null, status: "near_required_return" };
-  }
+  if (pbr === 1) return { years: 0, status: "at_book" };
 
-  const roe = roePercent / 100;
-  const discount = discountPercent / 100;
-  const growthRatio = (1 + roe) / (1 + discount);
-  if (!Number.isFinite(growthRatio) || growthRatio <= 0 || growthRatio === 1) {
-    return { years: null, status: "invalid_inputs" };
-  }
-
-  const impliedN = Math.log(pbr) / Math.log(growthRatio);
-  if (!Number.isFinite(impliedN)) {
-    return { years: null, status: "invalid_inputs" };
-  }
-  if (impliedN < 0) {
-    return { years: null, status: "incompatible_assumptions" };
-  }
-  return { years: impliedN === 0 ? 0 : impliedN, status: "calculated" };
+  // log1p keeps the inverse stable when ROE is close to the required return.
+  const logGrowth = Math.log1p((roePercent - discountPercent) / (100 + discountPercent));
+  const impliedN = Math.log(pbr) / logGrowth;
+  if (!Number.isFinite(impliedN)) return { years: null, status: "invalid_inputs" };
+  if (impliedN < 0) return { years: null, status: pbr > 1 ? "below_required" : "above_required" };
+  return { years: impliedN, status: pbr < 1 ? "declining" : "calculated" };
 }
 
 function estimateMarketImpliedDuration(stock) {
@@ -2572,24 +2575,12 @@ function estimateMarketImpliedDuration(stock) {
 }
 
 function formatMarketImpliedN(stock) {
-  if (stock.marketImpliedDuration?.status === "incompatible_assumptions") {
-    return "역산 불가";
-  }
-  const badge = stock.marketImpliedDuration?.status === "fixed_below_book"
-    ? ' <span class="status-badge">1년 고정</span>' : "";
-  return `${formatYears(stock.marketImpliedN)}${badge}`;
+  return Number.isFinite(stock.marketImpliedN) ? formatNeededYears(stock.marketImpliedN)
+    : stock.marketImpliedDuration?.status === "any_duration" ? "기간 무관" : "역산 불가";
 }
 
 function marketImpliedNDescription(stock) {
-  const descriptions = {
-    fixed_below_book: "PBR 1배 미만 · 비교용 가정",
-    calculated: "PBR·실적 ROE 역산",
-    incompatible_assumptions: "ROE < 요구수익률 · 양의 기간으로 설명 불가",
-    near_required_return: "ROE가 요구수익률에 근접 · 산출 보류",
-    invalid_inputs: "시장 PBR·ROE 자료 부족",
-    excluded: "가치평가 산출 제외"
-  };
-  return descriptions[stock.marketImpliedDuration?.status] || "";
+  return durationExplanation(stock.marketImpliedDuration?.status);
 }
 
 function estimateLongTermReturn(stock, params) {
@@ -2685,7 +2676,7 @@ function normalizeValuationScenarios(inputs) {
         || !["assumedRoe", "durationYears"].every(field => ["string", "number"].includes(typeof input[field]))) return null;
     const assumedRoe = riskInputNumber(input, "assumedRoe");
     const durationYears = riskInputNumber(input, "durationYears");
-    if (assumedRoe === null || assumedRoe < -99 || assumedRoe > 100
+    if (assumedRoe === null
         || durationYears === null || durationYears < 0.1 || durationYears > 30) return null;
     scenarios[key] = {
       assumedRoe, durationYears,
@@ -2749,9 +2740,9 @@ function inferRoeRange(stock) {
     .map((item) => item.roe).filter(Number.isFinite);
   const recentValues = [...cleanValues, stock.roe];
   return {
-    conservative: clamp(Math.min(...recentValues), 1, 100),
-    base: clamp(stock.roe, 1, 100),
-    optimistic: clamp(Math.max(...recentValues), 1, 100),
+    conservative: Math.min(...recentValues),
+    base: stock.roe,
+    optimistic: Math.max(...recentValues),
     source: stock.valuationMetrics?.method?.startsWith("ttm") ? "latest_ttm" : "latest_annual",
     values: recentValues
   };
@@ -2895,15 +2886,14 @@ function inferDurationRange(estimatedN) {
 
 function buildScenarioResult(stock, params) {
   const fairPrice = compoundFairPrice(stock, params);
-  const gapRate = fairPrice && stock.current_price
+  const gapRate = Number.isFinite(fairPrice) && stock.current_price > 0
     ? ((fairPrice - stock.current_price) / stock.current_price) * 100
     : null;
   const expectedAnnualReturn = estimateLongTermReturn(stock, params);
   // Compare the two horizons at the SAME forward ROE and required return.
-  // The legacy below-book marker is a display convention, never a forecast.
   const { assumedRoe, durationYears, discountRate } = params;
   const implied = marketImpliedDurationResult(assumedRoe, stock.pbr, discountRate);
-  const requiredN = stock.valuationEligible && implied.status === "calculated" ? implied.years : null;
+  const requiredN = stock.valuationEligible ? implied.years : null;
   const requiredRoe = stock.valuationEligible && stock.pbr > 0 && durationYears > 0
     ? Math.expm1(Math.log1p(discountRate / 100) + Math.log(stock.pbr) / durationYears) * 100 : null;
   const returnSpread = Number.isFinite(expectedAnnualReturn) && Number.isFinite(discountRate)
@@ -2935,23 +2925,21 @@ function enrichStock(stock) {
   const durationRange = empiricalDurationRange(financialNEstimate)
     || inferDurationRange(nModel.estimatedN);
 
-  const conservativeRoe = roeRange.conservative === null ? null : clamp(roeRange.conservative + state.roeAdjustment, 1, 100);
-  const baseRoe = roeRange.base === null ? null : clamp(roeRange.base + state.roeAdjustment, 1, 100);
-  const optimisticRoe = roeRange.optimistic === null ? null : clamp(roeRange.optimistic + state.roeAdjustment, 1, 100);
+  const adjustedRoe = roe => Number.isFinite(roe) ? roe + state.roeAdjustment : null;
 
   const automaticScenarioParams = {
     conservative: {
-      assumedRoe: conservativeRoe,
+      assumedRoe: adjustedRoe(roeRange.conservative),
       durationYears: durationRange.conservative,
       discountRate: state.discountRate
     },
     base: {
-      assumedRoe: baseRoe,
+      assumedRoe: adjustedRoe(roeRange.base),
       durationYears: durationRange.base,
       discountRate: state.discountRate
     },
     optimistic: {
-      assumedRoe: optimisticRoe,
+      assumedRoe: adjustedRoe(roeRange.optimistic),
       durationYears: durationRange.optimistic,
       discountRate: state.discountRate
     }
@@ -3099,8 +3087,12 @@ function matchesValuationComparison(stock) {
   return Number.isFinite(spread) && spread >= -1e-10;
 }
 
+function passesFinancialChecks(stock) {
+  return stock.valuationEligible && stock.valuationMetrics?.eligible === true;
+}
+
 function passesValuationScreen(stock) {
-  return stock.valuationEligible && Number.isFinite(stock.roe) && stock.roe >= state.threshold && passesRoaFilter(stock);
+  return passesFinancialChecks(stock) && stock.roe >= state.threshold && passesRoaFilter(stock);
 }
 
 function getFilteredStocks(enrichedStocks = null) {
@@ -3123,7 +3115,7 @@ function getValuationRows() {
   return state.valuationStocks.filter(stock => {
     if (state.valuationMarket !== "all" && stock.market !== state.valuationMarket) return false;
     if (state.valuationScope === "stocks" && /^(etf|etn)$/i.test(stock.security_type)) return false;
-    if (state.valuationScope === "eligible" && !stock.valuationEligible) return false;
+    if (state.valuationScope === "eligible" && !passesFinancialChecks(stock)) return false;
     if (state.valuationScope === "screened" && !passesValuationScreen(stock)) return false;
     if (query && !stock.name.toLowerCase().includes(query) && !stock.code.toLowerCase().includes(query)) return false;
     return matchesValuationComparison(stock);
@@ -3132,7 +3124,7 @@ function getValuationRows() {
 
 function refreshValuationTable(page = 0) {
   state.valuationPage = page;
-  renderTable(getValuationRows(), state.valuationStocks.filter(stock => stock.valuationEligible && stock.roe >= 10));
+  renderTable(getValuationRows());
   document.querySelector("#valuation-panel .table-wrap").scrollTop = 0;
 }
 
@@ -3725,6 +3717,7 @@ function formatReturnSpread(value) {
 }
 
 function formatNeededYears(value) {
+  if (value > 0 && value < 0.005) return "0.01년 미만";
   return Number.isFinite(value) ? formatNumber(value, 2) + "년" : "—";
 }
 
@@ -3733,16 +3726,39 @@ function formatDurationGap(value) {
   return (value >= 0.005 ? "+" : "") + formatNeededYears(Math.abs(value) < 0.005 ? 0 : value);
 }
 
-function durationExplanation(scenario) {
-  return ({
-    calculated: "예상 ROE와 요구수익률로 현재가를 설명하는 기간",
-    fixed_below_book: "PBR 1배 미만 · 비교용 1년은 기간 차이에서 제외",
-    near_required_return: "ROE와 요구수익률의 차이가 2%p 미만이라 기간 역산 보류",
-    incompatible_assumptions: "이 ROE로는 양의 기간을 역산할 수 없습니다"
-  })[scenario.durationStatus] || "역산에 필요한 자료 부족";
+const DURATION_REASONS = {
+  calculated: ["", "현재 PBR을 설명하는 초과수익 지속기간입니다."],
+  declining: ["가치 감소", "ROE가 요구수익률보다 낮아 할인한 장부가치가 현재가까지 줄어드는 기간입니다."],
+  below_required: ["ROE < 요구수익률", "ROE가 요구수익률보다 낮아 기간이 길수록 평가액이 줄어듭니다. 장부가치보다 높은 현재가를 설명할 수 없습니다."],
+  above_required: ["ROE > 요구수익률", "ROE가 요구수익률보다 높아 기간이 길수록 평가액이 늘어납니다. 장부가치보다 낮은 현재가를 설명할 수 없습니다."],
+  equal_rates: ["ROE = 요구수익률", "ROE와 요구수익률이 같으면 모든 기간의 적정가는 BPS입니다. PBR 1배가 아닌 현재가를 설명할 수 없습니다."],
+  any_duration: ["PBR 1배", "ROE와 요구수익률이 같고 PBR이 1배여서 모든 기간에 현재가와 일치합니다."],
+  at_book: ["현재 시점", "현재가와 BPS가 같고 ROE와 요구수익률이 달라 0년에서만 일치합니다."],
+  nonpositive_growth: ["ROE ≤ −100%", "ROE가 −100% 이하여서 1년 후 자기자본이 0 이하입니다. 양의 자본을 전제로 한 복리 계산을 적용할 수 없습니다."],
+  invalid_inputs: ["PBR 미확인", "현재가 또는 양수인 PBR 등 역산에 필요한 값을 확인할 수 없습니다."]
+};
+
+function durationExplanation(status) {
+  return (DURATION_REASONS[status] || DURATION_REASONS.invalid_inputs)[1];
 }
 
-function renderTable(stocks, roeTenStocks) {
+function requiredDurationLabel(scenario) {
+  if (Number.isFinite(scenario.requiredN)) return formatNeededYears(scenario.requiredN);
+  if (scenario.durationStatus === "any_duration") return "기간 무관";
+  if (scenario.durationStatus === "invalid_inputs") return "자료 부족";
+  if (scenario.durationStatus === "nonpositive_growth") return "복리 계산 불가";
+  return "설명 불가";
+}
+
+function valuationTableNote(stock) {
+  if (!stock.valuationEligible) {
+    return `<div class="table-subtext valuation-reason" title="${escapeHtml(valuationQualityLabel(stock))}">산출 제외 · ${escapeHtml(VALUATION_REASON_LABELS[stock.valuationBlockers?.[0]] || "재무 입력값 미확인")}</div>`;
+  }
+  if (!stock.valuationMetrics?.quality_reasons?.length) return "";
+  return `<div class="table-subtext valuation-reason">${escapeHtml(valuationQualityLabel(stock))}</div>`;
+}
+
+function renderTable(stocks, roeTenStocks = state.valuationStocks.filter(stock => passesFinancialChecks(stock) && stock.roe >= 10)) {
   const tbody = document.getElementById("roe-table-body");
   const countBadge = document.getElementById("roe-count-badge");
   const summaryBadge = document.getElementById("table-summary-badge");
@@ -3760,7 +3776,7 @@ function renderTable(stocks, roeTenStocks) {
   countBadge.textContent = `${formatInteger(stocks.length)}종목`;
   summaryBadge.textContent = state.valuationScope === "screened"
     ? `검증 통과 · ROE ${state.threshold}% 이상 · ROA ${state.minRoa}% 이상${state.exemptFinancialRoa ? " (금융업 예외)" : ""}`
-    : `재무 검증 통과 ${formatInteger(stocks.filter(stock => stock.valuationEligible).length)}종목`;
+    : `기준 적정가 산출 ${formatInteger(stocks.filter(stock => Number.isFinite(stock.fairPriceBase)).length)}종목`;
   renderValuationCoverage();
   priceSummary.textContent = `전체 시장 검증 통과 · ROE 10% 이상 종목 중 기준 적정가가 현재주가보다 낮은 종목: ${belowBaseFairPriceCount.toLocaleString("ko-KR")}개 / ${roeTenStocks.length.toLocaleString("ko-KR")}개 (${formatPercent(belowBaseFairPriceRatio, 1)})`;
 
@@ -3800,14 +3816,15 @@ function renderTable(stocks, roeTenStocks) {
           <span class="${getMarketBadgeClass(stock)}">${getMarketLabel(stock)}</span>
           ${stock.is_suspended ? '<span class="status-badge">거래정지</span>' : ""}
         </span>
-        ${!stock.valuationEligible ? `<div class="table-subtext valuation-reason" title="${escapeHtml(valuationQualityLabel(stock))}">산출 제외 · ${escapeHtml(VALUATION_REASON_LABELS[stock.valuationMetrics?.quality_reasons?.[0]] || "재무 검증 미통과")}</div>` : ""}
+        ${valuationTableNote(stock)}
       </td>
       <td title="${priceDate}">${formatPrice(stock.current_price)}</td>
       <td title="자본 ${escapeHtml(stock.valuationMetrics?.period_end || "미확인")}">${formatNumber(stock.pbr, 2)}</td>
       <td title="${escapeHtml(valuationPeriodLabel(stock))}">${formatPercent(stock.roe, 2)}</td>
       ${stock.valuationEligible ? `
       <td>${formatPercent(stock.assumedRoeBase, 2)}</td>
-      <td title="${durationExplanation(stock.scenarios.base)}">${formatNeededYears(stock.requiredNBase)}</td>
+      <td title="${durationExplanation(stock.scenarios.base.durationStatus)}">${requiredDurationLabel(stock.scenarios.base)}
+        <div class="table-subtext">${escapeHtml(DURATION_REASONS[stock.scenarios.base.durationStatus][0])}</div></td>
       <td>${formatYears(stock.durationBase)}</td>
       <td class="${metricClass(stock.durationGapBase)}">${formatDurationGap(stock.durationGapBase)}</td>
       <td title="보수 ${formatPrice(stock.fairPriceConservative)} · 낙관 ${formatPrice(stock.fairPriceOptimistic)}">${formatPrice(stock.fairPriceBase)}</td>
@@ -4499,10 +4516,11 @@ function overviewResultMarkup(scenario, label) {
   const { assumedRoe, durationYears, discountRate } = scenario.params;
   const spread = scenario.returnSpread;
   const duration = scenario.durationGap;
-  const comparison = !Number.isFinite(spread) ? "현재가를 확인할 수 없습니다."
+  const comparison = scenario.durationStatus === "nonpositive_growth" ? "복리 계산 불가"
+    : !Number.isFinite(spread) ? "현재가를 확인할 수 없습니다."
     : Math.abs(spread) < 0.005 ? "요구수익률과 같음"
     : `요구수익률보다 ${formatNumber(Math.abs(spread), 2)}%p ${spread > 0 ? "높음" : "낮음"}`;
-  const durationNote = !Number.isFinite(duration) ? durationExplanation(scenario)
+  const durationNote = scenario.durationStatus !== "calculated" ? durationExplanation(scenario.durationStatus)
     : Math.abs(duration) < 0.005 ? "예상 기간과 필요 기간이 같습니다."
     : `예상 기간이 ${formatNeededYears(Math.abs(duration))} 더 ${duration > 0 ? "깁니다" : "짧습니다"}.`;
   return `<div class="scenario-answer">
@@ -4512,7 +4530,7 @@ function overviewResultMarkup(scenario, label) {
       <span class="${metricClass(spread)}">${comparison}</span>
     </div>
     <div class="scenario-requirement">
-      <div><span>ROE ${formatPercent(assumedRoe, 2)}라면 필요한 기간</span><b>${formatNeededYears(scenario.requiredN)}</b></div>
+      <div><span>ROE ${formatPercent(assumedRoe, 2)}라면 필요한 기간</span><b>${requiredDurationLabel(scenario)}</b></div>
       <div><span>${formatYears(durationYears)}이라면 필요한 ROE</span><b>${formatPercent(scenario.requiredRoe, 2)}</b></div>
       <small>연 ${formatPercent(discountRate, 1)} 기준 · ${durationNote}</small>
     </div>
@@ -4538,13 +4556,17 @@ function renderOverviewResults(stock) {
     }).join("");
   }
   if (!scenarios) {
-    basis.innerHTML = '<p class="risk-feedback" role="alert">ROE는 −99~100%, N은 0.1~30년 범위로 입력하세요. 입력이 끝나면 비교 결과가 표시됩니다.</p>';
+    basis.innerHTML = '<p class="risk-feedback" role="alert">ROE는 숫자로, N은 0.1~30년 범위로 입력하세요. 입력이 끝나면 비교 결과가 표시됩니다.</p>';
     prices.hidden = true;
     return;
   }
   prices.hidden = false;
   const label = VALUATION_SCENARIOS.find(([key]) => key === active)[1];
-  basis.innerHTML = overviewResultMarkup(scenarios[active], label);
+  const { assumedRoe, discountRate } = scenarios[active].params;
+  const actual = marketImpliedDurationResult(stock.roe, stock.pbr, discountRate);
+  const actualNote = assumedRoe !== stock.roe && actual.status !== "calculated"
+    ? `<p class="valuation-scenario-warning">실적 ROE ${formatPercent(stock.roe, 2)} 기준 · ${durationExplanation(actual.status)}</p>` : "";
+  basis.innerHTML = actualNote + overviewResultMarkup(scenarios[active], label);
   const range = (field, formatter) => {
     const values = Object.values(scenarios).map(item => item[field]).filter(Number.isFinite);
     return values.length === 3 ? formatRange(Math.min(...values), Math.max(...values), formatter) : "—";
@@ -4605,7 +4627,7 @@ function renderOverviewFields(stock) {
   const params = preview?.inputs[selected] || stock.scenarios[selected].params;
   const requiredRate = preview?.rate ?? state.discountRate;
   inputs.innerHTML = `<label>${label} 예상 ROE (%)
-      <input data-field="assumedRoe" type="number" min="-99" max="100" step="any" required value="${escapeHtml(String(params.assumedRoe))}">
+      <input data-field="assumedRoe" type="number" step="any" required value="${escapeHtml(String(params.assumedRoe))}">
     </label>
     <div class="overview-years"><label for="overview-n">지속기간 N (년)</label>
       <div><button type="button" data-delta="-1" aria-label="지속기간 1년 줄이기">−</button>
@@ -4619,7 +4641,8 @@ function renderOverviewFields(stock) {
       </select>
     </label>
     <div class="overview-basis-note">현재 PBR ${formatNumber(stock.pbr, 2)}배 · BPS ${formatPrice(stock.bps)} · 실적 ROE ${formatPercent(stock.roe, 2)}
-      <span>이익 전액 유보 · N년 후 PBR 1배</span></div>`;
+      <span>이익 전액 유보 · N년 후 PBR 1배</span>
+      ${stock.valuationMetrics?.quality_reasons?.length ? `<span>재무 유의 · ${escapeHtml(valuationQualityLabel(stock))}</span>` : ""}</div>`;
   inputs.querySelectorAll?.("[data-field]").forEach(field => {
     field.addEventListener("input", () => editScenario(stock, selected, field.dataset.field, field.value));
   });
@@ -4798,8 +4821,8 @@ function renderDurationPanel(stock) {
       </div>
       <div class="calc-item">
         <div class="label">연 ${formatPercent(stock.scenarios.base.params.discountRate, 1)}에 필요한 N</div>
-        <div class="value">${formatNeededYears(stock.requiredNBase)}</div>
-        <div class="table-subtext">${durationExplanation(stock.scenarios.base)}</div>
+        <div class="value">${requiredDurationLabel(stock.scenarios.base)}</div>
+        <div class="table-subtext">${durationExplanation(stock.scenarios.base.durationStatus)}</div>
       </div>
       <div class="calc-item">
         <div class="label">예상 N − 필요 N</div>
@@ -4848,9 +4871,9 @@ function renderDurationPanel(stock) {
         ? `업종별 4년 ROE 자기상관, 고ROE 생존기간과 기업별 변동성·재투자율·GP/A 수정자를 결합한 향후 고ROE 지속기간입니다. 산출 상태는 ${nEstimateMethodLabel(stock.nModel)}입니다.`
         : "아직 실증 지속기간 데이터가 없는 종목이므로 기존 임시 점수표를 자동 초깃값으로 사용합니다."}
       필요 N은 기준 시나리오의 예상 ROE와 비교용 요구수익률을 사용합니다. 실적 기준 시장 내재 N은 현재 PBR과 실적 ROE를 할인율 10%로 역산합니다.
-      PBR이 1배 미만이면 비교용 기준으로 N을 1년 고정하고 배지를 붙입니다. 실제 ROE 지속기간을 1년으로 예측한 뜻은 아닙니다.
-      필요 N과 기간 차이는 PBR이 1배 미만이거나 ROE와 해당 할인율의 차이가 2%p 미만이면 표시하지 않습니다. 양의 기간으로 설명되지 않으면 역산을 보류합니다.
-      적정가와 장기 추정 수익률에는 상단에서 비교하는 시나리오별 N을 사용합니다.
+      필요 N = ln(PBR) ÷ ln[(1 + ROE) ÷ (1 + 요구수익률)]입니다. 두 수익률이 가까우면 작은 차이로도 기간이 크게 달라집니다.
+      ROE가 요구수익률보다 낮을 때 양의 N은 할인한 장부가치가 현재가까지 줄어드는 기간입니다. 양의 기간으로 설명할 수 없으면 그 이유를 표시합니다.
+      적정가와 장기 추정 수익률에는 시나리오별 N을 적용합니다. 자동 추정 N은 과거 고ROE 지속성을 바탕으로 한 비교용 기간이며, 적자 지속기간이나 흑자 전환 시점을 예측하지 않습니다.
     </div>
   `;
 }
@@ -4865,7 +4888,8 @@ function renderFairValuePanel(stock) {
   }
 
   const { conservative, base, optimistic } = stock.scenarios;
-  const unordered = conservative.fairPrice > base.fairPrice || base.fairPrice > optimistic.fairPrice;
+  const unordered = [conservative, base, optimistic].every(s => Number.isFinite(s.fairPrice))
+    && (conservative.fairPrice > base.fairPrice || base.fairPrice > optimistic.fairPrice);
   const previous = state.previousScenarios.get(stock.code);
   container.innerHTML = `
     <div class="valuation-scenario-status">
@@ -4945,7 +4969,7 @@ function renderPositionRiskPanel(stock) {
     <div class="scenario-grid">
       ${[["보수적", stock.scenarios.conservative], ["기준", stock.scenarios.base], ["낙관적", stock.scenarios.optimistic]].map(([label, scenario]) => `<div class="calc-item"><div class="label">${label} 장기 추정 수익률</div><div class="value ${metricClass(scenario.expectedAnnualReturn)}">${formatPercent(scenario.expectedAnnualReturn, 1)}</div><div class="table-subtext">ROE ${formatPercent(scenario.params.assumedRoe, 1)} · 시나리오 N ${formatYears(scenario.params.durationYears)}</div></div>`).join("")}
     </div>
-    <div class="calc-note">장기 추정 수익률은 현재 PBR과 각 시나리오의 ROE·자체 N으로 역산한 연환산 값입니다. 이익 전액 유보, 같은 ROE 유지, N년 뒤 PBR 1배를 가정합니다. PBR 1배 미만의 시장 N 고정값은 사용하지 않습니다.</div>
+    <div class="calc-note">장기 추정 수익률은 현재 PBR과 각 시나리오의 ROE·자체 N으로 역산한 연환산 값입니다. 이익 전액 유보, 같은 ROE 유지, N년 뒤 PBR 1배를 가정합니다.</div>
     <section class="risk-section" aria-labelledby="position-risk-heading">
       <h4 id="position-risk-heading">실패했을 때 감당할 수 있는 비중</h4>
       <p class="risk-feedback">실패손실률은 보수적 적정가의 괴리율과 별도로 판단하세요. 입력한 손실이 커지면 계좌 손실도 커지므로 비중 상한은 보장된 최대손실이나 권장 비중이 아닙니다.</p>
@@ -4994,7 +5018,7 @@ function renderDashboard() {
   renderWatchlist();
   renderPriorityCandidates(stocks);
   renderQualityCandidates(stocks);
-  renderTable(rows, state.valuationStocks.filter(stock => stock.valuationEligible && stock.roe >= 10));
+  renderTable(rows);
   renderValuationOverview(selectedStock);
   const detail = comparisonStock(selectedStock) || selectedStock;
   renderBrokerReports();

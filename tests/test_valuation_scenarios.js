@@ -87,16 +87,16 @@ assert.equal(a.state.discountRate, 10);
 assert.equal(JSON.stringify(automatic), original);
 assert.equal(JSON.stringify(a.enrichStock(quote)), original);
 
-// The historical one-year marker and unstable estimates never become a duration gap.
+// Above-required ROE cannot explain a below-book price for a positive horizon.
 preview.rate = 10;
 const belowBook = a.comparisonStock(a.enrichStock({ ...quote, pbr: 0.8, current_price: 0.8 * bps }));
-assert.equal(belowBook.marketImpliedN, 1);
+assert.equal(belowBook.marketImpliedN, null);
 assert.equal(belowBook.requiredNBase, null);
 assert.equal(belowBook.durationGapBase, null);
 assert.equal(belowBook.durationBase, 11);
 assert.equal(a.enrichStock({ ...quote, valuationEligible: false }).fairPriceBase, null);
 preview.inputs.base.assumedRoe = 11;
-assert.equal(a.comparisonStock(automatic).requiredNBase, null);
+close(a.comparisonStock(automatic).requiredNBase, Math.log(quote.pbr) / Math.log(1.11 / 1.10));
 preview.inputs.base = { assumedRoe: -10, durationYears: 7 };
 const stress = a.comparisonStock(automatic);
 assert.equal(stress.requiredNBase, null);
@@ -104,7 +104,7 @@ assert.equal(stress.fairPriceLow, stress.fairPriceBase);
 close(stress.gapRateHigh, Math.max(stress.gapRateBase, stress.gapRateConservative, stress.gapRateOptimistic));
 a.renderFairValuePanel(stress);
 assert.match(element("fair-value-panel").innerHTML, /적정가 순서가 다릅니다/);
-for (const [field, bad] of [["assumedRoe", ""], ["assumedRoe", -100], ["assumedRoe", 101],
+for (const [field, bad] of [["assumedRoe", ""], ["assumedRoe", "Infinity"],
   ["assumedRoe", [12]], ["durationYears", 0], ["durationYears", 31], ["durationYears", "Infinity"]]) {
   preview.inputs.base = { ...legacy.base, [field]: bad };
   assert.equal(a.comparisonStock(automatic), null);
@@ -120,6 +120,31 @@ a.renderValuationOverview(automatic);
 assert.equal(a.comparisonStock(automatic), automatic);
 assert.equal(element("valuation-overview-prices").hidden, false);
 assert.equal(element("overview-automatic").hidden, true);
+
+// A loss has a valid forward price even when no nonnegative duration explains the premium.
+const loss = a.enrichStock({ ...quote, roe: -31.7725, valuationMetrics: {
+  ...quote.valuationMetrics, eligible: false, quality_reasons: ["owners_loss"]
+} });
+a.renderValuationOverview(loss);
+assert.equal(element("valuation-overview-prices").hidden, false);
+assert.match(element("valuation-overview-basis").innerHTML, /설명 불가/);
+assert.match(element("valuation-overview-basis").innerHTML, /장부가치보다 높은 현재가/);
+assert.match(element("valuation-overview-inputs").innerHTML, /지배주주 순이익/);
+assert.equal(loss.requiredNBase, null);
+assert.ok(loss.scenarios.base.requiredRoe > 0);
+assert.ok(loss.expectedReturnBase < 0);
+a.renderTable([loss], []);
+assert.match(element("roe-table-body").innerHTML, /설명 불가/);
+assert.match(element("roe-table-body").innerHTML, /-31.77%/);
+const decreasing = a.enrichStock({ ...loss, pbr: 0.8, current_price: 0.8 * bps });
+assert.ok(decreasing.requiredNBase > 0);
+a.renderValuationOverview(decreasing);
+assert.match(element("valuation-overview-basis").innerHTML, /줄어드는 기간/);
+const noPrice = a.enrichStock({ ...loss, pbr: null, current_price: null });
+assert.ok(noPrice.fairPriceBase > 0);
+a.renderValuationOverview(noPrice);
+assert.match(element("valuation-overview-basis").innerHTML, /자료 부족/);
+assert.doesNotMatch(element("valuation-overview-basis").innerHTML, /설명 불가/);
 
 a.state.portfolioData = { holdings: [
   { code: quote.code, name: quote.name, position: "CF", type: "stock", weight_pct: 90 },

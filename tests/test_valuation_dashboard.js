@@ -22,18 +22,18 @@ const payload = JSON.parse(fs.readFileSync("data/valuation_metrics.json", "utf8"
 assert.equal(api.requiredValuationPeriod(new Date("2026-11-29T00:00:00Z"), 12, {3:90,6:90,9:90,12:90}), "2026-06-30");
 assert.equal(api.requiredValuationPeriod(new Date("2026-11-29T00:00:00Z"), 12, {3:60,6:60,9:60,12:90}), "2026-06-30");
 assert.equal(api.requiredValuationPeriod(new Date("2026-11-30T00:00:00Z"), 12, {3:60,6:60,9:60,12:90}), "2026-09-30");
-assert.equal(api.applyValuationMetrics({code:"000002"}, {metrics:{"000002":{eligible:true,period_end:"2026-06-30",roe_pct:5,reporting_schedule:{3:90,6:90,9:90,12:90}}}}).valuationEligible,true);
+assert.equal(api.applyValuationMetrics({code:"000002"}, {metrics:{"000002":{eligible:true,bps:100,period_end:"2026-06-30",roe_pct:5,reporting_schedule:{3:90,6:90,9:90,12:90}}}}).valuationEligible,true);
 assert.equal(api.requiredValuationPeriod(new Date("2026-11-29T00:00:00Z"), 11), "2026-08-31");
 const novemberFiscal = api.applyValuationMetrics({ code: "000001" }, { metrics: {
-  "000001": { eligible: true, period_end: "2026-08-31", fiscal_month: 11, roe_pct: 15 }
+  "000001": { eligible: true, bps: 100, period_end: "2026-08-31", fiscal_month: 11, roe_pct: 15 }
 } });
 assert.equal(novemberFiscal.valuationEligible, true);
 const market = JSON.parse(fs.readFileSync("data/market_sum.json", "utf8"));
 api.state.rawStocks = market.stocks.map(stock => api.applyValuationMetrics(stock, payload));
 const hyosung = api.state.rawStocks.find(stock => stock.code === "298000");
-assert.equal(hyosung.valuationEligible, false);
+assert.equal(hyosung.valuationEligible, true);
 assert.ok(hyosung.roe < 0);
-assert.equal(api.enrichStock(hyosung).fairPriceBase, null);
+assert.ok(api.enrichStock(hyosung).fairPriceBase > 0);
 assert.equal(api.applyValuationMetrics({ code: "298000", roe: 260.94 }, null).valuationEligible, false);
 const stale = api.applyValuationMetrics({ code: "000001", roe: 500 }, { metrics: {
   "000001": { eligible: true, roe_pct: 500, period_end: "2025-12-31" }
@@ -67,9 +67,11 @@ api.renderTable(filtered.slice(0, 3), filtered);
 const html = elements.get("roe-table-body").innerHTML;
 assert.match(html, /2025-10-01~2026-09-30 TTM/);
 assert.doesNotMatch(html, /효성화학/);
-assert.match(elements.get("valuation-exclusion-details").innerHTML, /최근 자본잠식/);
-api.renderFairValuePanel(api.enrichStock(hyosung));
-api.renderPositionRiskPanel(api.enrichStock(hyosung));
+assert.match(elements.get("valuation-exclusion-details").innerHTML, /자본잠식/);
+assert.doesNotMatch(elements.get("valuation-exclusion-details").innerHTML, /최근 자본잠식/);
+const unavailable = api.enrichStock(api.applyValuationMetrics({code:"000001"}, null));
+api.renderFairValuePanel(unavailable);
+api.renderPositionRiskPanel(unavailable);
 assert.match(elements.get("fair-value-panel").innerHTML, /산출 제외/);
 assert.match(elements.get("position-risk-panel").innerHTML, /산출 제외/);
 // The full quote universe is browsable even when a valuation cannot be calculated.
@@ -102,7 +104,7 @@ assert.equal(api.getValuationRows().length, market.stocks.filter(s => !/^(etf|et
 api.state.valuationScope = "screened";
 assert.deepEqual(api.getValuationRows().map(s => s.code), filtered.map(s => s.code));
 api.state.valuationScope = "eligible";
-assert.equal(api.getValuationRows().length, all.filter(s => s.valuationEligible).length);
+assert.equal(api.getValuationRows().length, all.filter(s => s.valuationEligible && s.valuationMetrics.eligible).length);
 api.state.valuationScope = "all";
 for (const condition of ["base", "duration", "conservative"]) {
   api.state.valuationCondition = condition;
@@ -115,8 +117,8 @@ for (const query of [hyosung.name, hyosung.code]) {
   assert.equal(rows.length, 1);
   api.renderTable(rows, filtered);
   assert.equal(api.state.valuationPage, 0);
-  assert.match(elements.get("roe-table-body").innerHTML, /산출 제외/);
-  assert.doesNotMatch(elements.get("roe-table-body").innerHTML, /return-column/);
+  assert.match(elements.get("roe-table-body").innerHTML, /최근 자본잠식/);
+  assert.match(elements.get("roe-table-body").innerHTML, /return-column/);
 }
 api.state.valuationSearch = "";
 console.log(`Valuation dashboard passed: ${all.length} listings, ${filtered.length} screened, no missing pages.`);
@@ -151,6 +153,30 @@ const preferred = api.applyValuationMetrics({ ...dailyQuote, code: "000005" }, {
 assert.equal(api.enrichStock(preferred).estimatedNBase, 7);
 assert.equal(api.enrichStock(preferred).nModel.engine, "empirical_persistence");
 api.state.financialNByCode.clear();
+
+// Income signs affect the result, never the formula. Disclosure issues still block it.
+const lossQuote = (roe, reasons, bps = 100) => api.enrichStock(api.applyValuationMetrics(dailyQuote, {metrics:{
+  "000001": { ...dartMetrics.metrics["000001"], eligible: false, bps, roe_pct: roe, quality_reasons: reasons }
+}}));
+for (const roe of [-99.5, -31.7725, 0, 0.67, 105]) {
+  const row = lossQuote(roe, ["continuing_loss", "owners_loss", "material_discontinued_profit"]);
+  assert.equal(row.assumedRoeBase, roe);
+  assert.equal(row.fairPriceBase, 100 * ((1 + roe / 100) / 1.1) ** row.durationBase);
+  assert.ok(Number.isFinite(row.expectedReturnBase));
+  assert.ok(Number.isFinite(row.scenarios.base.requiredRoe));
+}
+for (const reason of ["stale_report", "missing_income", "capital_impairment", "unreconciled_financial_components"]) {
+  const blocked = lossQuote(-15, ["owners_loss", reason]);
+  assert.equal(blocked.valuationEligible, false);
+  assert.equal(blocked.fairPriceBase, null);
+  assert.equal(blocked.valuationBlockers[0], reason);
+}
+assert.equal(lossQuote(-5, ["owners_loss"], 0).valuationEligible, false);
+const wiped = lossQuote(-100, ["owners_loss"]);
+assert.equal(wiped.scenarios.base.durationStatus, "nonpositive_growth");
+assert.equal(wiped.fairPriceBase, null);
+assert.equal(wiped.expectedReturnBase, null);
+assert.ok(wiped.scenarios.base.requiredRoe > 0);
 
 (async () => {
   const requested = [];

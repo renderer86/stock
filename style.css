@@ -5248,6 +5248,7 @@ tbody tr.is-selected { background: var(--accent-soft); }
 #valuation-pager button { min-height: 34px; font-size: inherit; }
 #valuation-pager button:disabled { opacity: .45; cursor: default; }
 #valuation-table .valuation-reason { max-width: 235px; white-space: normal; word-break: keep-all; line-height: 1.4; margin-top: 4px; }
+#valuation-table td:nth-child(19) .table-subtext { white-space: normal; min-width: 105px; max-width: 180px; word-break: keep-all; }
 #valuation-table .valuation-stock-link { max-width: 190px; white-space: normal; overflow-wrap: anywhere; }
 .valuation-comparison-tools span { color: var(--muted); line-height: 1.6; font-size: 12px; }
 .valuation-comparison-tools b { color: var(--accent); }
@@ -5831,7 +5832,7 @@ body.report-mode { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .scenario-requirement { display: grid; gap: 6px; }
 .scenario-requirement div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .scenario-requirement b { color: var(--accent); font-size: 16px; overflow-wrap: anywhere; }
-.scenario-requirement small { color: var(--muted); font-size: 12px; }
+.scenario-requirement small { color: var(--muted); font-size: 12px; line-height: 1.6; word-break: keep-all; }
 #valuation-overview-prices { padding-inline: var(--detail-padding); }
 .scenario-line {
   display: grid;

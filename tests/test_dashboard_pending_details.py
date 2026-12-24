@@ -103,15 +103,12 @@ class DashboardPendingDetailTests(unittest.TestCase):
         self.assertIn('return "임시 점수표";', script)
         self.assertIn("아직 실증 지속기간 데이터가 없는 종목", script)
 
-    def test_market_implied_n_uses_log_formula_and_roe_guard(self) -> None:
+    def test_market_implied_n_uses_one_log_formula(self) -> None:
         script = (ROOT / "script.js").read_text(encoding="utf-8")
 
-        self.assertIn("const MARKET_IMPLIED_ROE_GUARD_PP = 2;", script)
-        self.assertIn("Math.log(pbr) / Math.log(growthRatio)", script)
-        self.assertIn(
-            "Math.abs(roePercent - discountPercent) < MARKET_IMPLIED_ROE_GUARD_PP",
-            script,
-        )
+        self.assertIn("Math.log(pbr) / logGrowth", script)
+        self.assertNotIn("MARKET_IMPLIED_ROE_GUARD_PP", script)
+        self.assertNotIn("fixed_below_book", script)
         self.assertNotIn("if (targetPbr <= 1)", script)
         self.assertNotIn("marketImpliedPbr", script)
 

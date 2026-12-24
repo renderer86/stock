@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261224-market">
+  <link rel="stylesheet" href="style.css?v=20261225-formula">
 </head>
 <body>
   <a class="skip-link" href="#dashboard-main">본문으로 이동</a>
@@ -234,9 +234,10 @@
 
         <details class="screen-method"><summary>가치평가 표 읽는 법과 데이터 기준</summary>
         <p class="section-description">표의 예상 ROE와 N은 기준 시나리오에 적용한 값입니다. 기간 차이는 예상 N에서 필요 N을, 요구 대비는 연 기대수익률에서 요구수익률을 뺀 값입니다. 괴리율과 수익률 아래의 작은 숫자는 세 시나리오의 최솟값과 최댓값입니다.</p>
-        <p class="section-description">ROE·ROA는 최신 보고서까지 최근 12개월(TTM), 결산 시에는 연간 실적을 사용합니다. ROE는 지배주주 순이익과 같은 기간의 기초·기말 평균 지배주주 자본으로 계산합니다. 중단영업이익이 순이익의 10% 이상이거나 계속영업 적자를 흑자로 바꾸는 경우, 자본잠식·최근 자본잠식 이력·자본/자산 5% 미만인 경우는 제외합니다. 자료가 부족하면 과거 ROE로 대체하지 않습니다.</p>
+        <p class="section-description">ROE·ROA는 최근 12개월(TTM), 결산 시에는 연간 실적을 사용합니다. ROE는 지배주주 순이익을 같은 기간의 기초·기말 평균 지배주주 자본으로 나눈 값입니다. 기준 시나리오는 음수도 포함해 실적 ROE를 그대로 사용합니다. 보수·낙관 시나리오는 실적 ROE와 검증된 과거 ROE 중 최솟값·최댓값을 사용합니다. ROE 보정치를 설정하면 세 값에 동일하게 더합니다.</p>
+        <p class="section-description">적정가 = BPS × [(1 + ROE) ÷ (1 + 요구수익률)]ᴺ입니다. 필요 N은 적정가가 현재가와 같아지는 기간입니다. ROE가 요구수익률보다 낮으면 N이 길수록 평가액이 줄어듭니다. 이때 PBR이 1배 미만이면 가치 감소 기간을 표시하고, 1배를 넘으면 현재가를 설명할 수 없습니다. 종목을 선택하면 계산 근거가 나옵니다.</p>
         <p class="section-description">PBR·적정가는 최신 자본을, PER는 최근 12개월 이익을 사용합니다. 우선주를 포함한 현재 총 상장주식수로 계산한 근사치이며, 정확한 주식수가 없는 종목은 천 주 단위 주식수를 사용합니다. PER는 공시된 가중평균 주당순이익 기준과 다를 수 있습니다. N과 장기 재무 이력의 기준기간은 상세 화면에 별도로 표시합니다.</p>
-        <p class="section-description">현재가·시가총액·상장주식수는 네이버 전 종목 시세로 매일 갱신합니다. 코스피·코스닥 전체에는 ETF·ETN도 포함됩니다. DART 재무 검증을 통과하지 못한 종목도 목록에 표시하며, 해당 종목의 적정가와 예상 수익률은 계산하지 않습니다. ROE·ROA 기준은 아래 필터 및 기본 가정에서 조정할 수 있습니다.</p>
+        <p class="section-description">현재가·시가총액·상장주식수는 네이버 전 종목 시세로 매일 갱신합니다. 적자·중단영업이익·최근 자본잠식 이력은 유의 사항으로 표시합니다. 최신 DART 실적이나 유효한 자본 자료가 없으면 사유를 표시합니다. ETF·ETN 등 기업 재무평가 대상이 아닌 상품도 목록에는 포함됩니다. ROE·ROA 기준은 아래 필터 및 기본 가정에서 조정할 수 있습니다.</p>
         </details>
         <details class="screen-method"><summary id="valuation-exclusion-summary">제외 사유 확인 중</summary><div class="section-description" id="valuation-exclusion-details"></div></details>
         <div class="valuation-comparison-tools">
@@ -356,7 +357,7 @@
             <button type="button" data-calculation="market-expectations-title">실적·현금흐름</button>
             <button type="button" data-calculation="market-history-title">과거 실적·CCC</button>
             <button type="button" data-calculation="annual-history-title">10년 재무</button>
-            <button type="button" data-calculation="duration-title">고ROE 지속기간</button>
+            <button type="button" data-calculation="duration-title">ROE 지속기간</button>
             <button type="button" data-calculation="fair-value-title">적정가 범위</button>
             <button type="button" data-calculation="position-risk-title">수익률·투자 비중</button>
           </nav>
@@ -409,7 +410,7 @@
           <div class="calc-head">
             <span class="calc-tag">A</span>
             <div>
-              <h3 id="duration-title" tabindex="-1">고ROE 지속기간 비교</h3>
+              <h3 id="duration-title" tabindex="-1">ROE 지속기간 비교</h3>
               <p>상단의 기준 시나리오에서 필요한 기간을 계산하고, 과거 실적 기반 추정치와 비교합니다.</p>
             </div>
           </div>
@@ -1038,6 +1039,6 @@
   </aside>
 
   <script src="assets/market-history.js?v=20261220-ccc-label"></script>
-  <script src="script.js?v=20261224-market"></script>
+  <script src="script.js?v=20261225-formula"></script>
 </body>
 </html>
