@@ -5242,7 +5242,13 @@ tbody tr.is-selected { background: var(--accent-soft); }
 #valuation-panel:not(.show-detail-metrics) #valuation-table :is(th, td):nth-child(n+14) { display: none; }
 .valuation-comparison-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin: 16px 0; font-size: 13px; }
 .valuation-comparison-tools label { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
-.valuation-comparison-tools select { width: auto; min-width: 0; font: inherit; padding: 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.valuation-comparison-tools :is(select, input), #valuation-page { width: auto; min-width: 0; font: inherit; padding: 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+#valuation-pager:not([hidden]) { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; margin: 0 0 10px; }
+#valuation-range { color: var(--muted); margin-right: auto; font-variant-numeric: tabular-nums; }
+#valuation-pager button { min-height: 34px; font-size: inherit; }
+#valuation-pager button:disabled { opacity: .45; cursor: default; }
+#valuation-table .valuation-reason { max-width: 235px; white-space: normal; word-break: keep-all; line-height: 1.4; margin-top: 4px; }
+#valuation-table .valuation-stock-link { max-width: 190px; white-space: normal; overflow-wrap: anywhere; }
 .valuation-comparison-tools span { color: var(--muted); line-height: 1.6; font-size: 12px; }
 .valuation-comparison-tools b { color: var(--accent); }
 .valuation-stock-link { border: 0; background: none; color: inherit; cursor: pointer; font: inherit; font-weight: 600; text-align: left; padding: 0; }
@@ -5259,7 +5265,8 @@ tbody tr.is-selected { background: var(--accent-soft); }
 }
 @media (max-width: 640px) {
   .valuation-comparison-tools label { width: 100%; justify-content: space-between; }
-  .valuation-comparison-tools select { min-height: 42px; max-width: 76%; }
+  .valuation-comparison-tools :is(select, input) { min-height: 42px; width: 72%; }
+  #valuation-pager :is(button, select) { min-height: 40px; }
   #valuation-panel:not(.show-detail-metrics) #valuation-table tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #valuation-panel:not(.show-detail-metrics) #valuation-table tbody td:first-child:not([colspan]) { display: none; }
   #valuation-panel:not(.show-detail-metrics) #valuation-table tbody td:nth-child(2) { grid-column: 1 / -1; }

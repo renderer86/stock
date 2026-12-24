@@ -10,7 +10,7 @@ class SnapshotDate extends Date {
 const context = { console, Intl, Date: SnapshotDate };
 vm.createContext(context);
 const script = fs.readFileSync("script.js", "utf8").split("\nbindFeatureControls();")[0];
-vm.runInContext(script + "\nglobalThis.api = { applyValuationMetrics, requiredValuationPeriod, inferRoeRange, getFilteredStocks, state, enrichStock, renderTable, renderFairValuePanel, renderPositionRiskPanel, loadStocks };", context);
+vm.runInContext(script + "\nglobalThis.api = { applyValuationMetrics, requiredValuationPeriod, inferRoeRange, getFilteredStocks, state, enrichStock, renderTable, renderFairValuePanel, renderPositionRiskPanel, loadStocks, prepareValuationStocks, getValuationRows, VALUATION_PAGE_SIZE };", context);
 const api = context.api;
 for (const [stamp, expected] of [
   ["2026-01-01", "2025-09-30"], ["2026-04-15", "2025-12-31"],
@@ -72,7 +72,54 @@ api.renderFairValuePanel(api.enrichStock(hyosung));
 api.renderPositionRiskPanel(api.enrichStock(hyosung));
 assert.match(elements.get("fair-value-panel").innerHTML, /산출 제외/);
 assert.match(elements.get("position-risk-panel").innerHTML, /산출 제외/);
-console.log(`Valuation dashboard passed: ${filtered.length} ranked stocks; Hyosung excluded.`);
+// The full quote universe is browsable even when a valuation cannot be calculated.
+api.prepareValuationStocks();
+const all = api.getValuationRows();
+const listedCodes = new Set(market.stocks.map(stock => stock.code));
+assert.equal(all.length, market.stocks.length);
+assert.equal(all[0].market_cap_krw_100m, Math.max(...market.stocks.map(s => s.market_cap_krw_100m)));
+const renderedCodes = [];
+for (let page = 0; page * api.VALUATION_PAGE_SIZE < all.length; page++) {
+  api.state.valuationPage = page;
+  api.renderTable(all, filtered);
+  const body = elements.get("roe-table-body").innerHTML;
+  const codes = [...body.matchAll(/data-code="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(codes.length, Math.min(api.VALUATION_PAGE_SIZE, all.length - renderedCodes.length));
+  assert.equal((body.match(/<td\b/g) || []).length, codes.length * 20);
+  renderedCodes.push(...codes);
+}
+assert.deepEqual(new Set(renderedCodes), listedCodes);
+assert.equal(elements.get("valuation-next").disabled, true);
+for (const marketName of ["KOSPI", "KOSDAQ"]) {
+  api.state.valuationMarket = marketName;
+  const rows = api.getValuationRows();
+  assert.equal(rows.length, market.stocks.filter(stock => stock.market === marketName).length);
+  assert.ok(rows.every(stock => stock.market === marketName));
+}
+api.state.valuationMarket = "all";
+api.state.valuationScope = "stocks";
+assert.equal(api.getValuationRows().length, market.stocks.filter(s => !/^(etf|etn)$/i.test(s.security_type)).length);
+api.state.valuationScope = "screened";
+assert.deepEqual(api.getValuationRows().map(s => s.code), filtered.map(s => s.code));
+api.state.valuationScope = "eligible";
+assert.equal(api.getValuationRows().length, all.filter(s => s.valuationEligible).length);
+api.state.valuationScope = "all";
+for (const condition of ["base", "duration", "conservative"]) {
+  api.state.valuationCondition = condition;
+  assert.ok(api.getValuationRows().every(stock => stock.valuationEligible));
+}
+api.state.valuationCondition = "all";
+for (const query of [hyosung.name, hyosung.code]) {
+  api.state.valuationSearch = query;
+  const rows = api.getValuationRows();
+  assert.equal(rows.length, 1);
+  api.renderTable(rows, filtered);
+  assert.equal(api.state.valuationPage, 0);
+  assert.match(elements.get("roe-table-body").innerHTML, /산출 제외/);
+  assert.doesNotMatch(elements.get("roe-table-body").innerHTML, /return-column/);
+}
+api.state.valuationSearch = "";
+console.log(`Valuation dashboard passed: ${all.length} listings, ${filtered.length} screened, no missing pages.`);
 
 // A low vendor ROE must not prevent a stock with verified DART returns from
 // entering the table. Daily price changes affect multiples, not reported ROE.

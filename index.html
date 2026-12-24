@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261220-notes">
+  <link rel="stylesheet" href="style.css?v=20261224-market">
 </head>
 <body>
   <a class="skip-link" href="#dashboard-main">본문으로 이동</a>
@@ -228,7 +228,7 @@
           <div class="section-side">
             <button class="table-detail-toggle" type="button" data-detail-panel="valuation-panel" aria-controls="valuation-table" aria-expanded="false">상세 지표 보기</button>
             <span class="stat-pill" id="roe-count-badge">Loading</span>
-            <span class="stat-pill subtle" id="table-summary-badge">ROE 필터 적용 중</span>
+            <span class="stat-pill subtle" id="table-summary-badge">전체 종목 불러오는 중</span>
           </div>
         </div>
 
@@ -236,10 +236,25 @@
         <p class="section-description">표의 예상 ROE와 N은 기준 시나리오에 적용한 값입니다. 기간 차이는 예상 N에서 필요 N을, 요구 대비는 연 기대수익률에서 요구수익률을 뺀 값입니다. 괴리율과 수익률 아래의 작은 숫자는 세 시나리오의 최솟값과 최댓값입니다.</p>
         <p class="section-description">ROE·ROA는 최신 보고서까지 최근 12개월(TTM), 결산 시에는 연간 실적을 사용합니다. ROE는 지배주주 순이익과 같은 기간의 기초·기말 평균 지배주주 자본으로 계산합니다. 중단영업이익이 순이익의 10% 이상이거나 계속영업 적자를 흑자로 바꾸는 경우, 자본잠식·최근 자본잠식 이력·자본/자산 5% 미만인 경우는 제외합니다. 자료가 부족하면 과거 ROE로 대체하지 않습니다.</p>
         <p class="section-description">PBR·적정가는 최신 자본을, PER는 최근 12개월 이익을 사용합니다. 우선주를 포함한 현재 총 상장주식수로 계산한 근사치이며, 정확한 주식수가 없는 종목은 천 주 단위 주식수를 사용합니다. PER는 공시된 가중평균 주당순이익 기준과 다를 수 있습니다. N과 장기 재무 이력의 기준기간은 상세 화면에 별도로 표시합니다.</p>
-        <p class="section-description">재무지표와 과거 실적은 DART 공시를 사용하고, 현재가·시가총액·상장주식수는 네이버 전 종목 시세로 매일 갱신합니다. ROE·ROA 기준선은 화면 표시 조건이며 시세 수집 대상을 제한하지 않습니다.</p>
+        <p class="section-description">현재가·시가총액·상장주식수는 네이버 전 종목 시세로 매일 갱신합니다. 코스피·코스닥 전체에는 ETF·ETN도 포함됩니다. DART 재무 검증을 통과하지 못한 종목도 목록에 표시하며, 해당 종목의 적정가와 예상 수익률은 계산하지 않습니다. ROE·ROA 기준은 아래 필터 및 기본 가정에서 조정할 수 있습니다.</p>
         </details>
         <details class="screen-method"><summary id="valuation-exclusion-summary">제외 사유 확인 중</summary><div class="section-description" id="valuation-exclusion-details"></div></details>
         <div class="valuation-comparison-tools">
+          <label>시장
+            <select id="valuation-market">
+              <option value="all">코스피 + 코스닥</option>
+              <option value="KOSPI">코스피</option>
+              <option value="KOSDAQ">코스닥</option>
+            </select>
+          </label>
+          <label>표시 대상
+            <select id="valuation-scope">
+              <option value="all">전체 종목</option>
+              <option value="stocks">ETF·ETN 제외</option>
+              <option value="eligible">재무 검증 통과</option>
+              <option value="screened">ROE·ROA 기준 충족</option>
+            </select>
+          </label>
           <label>비교 조건
             <select id="valuation-condition">
               <option value="all">전체</option>
@@ -248,13 +263,22 @@
               <option value="conservative">보수 수익률도 요구수익률 이상</option>
             </select>
           </label>
+          <label>검색
+            <input type="search" id="valuation-search" placeholder="종목명 또는 코드" autocomplete="off">
+          </label>
           <span>표는 자동 추정 기준입니다. 필요 N은 예상 ROE로 <b id="valuation-required-rate">연 10%</b>를 얻는 데 필요한 기간입니다. 종목을 선택해 다른 가정과 비교하세요.</span>
         </div>
+        <nav id="valuation-pager" aria-label="가치평가 목록 페이지" hidden>
+          <span id="valuation-range" aria-live="polite"></span>
+          <button class="table-detail-toggle" type="button" id="valuation-prev">이전</button>
+          <select id="valuation-page" aria-label="페이지 선택"></select>
+          <button class="table-detail-toggle" type="button" id="valuation-next">다음</button>
+        </nav>
         <div class="table-wrap">
           <table id="valuation-table">
             <thead>
               <tr>
-                <th data-sort-key="rank">순위</th>
+                <th>번호</th>
                 <th data-sort-key="name">종목명</th>
                 <th data-sort-key="current_price">현재가</th>
                 <th data-sort-key="pbr">PBR</th>
@@ -427,6 +451,7 @@
         <div class="controls-grid">
           <label class="control-card">
             <span class="control-label">ROE 기준선</span>
+            <small>기준선 변경 시 ROE·ROA 필터가 적용됩니다.</small>
             <select id="roe-threshold-select">
               <option value="10">10%</option>
               <option value="15">15%</option>
@@ -1013,6 +1038,6 @@
   </aside>
 
   <script src="assets/market-history.js?v=20261220-ccc-label"></script>
-  <script src="script.js?v=20261220-history"></script>
+  <script src="script.js?v=20261224-market"></script>
 </body>
 </html>
