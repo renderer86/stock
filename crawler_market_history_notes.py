@@ -150,12 +150,19 @@ def matching(notes, per, t, item, receipt):
                  and r.get("basis") == item["basis"]) else {}
 
 
+def period_base(item, per):
+    if per.endswith("Q4"):
+        return item.get("annual", {}).get(per[:4]) or item["quarters"].get(per)
+    return item["quarters"].get(per)
+
+
 def parse_pending(index, history, notes, workers=4, reparse=False):
     jobs = []
     for per in notes:
         for t, item in history.items():
             receipt = index.get(per, {}).get(item["corp"])
-            if not receipt or per not in item["quarters"]:
+            base = period_base(item, per)
+            if not receipt or not base:
                 continue
             previous = matching(notes, per, t, item, receipt)
             if (reparse or "x" not in previous) and (CACHE / (receipt + ".zip")).exists():
@@ -164,7 +171,7 @@ def parse_pending(index, history, notes, workers=4, reparse=False):
                 continue
             if not previous and not (CACHE / (receipt + ".zip")).exists() and not (CACHE / (receipt + ".doc.zip")).exists():
                 continue
-            jobs.append((t, item["corp"], item["basis"], per, receipt, CACHE, item["quarters"][per], previous))
+            jobs.append((t, item["corp"], item["basis"], per, receipt, CACHE, base, previous))
     if not jobs:
         return
     print("Parsing", len(jobs), "filings", flush=True)
@@ -219,12 +226,13 @@ def main():
     for t in sorted(history, key=priority):
         for per in periods:
             receipt = index.get(per, {}).get(companies[t])
-            if not receipt or per not in history[t]["quarters"]:
+            base = period_base(history[t], per)
+            if not receipt or not base:
                 continue
             previous = matching(notes, per, t, history[t], receipt)
             if "x" not in previous:
                 previous = {}
-            if previous and ("doc" in previous or not needs_document(previous, history[t]["quarters"][per])):
+            if previous and ("doc" in previous or not needs_document(previous, base)):
                 continue
             jobs.append((t, per, receipt, previous))
     if args.max_filings:
@@ -234,7 +242,7 @@ def main():
     def download(job):
         t, per, receipt, previous = job
         path = CACHE / (receipt + ".zip")
-        base = history[t]["quarters"][per]
+        base = period_base(history[t], per)
         if not previous and not path.exists():
             data = client.get("fnlttXbrl.xml", rcept_no=receipt, reprt_code=REPORT[int(per[-1])])
             if data is None:
@@ -261,7 +269,7 @@ def main():
 
 def needs_document(record, base):
     available = {**base, **record.get("x", {})}
-    return ("ar" not in available or "ap" not in available
+    return ("ar" not in available or "ap" not in available or "wages" not in available
             or not (record.get("sga") or {"wages", "ad", "fee", "machine"} & record.get("x", {}).keys()))
 
 

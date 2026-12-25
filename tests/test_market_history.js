@@ -33,6 +33,24 @@ for (const [ticker, fy, previous, current] of [["290650", 490.1, 521.3, 345.2], 
   assert.equal(+q.find(r => r.period === "2025Q3").ccc.toFixed(1), previous);
   assert.equal(+q.find(r => r.period === "2026Q3").ccc.toFixed(1), current);
 }
+const pharma = issuer("214450");
+assert.equal(pharma.annual["2016"].wages, 5731313785);
+assert.equal(pharma.annual["2024"].wages, 49460649362);
+assert.equal(pharma.annual["2025"].wages, 69695406764);
+assert.equal(pharma.annual["2025"].wagesSga, 37394023070);
+for (const year of [2022, 2023, 2024, 2025]) {
+  for (const field of ["wages", "wagesSga"]) {
+    const sum = [1,2,3,4].reduce((value, q) => value + pharma.quarters[year + "Q" + q][field], 0);
+    assert.equal(sum, pharma.annual[year][field]);
+  }
+}
+assert.equal(pharma.quarters["2026Q3"].wages, 18176724425);
+assert.equal(pharma.quarters["2026Q3"].wagesSga, 10632435561);
+for (const mode of ["annual", "quarters"]) {
+  const markup = historyMarkup(pharma, "파마리서치", mode, false);
+  assert.ok(markup.includes('scope="row">종업원급여'));
+  assert.ok(markup.includes('scope="row">판관비 · 급여'));
+}
 const nongshim = issuer("004370");
 const q = historyColumns(nongshim.quarters, true).find(r => r.period === "2026Q3");
 assert.equal(q.machine, 411879497000);

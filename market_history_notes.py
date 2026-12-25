@@ -67,6 +67,7 @@ def parse_xbrl(xml, corp, basis, per):
             continue
         contexts[c.get("id")] = (instant, bool(other))
     facts, previous, sga = defaultdict(set), defaultdict(set), defaultdict(set)
+    salaries = set()
     for f in root:
         context = contexts.get(f.get("contextRef"))
         if not context or f.get("unitRef") not in units or not re.fullmatch(r"-?\d+", f.text or ""):
@@ -80,6 +81,12 @@ def parse_xbrl(xml, corp, basis, per):
             key = BALANCE.get(name)
         elif name in SGA:
             key, dest = SGA[name], sga
+        elif name == "WagesAndSalaries":
+            # The nature-of-expense disclosure can report wages separately
+            # from benefits. dart:SalariesWages above covers only SG&A.
+            if int(f.text) >= 0:
+                salaries.add(int(f.text))
+            continue
         else:
             key = FLOW.get(name)
         if not key or bool(instant) != (key in INSTANT):
@@ -89,6 +96,10 @@ def parse_xbrl(xml, corp, basis, per):
             amount = abs(amount)
         if amount >= 0:
             dest[key].add(amount)
+    # Prefer an explicit employee-benefit total. Do not add its components
+    # again or mask conflicting totals with a narrower salary figure.
+    if "wages" not in facts and salaries:
+        facts["wages"] = salaries
     row, prev = unique(facts), unique(previous)
     # Older dart:ShortTermTradePayables can include accrued liabilities.
     # Unqualified IFRS totals can also belong to related-party tables.
@@ -112,7 +123,7 @@ CURRENT = re.compile(r"당(?:기|분기|반기|3분기)|\(당\)")
 PAST = re.compile(r"전(?:기|분기|반기|3분기)|\(전\)")
 CREDIT = re.compile(r"대손충당금|손실충당금|손상차손누계액|기대신용손실")
 EXPENSE = {
-    "종업원급여": "wages", "종업원급여비용": "wages", "급여": "wages",
+    "종업원급여": "wages", "종업원급여비용": "wages", "급여": "wages", "직원급여": "wages",
     "지급수수료": "fee", "수수료비용": "fee", "광고선전비": "ad", "광고비": "ad",
     "외주용역비": "service", "용역비": "service", "무형자산상각비": "amort",
     "감가상각비": "dep", "감가상각비및무형자산상각비": "da",
@@ -231,8 +242,10 @@ def parse_document(doc, basis, per, base):
                     facts["machineDep"].add(abs(number(r[col])) * scale)
                 elif label in ("취득", "당기취득", "취득액"):
                     facts["machineAdd"].add(number(r[col]) * scale)
-        is_sga = bool(re.search(r"판관비|판매비와관리비|판매관리비|판매비및관리비", before + head)) or "접대비" in labels
-        nature = bool(re.search("성격별|비용의성격", before + head)) or any("재고자산의변" in v for v in labels)
+        # The context window can still contain the preceding table's title.
+        headings = re.findall(r"판관비|판매비와관리비|판매관리비|판매비및관리비|성격별|비용의성격", before + head)
+        nature = (bool(headings) and headings[-1] in ("성격별", "비용의성격")) or any("재고자산의변" in v for v in labels)
+        is_sga = not nature and (bool(headings) or "접대비" in labels)
         for i in range(start, len(rows)):
             r = rows[i]
             for pos, text in enumerate(r[:2]):
@@ -254,7 +267,7 @@ def parse_document(doc, basis, per, base):
                 col = 2 if head.index("3개월") < head.index("누적") else 1
             value = number(r[col]) if col < len(r) else None
             if value is not None and (value >= 0 or key == "allow"):
-                dest = sga if is_sga and key in COSTS else facts
+                dest = sga if (is_sga or r[0].endswith(",판관비")) and key in COSTS else facts
                 dest[key].add(abs(value) * scale)
     return unique(facts), unique(sga)
 

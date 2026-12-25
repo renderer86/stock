@@ -32,6 +32,8 @@ CODES = {
     "PL": {
         "Revenue": "sales", "CostOfSales": "cost", "OperatingIncomeLoss": "op",
         "ProfitLoss": "net", "GrossProfit": "gp",
+        "SalariesWages": "wagesSga", "WagesAndSalaries": "wages",
+        "EmployeeBenefitsExpense": "wages",
     },
     "CF": {
         "CashFlowsFromUsedInOperatingActivities": "cfo",
@@ -59,7 +61,7 @@ NAMES = {
         "매출액": "sales", "수익(매출액)": "sales", "영업수익": "sales",
         "총매출액": "gross", "매출에누리등": "allow", "매출에누리": "allow",
         "매출원가": "cost", "영업이익": "op", "영업이익(손실)": "op",
-        "종업원급여": "wages", "급여": "wages", "용역비": "service", "외주용역비": "service",
+        "종업원급여": "wages", "직원급여": "wages", "급여": "wages", "용역비": "service", "외주용역비": "service",
         "지급수수료": "fee", "광고선전비": "ad",
     },
     "CF": {
@@ -78,11 +80,15 @@ NOTE_FLOWS = (FIELDS - BALANCES - {"cost"}) | {k + "Sga" for k in COSTS}
 def account(statement, code, name):
     if statement == "BS" and any(part in code for part in ("Noncurrent", "NonCurrent", "LongTerm")):
         return None
+    label = "".join(name.split())
+    if (statement == "PL" and (label.endswith(",판관비") or "SellingGeneralAndAdministrativeExpense" in code)
+            and NAMES["PL"].get(label.removesuffix(",판관비")) == "wages"):
+        return "wagesSga"
     if code.startswith(("ifrs_", "ifrs-full_", "dart_")):
         field = CODES[statement].get(code.split("_", 1)[1])
         if field:
             return field
-    label = "".join(name.split()).replace(",판관비", "")
+    label = label.replace(",판관비", "")
     if statement == "CF":
         label = label.replace("의취득", "취득").replace("의처분", "처분")
     return NAMES[statement].get(label)
@@ -138,6 +144,7 @@ def collect(table, rows, statement, year, q, universe):
     prior = next((i for i, h in enumerate(headers)
                   if (h == "전기" and q == 4) or (h.startswith("전기") and "누적" in h and q != 4)), None)
     older = next((i for i, h in enumerate(headers) if h == "전전기" and q == 4), None)
+    benefit_totals = set()
     for r in rows:
         if len(r) < 13 or r[9].strip() != "KRW":
             continue
@@ -159,6 +166,16 @@ def collect(table, rows, statement, year, q, universe):
         if value is None:
             continue
         target = meta["rows"][year * 4 + q]
+        if key == "wages":
+            # The same statement may also show the salary component as a
+            # sub-line of the IFRS employee benefits total, in either order.
+            if r[10].strip() in ("ifrs-full_EmployeeBenefitsExpense", "ifrs_EmployeeBenefitsExpense"):
+                if ticker not in benefit_totals:
+                    target.pop("wages", None)
+                    target.pop("single_wages", None)
+                    benefit_totals.add(ticker)
+            elif ticker in benefit_totals:
+                continue
         # Revisions can move a business to discontinued operations. Use the latest
         # like-for-like cumulative comparatives when the prior filing exists.
         if (statement == "PL" and key in {"sales", "op", "cost", "gp", "net", "allow", "gross"}

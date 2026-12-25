@@ -1,6 +1,7 @@
 import unittest
 
 from build_market_history import merge_disclosure, split_quarter
+from crawler_market_history_notes import needs_document, period_base
 from market_history_notes import parse_document, parse_xbrl, validated, XBRL, XBRLDI, BASIS, REPORTED
 from market_history_segments import build_segments, matched_segments, segment_pairs
 
@@ -29,6 +30,36 @@ def instance():
 
 
 class NoteTests(unittest.TestCase):
+    def test_annual_history_and_document_fallback(self):
+        annual = {"ar": 33, "ap": 23, "sales": 125}
+        item = {"annual": {"2018": annual}, "quarters": {}}
+        self.assertEqual(period_base(item, "2018Q4"), annual)
+        self.assertIsNone(period_base(item, "2018Q3"))
+        self.assertTrue(needs_document({"sga": {"wages": 12}}, annual))
+        self.assertFalse(needs_document({"x": {"wages": 55}}, annual))
+
+    def test_salary_component_and_sga_have_different_scope(self):
+        xml = instance().replace("EmployeeBenefitsExpense", "WagesAndSalaries")
+        row, _, sga = parse_xbrl(xml, "00000001", "CFS", "2026Q3")
+        self.assertEqual((row["wages"], sga["wages"]), (99, 12))
+        for tag, expected in [("EmployeeBenefitsExpense", 150), ("WagesAndSalaries", None),
+                              ("EmployeeBenefits", 99)]:
+            extra = f'<{tag} contextRef="ytd" unitRef="won">150</{tag}>'
+            amended = xml.replace("</xbrl>", extra + "</xbrl>")
+            row, _, _ = parse_xbrl(amended, "00000001", "CFS", "2026Q3")
+            self.assertEqual(row.get("wages"), expected)
+
+    def test_note_wages_use_cumulative_column_and_keep_scopes_separate(self):
+        xml = """<SECTION-2><TITLE>3. 연결재무제표 주석</TITLE>
+        <P>판매비와관리비 (단위:천원)</P>
+        <TABLE><TR><TH>구분</TH><TH>당분기</TH><TH>전분기</TH></TR>
+        <TR><TH>3개월</TH><TH>누적</TH></TR><TR><TD>급여</TD><TD>8</TD><TD>24</TD></TR></TABLE>
+        <P>비용의 성격별 분류 (단위:천원)</P>
+        <TABLE><TR><TH>구분</TH><TH>당분기</TH><TH>전분기</TH></TR>
+        <TR><TH>3개월</TH><TH>누적</TH></TR><TR><TD>직원급여</TD><TD>18</TD><TD>60</TD></TR>
+        <TR><TD>복리후생비</TD><TD>7</TD><TD>20</TD></TR></TABLE></SECTION-2>"""
+        self.assertEqual(parse_document(xml, "CFS", "2026Q3", {}), ({"wages": 60000}, {"wages": 24000}))
+
     def test_xbrl_scope_and_dimensions(self):
         xml = instance()
         row, _, sga = parse_xbrl(xml, "00000001", "CFS", "2026Q3")
