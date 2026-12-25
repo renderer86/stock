@@ -8,11 +8,14 @@ on:
       - "index.html"
       - "style.css"
       - "script.js"
+      - "scripts/build_dashboard_views.py"
       - "assets/**"
       - "data/naver_news.json"
       - "data/naver_research.json"
       - "data/market_indices.json"
       - "data/market_heatmap.json"
+      - "data/market_sum.json"
+      - "data/dart_major_holders.json"
       - "data/portfolio.json"
       - "data/financial_n_estimates.json"
       - "data/investment_screens.json"
@@ -69,6 +72,8 @@ jobs:
             --exclude 'data/market_history_notes/' \
             --exclude 'data/market_history_receipts.json' \
             ./ _site/
+          cd _site
+          python3 scripts/build_dashboard_views.py
 
       - name: Upload dashboard artifact
         uses: actions/upload-pages-artifact@v4

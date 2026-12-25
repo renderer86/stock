@@ -7,7 +7,6 @@ on:
     paths:
       - "*.py"
       - "requirements.txt"
-      - ".github/workflows/update-market-data.yml"
   schedule:
     # Monday 08:30 KST: rates only (Sunday is not a U.S. trading session).
     - cron: "30 23 * * 0"
@@ -154,6 +153,9 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+
+      - name: Build dashboard views from the refreshed data
+        run: python scripts/build_dashboard_views.py
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v4

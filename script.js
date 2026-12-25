@@ -1,4 +1,5 @@
 const MARKET_DATA_URL = "./data/market_sum.json";
+const DASHBOARD_URL = "./data/dashboard";
 const VALUATION_METRICS_URL = "./data/valuation_metrics.json";
 const VALUATION_PAGE_SIZE = 100;
 const VALUATION_HISTORY_URL = "./data/valuation_history.json";
@@ -53,6 +54,11 @@ const WATCHLIST_STOCKS = [
 const state = {
   rawStocks: [],
   rawStockByCode: new Map(),
+  valuationLoading: false,
+  valuationError: "",
+  valuationDirty: true,
+  dashboardVersion: null,
+  pendingSearch: "",
   marketDataUpdatedAt: null,
   valuationMetricsPayload: null,
   valuationHistory: {},
@@ -138,15 +144,22 @@ const state = {
   pendingDetailSearch: ""
 };
 
+const numberFormatters = new Map();
+const seoulDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+});
+
 function formatNumber(value, digits = 2) {
   if (value === null || value === undefined || Number.isNaN(value)) {
     return "N/A";
   }
 
-  return Number(value).toLocaleString("ko-KR", {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits
-  });
+  if (!numberFormatters.has(digits)) {
+    numberFormatters.set(digits, new Intl.NumberFormat("ko-KR", {
+      minimumFractionDigits: digits, maximumFractionDigits: digits
+    }));
+  }
+  return numberFormatters.get(digits).format(value);
 }
 
 function formatInteger(value) {
@@ -154,7 +167,7 @@ function formatInteger(value) {
     return "N/A";
   }
 
-  return Math.round(value).toLocaleString("ko-KR");
+  return formatNumber(Math.round(value), 0);
 }
 
 function formatPercent(value, digits = 1) {
@@ -1360,7 +1373,6 @@ function openPortfolioMarketDetail(code) {
   if (state.rawStocks.some((row) => row.code === code)) {
     state.selectedCode = code;
     switchWorkspace("valuation");
-    renderDashboard();
     document.getElementById("selected-stock-workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
@@ -2053,7 +2065,6 @@ function bindMarketMap() {
       if (state.rawStocks.some((stock) => stock.code === symbol)) {
         state.selectedCode = symbol;
         switchWorkspace("valuation");
-        renderDashboard();
         setTimeout(() => {
           document.getElementById("selected-stock-workbench")
             ?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2295,11 +2306,13 @@ async function loadTodayNews() {
     state.todayNewsCrawledAt = payload.crawled_at_utc || null;
     state.featureData.news = payload;
     renderTodayNews();
+    return payload;
   } catch (error) {
     document.getElementById("today-news-content").innerHTML =
       "<div class='today-news-loading'>오늘의 뉴스는 다음 뉴스 수집 후 표시됩니다.</div>";
     document.getElementById("today-news-updated").textContent = "Unavailable";
     console.error(error);
+    return { items: [] };
   }
 }
 
@@ -2358,7 +2371,7 @@ const VALUATION_WARNINGS = new Set([
 ]);
 
 function requiredValuationPeriod(now = new Date(), fiscalMonth = 12, reportingSchedule = null) {
-  const kst = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  const kst = seoulDay.format(now);
   const year = Number(kst.slice(0, 4));
   const today = Date.parse(`${kst}T00:00:00Z`);
   if (reportingSchedule && Object.keys(reportingSchedule).length) {
@@ -2397,11 +2410,17 @@ function requiredValuationPeriod(now = new Date(), fiscalMonth = 12, reportingSc
   return end;
 }
 
-function applyValuationMetrics(stock, payload) {
+function applyValuationMetrics(stock, payload, reportingPeriods) {
   const saved = payload?.metrics?.[stock.code];
   const metrics = saved ? { ...saved, quality_reasons: [...(saved.quality_reasons || [])] }
     : { eligible: false, quality_reasons: ["missing_latest_report"] };
-  const requiredEnd = requiredValuationPeriod(new Date(), metrics.fiscal_month || 12, metrics.reporting_schedule);
+  const fiscalMonth = metrics.fiscal_month || 12;
+  const scheduleKey = fiscalMonth + JSON.stringify(metrics.reporting_schedule || null);
+  let requiredEnd = reportingPeriods?.get(scheduleKey);
+  if (requiredEnd === undefined) {
+    requiredEnd = requiredValuationPeriod(new Date(), fiscalMonth, metrics.reporting_schedule);
+    reportingPeriods?.set(scheduleKey, requiredEnd);
+  }
   if (metrics.period_end && metrics.period_end < requiredEnd) {
     metrics.eligible = false;
     metrics.quality_reasons = [...new Set([...metrics.quality_reasons, "stale_report"])];
@@ -2481,7 +2500,9 @@ function nEstimatePeriodLabel(stock) {
   return `${stock.valuationMetrics?.period_end || "기준기간 미확인"} 실적 기준`;
 }
 
+let coverageStocks;
 function renderValuationCoverage() {
+  if (coverageStocks === state.rawStocks) return;
   const excluded = state.rawStocks.filter((stock) => !stock.valuationEligible);
   const reasons = new Map();
   excluded.forEach((stock) => (stock.valuationBlockers || []).forEach((reason) => {
@@ -2490,6 +2511,7 @@ function renderValuationCoverage() {
   const summary = document.getElementById("valuation-exclusion-summary");
   const content = document.getElementById("valuation-exclusion-details");
   if (!summary || !content) return;
+  coverageStocks = state.rawStocks;
   summary.textContent = `전체 시장에서 재무 입력값 사용 불가 ${excluded.length.toLocaleString("ko-KR")}개 · 사유 보기`;
   const requiredEnd = [state.valuationMetricsPayload?.required_period_end || "", requiredValuationPeriod()].sort().at(-1);
   content.innerHTML = `<p>필요 기준기간: ${escapeHtml(requiredEnd)}. 아래 사유는 중복될 수 있습니다. 종목을 선택하면 개별 사유를 확인할 수 있습니다.</p><p>${[...reasons].map(([key, count]) => `${escapeHtml(VALUATION_REASON_LABELS[key] || key)} ${count.toLocaleString("ko-KR")}개`).join(" · ")}</p>`;
@@ -3100,24 +3122,37 @@ function getFilteredStocks(enrichedStocks = null) {
     .sort((a, b) => compareStocks(a, b, state.sortKey, state.sortDirection));
 }
 
-function prepareValuationStocks() {
+function valuationRow(stock) {
   // Quotes without verified financials still support price and disclosure sorting.
-  state.valuationStocks = state.rawStocks.map(stock => {
-    if (stock.valuationEligible) return enrichStock(stock);
-    const majorHolder = state.dartMajorByCode.get(stock.code);
-    const reporterNames = extractReporterNames(majorHolder);
-    return { ...stock, majorHolder, reporterNames, reporterCount: reporterNames.length };
-  });
+  if (stock.valuationEligible) return enrichStock(stock);
+  const majorHolder = state.dartMajorByCode.get(stock.code);
+  const reporterNames = extractReporterNames(majorHolder);
+  return { ...stock, majorHolder, reporterNames, reporterCount: reporterNames.length };
+}
+
+function prepareValuationStocks() {
+  if (state.valuationLoading) return;
+  state.valuationStocks = state.rawStocks.map(valuationRow);
+  state.valuationDirty = true;
+}
+
+function stockSearchKey(text) {
+  return text.toLowerCase().replace(/\s+/g, "");
+}
+
+function matchesStock(stock, query) {
+  return !query || stockSearchKey(stock.name).includes(query) || stock.code.toLowerCase().includes(query);
 }
 
 function getValuationRows() {
-  const query = state.valuationSearch.trim().toLowerCase();
+  const query = stockSearchKey(state.valuationSearch);
   return state.valuationStocks.filter(stock => {
     if (state.valuationMarket !== "all" && stock.market !== state.valuationMarket) return false;
     if (state.valuationScope === "stocks" && /^(etf|etn)$/i.test(stock.security_type)) return false;
+    if (!matchesStock(stock, query)) return false;
+    if (state.valuationLoading) return true;
     if (state.valuationScope === "eligible" && !passesFinancialChecks(stock)) return false;
     if (state.valuationScope === "screened" && !passesValuationScreen(stock)) return false;
-    if (query && !stock.name.toLowerCase().includes(query) && !stock.code.toLowerCase().includes(query)) return false;
     return matchesValuationComparison(stock);
   }).sort((a, b) => compareStocks(a, b, state.sortKey, state.sortDirection));
 }
@@ -3156,8 +3191,8 @@ function renderWatchlist() {
         <td class="watchlist-cagr-cell"><div class="${metricClass(revenueCagr)}">${formatPercent(revenueCagr, 1)}</div><div class="table-subtext">${revenueCagr == null ? "데이터 부족" : escapeHtml(cagrPeriod)}</div></td>
         <td class="watchlist-interpretation-cell">${escapeHtml(item.interpretation || "—")}</td>
         <td><div>${formatPercent(roic, 1)}</div><div class="table-subtext">${roic == null ? "데이터 부족" : (roicYear ? `${escapeHtml(roicYear)}년` : "연간 기준")}</div></td>
-        <td>${stock?.per == null ? "N/A" : `${formatNumber(stock.per, 2)}배`}</td>
-        <td>${stock?.pbr == null ? "N/A" : `${formatNumber(stock.pbr, 2)}배`}</td>
+        <td>${state.valuationLoading || stock?.per == null ? "N/A" : `${formatNumber(stock.per, 2)}배`}</td>
+        <td>${state.valuationLoading || stock?.pbr == null ? "N/A" : `${formatNumber(stock.pbr, 2)}배`}</td>
       </tr>
     `;
   }).join("");
@@ -3494,7 +3529,6 @@ function bindScreenPendingModal() {
     closeScreenPendingModal({ returnFocus: false });
     state.selectedCode = code;
     switchWorkspace("valuation");
-    renderDashboard();
     window.setTimeout(() => {
       document.getElementById("selected-stock-workbench")
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3605,7 +3639,6 @@ function renderPriorityCandidates(stocks) {
         return;
       }
       state.selectedCode = row.dataset.code;
-      renderDashboard();
       switchWorkspace("valuation");
       setTimeout(() => {
         document.getElementById("selected-stock-workbench")
@@ -3685,7 +3718,6 @@ function renderQualityCandidates(stocks) {
         return;
       }
       state.selectedCode = row.dataset.code;
-      renderDashboard();
       switchWorkspace("valuation");
       setTimeout(() => {
         document.getElementById("selected-stock-workbench")
@@ -3777,8 +3809,13 @@ function renderTable(stocks, roeTenStocks = state.valuationStocks.filter(stock =
   summaryBadge.textContent = state.valuationScope === "screened"
     ? `검증 통과 · ROE ${state.threshold}% 이상 · ROA ${state.minRoa}% 이상${state.exemptFinancialRoa ? " (금융업 예외)" : ""}`
     : `기준 적정가 산출 ${formatInteger(stocks.filter(stock => Number.isFinite(stock.fairPriceBase)).length)}종목`;
-  renderValuationCoverage();
-  priceSummary.textContent = `전체 시장 검증 통과 · ROE 10% 이상 종목 중 기준 적정가가 현재주가보다 낮은 종목: ${belowBaseFairPriceCount.toLocaleString("ko-KR")}개 / ${roeTenStocks.length.toLocaleString("ko-KR")}개 (${formatPercent(belowBaseFairPriceRatio, 1)})`;
+  if (state.valuationLoading) {
+    summaryBadge.textContent = state.valuationError || "재무 지표 계산 중";
+    priceSummary.textContent = "시세를 먼저 표시합니다. 검색과 종목 선택이 가능합니다.";
+  } else {
+    renderValuationCoverage();
+    priceSummary.textContent = `전체 시장 검증 통과 · ROE 10% 이상 종목 중 기준 적정가가 현재주가보다 낮은 종목: ${belowBaseFairPriceCount.toLocaleString("ko-KR")}개 / ${roeTenStocks.length.toLocaleString("ko-KR")}개 (${formatPercent(belowBaseFairPriceRatio, 1)})`;
+  }
 
   document.getElementById("valuation-required-rate").textContent = `연 ${formatPercent(state.discountRate, 1)}`;
   updateSortHeaders();
@@ -3797,7 +3834,7 @@ function renderTable(stocks, roeTenStocks = state.valuationStocks.filter(stock =
   if (!stocks.length) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="20" class="empty-state">조건에 맞는 종목이 없습니다.</td>
+        <td colspan="20" class="empty-state">${state.valuationLoading && !state.rawStocks.length ? "시세를 불러오는 중입니다." : "조건에 맞는 종목이 없습니다."}</td>
       </tr>
     `;
     return;
@@ -3816,9 +3853,10 @@ function renderTable(stocks, roeTenStocks = state.valuationStocks.filter(stock =
           <span class="${getMarketBadgeClass(stock)}">${getMarketLabel(stock)}</span>
           ${stock.is_suspended ? '<span class="status-badge">거래정지</span>' : ""}
         </span>
-        ${valuationTableNote(stock)}
+        ${state.valuationLoading ? "" : valuationTableNote(stock)}
       </td>
       <td title="${priceDate}">${formatPrice(stock.current_price)}</td>
+      ${state.valuationLoading ? `<td class="quote-pending" colspan="17">${state.valuationError ? "시세만 표시" : "재무 지표 준비 중"}</td>` : `
       <td title="자본 ${escapeHtml(stock.valuationMetrics?.period_end || "미확인")}">${formatNumber(stock.pbr, 2)}</td>
       <td title="${escapeHtml(valuationPeriodLabel(stock))}">${formatPercent(stock.roe, 2)}</td>
       ${stock.valuationEligible ? `
@@ -3843,6 +3881,7 @@ function renderTable(stocks, roeTenStocks = state.valuationStocks.filter(stock =
       <td>${formatMarketImpliedN(stock)}<div class="table-subtext">${escapeHtml(marketImpliedNDescription(stock))}</div></td>
       ` : "<td>—</td><td>—</td>"}
       <td>${stock.reporterCount ? `<div class="table-subtext">${stock.reporterCount}명</div><div class="table-subtext">${escapeHtml(summarizeReporterNames(stock.reporterNames))}</div>` : stock.majorHolder ? "공시 없음" : "미확인"}</td>
+      `}
     </tr>
   `).join("");
 
@@ -3850,10 +3889,7 @@ function renderTable(stocks, roeTenStocks = state.valuationStocks.filter(stock =
     row.addEventListener("click", () => {
       state.selectedCode = row.dataset.code;
       renderDashboard();
-      setTimeout(() => {
-        document.getElementById("selected-stock-workbench")
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 80);
+      document.getElementById("selected-stock-workbench")?.scrollIntoView({ block: "start" });
     });
   });
 }
@@ -4610,7 +4646,10 @@ function refreshComparison(stock) {
   renderPositionRiskPanel(selected);
   const panel = document.getElementById("market-expectations-panel");
   if (panel?.dataset.discountRate !== String(selected.scenarios.base.params.discountRate)) {
-    renderMarketExpectations(selected);
+    const raw = state.rawStockByCode.get(selected.code);
+    if (!state.dashboardVersion || raw?.detailsLoaded) {
+      renderMarketExpectations(raw ? { ...selected, valuationMetrics: raw.valuationMetrics } : selected);
+    }
   }
 }
 
@@ -4660,13 +4699,16 @@ function renderOverviewFields(stock) {
   });
 }
 
-function renderValuationOverview(stock) {
+function renderQuoteHeader(stock) {
   document.getElementById("selected-workbench-name").textContent = stock?.name || "선택 종목";
   document.getElementById("selected-workbench-code").textContent = stock
     ? `${stock.code} · ${getMarketLabel(stock)}` : "가치평가 테이블에서 종목을 선택하세요";
   document.getElementById("selected-quote-time").textContent = stock ? `현재가 · ${valuationPriceDate()}` : "현재가";
   document.getElementById("selected-quote-price").textContent = stock ? formatPrice(stock.current_price) : "—";
+}
 
+function renderValuationOverview(stock) {
+  renderQuoteHeader(stock);
   const mode = document.getElementById("valuation-overview-mode");
   const prices = document.getElementById("valuation-overview-prices");
   const inputs = document.getElementById("valuation-overview-inputs");
@@ -5002,32 +5044,98 @@ function renderPositionRiskPanel(stock) {
   });
 }
 
-function renderDashboard() {
-  const rows = getValuationRows();
-  const stocks = getFilteredStocks(state.valuationStocks);
-  let selectedRawStock = state.rawStockByCode.get(state.selectedCode) || null;
-
-  if (!state.selectedCode || !selectedRawStock) {
-    state.selectedCode = rows[0]?.code ?? null;
-    selectedRawStock = state.rawStockByCode.get(state.selectedCode) || null;
+let screenRequest;
+async function renderScreens() {
+  if (state.valuationLoading) return;
+  if (!state.investmentScreensPayload) {
+    screenRequest ??= dashboardJson(INVESTMENT_SCREENS_URL);
+    try {
+      state.investmentScreensPayload = await screenRequest;
+      state.investmentScreenByCode = buildInvestmentScreenMap(state.investmentScreensPayload);
+    } catch {
+      screenRequest = null;
+      for (const id of ["priority-candidates-body", "quality-candidates-body"]) {
+        document.getElementById(id).innerHTML = '<tr><td colspan="12">자료를 불러오지 못했습니다. 탭을 다시 열어 주세요.</td></tr>';
+      }
+      return;
+    }
   }
-
-  const selectedStock = state.valuationStocks.find((stock) => stock.valuationEligible && stock.code === state.selectedCode)
-    || (selectedRawStock ? enrichStock(selectedRawStock) : null);
-
-  renderWatchlist();
+  if (state.activeWorkspace !== "screens") return;
+  const stocks = getFilteredStocks(state.valuationStocks);
   renderPriorityCandidates(stocks);
   renderQualityCandidates(stocks);
-  renderTable(rows);
+}
+
+const detailRequests = new Map();
+let selectionRevision = 0;
+
+async function renderStockFinancials(stock, revision) {
+  const ticker = stock.valuationMetrics?.financial_ticker || stock.code;
+  const shard = ticker.slice(-3, -1);
+  if (state.dashboardVersion && !stock.detailsLoaded) {
+    const panels = ["market-expectations-panel", "selected-stock-summary"].map(id => document.getElementById(id));
+    for (const panel of panels) panel.textContent = "재무 이력을 불러오는 중입니다.";
+    if (!detailRequests.has(shard)) {
+      detailRequests.set(shard, viewJson(state.dashboardVersion, shard));
+    }
+    try {
+      const data = await detailRequests.get(shard);
+      if (revision !== selectionRevision) return;
+      Object.assign(state.valuationHistory, data.companies);
+      for (const [code, screen] of Object.entries(data.results)) state.investmentScreenByCode.set(code, screen);
+      for (const [code, metrics] of Object.entries(data.metrics)) {
+        const raw = state.rawStockByCode.get(code);
+        if (!raw) continue;
+        // Keep browser-side checks for expired reporting periods.
+        raw.valuationMetrics = { ...metrics, ...raw.valuationMetrics, financials: metrics.financials };
+        raw.detailsLoaded = true;
+      }
+      stock = enrichStock(state.rawStockByCode.get(stock.code));
+    } catch {
+      detailRequests.delete(shard);
+      if (revision !== selectionRevision) return;
+      for (const panel of panels) panel.textContent = "재무 이력을 불러오지 못했습니다. 페이지를 새로고침해 주세요.";
+      return;
+    }
+  }
+  renderMarketExpectations(comparisonStock(stock) || stock);
+  renderSelectedSummary(stock);
+}
+
+function renderDashboard() {
+  if (state.activeWorkspace === "priority") return renderWatchlist();
+  if (state.activeWorkspace === "screens") return renderScreens();
+  if (state.activeWorkspace !== "valuation" || !state.rawStocks.length) return;
+  if (state.valuationDirty) {
+    const rows = getValuationRows();
+    if (!state.rawStockByCode.has(state.selectedCode)) {
+      state.selectedCode = rows[0]?.code || state.rawStocks[0].code;
+    }
+    renderTable(rows);
+    state.valuationDirty = false;
+  } else {
+    for (const row of document.querySelectorAll("#roe-table-body tr[data-code]")) {
+      row.classList.toggle("is-selected", row.dataset.code === state.selectedCode);
+    }
+  }
+  const selectedRawStock = state.rawStockByCode.get(state.selectedCode);
+  const revision = ++selectionRevision;
+  const workbench = document.getElementById("selected-stock-workbench");
+  workbench.classList.toggle("waiting-for-valuation", state.valuationLoading);
+  if (state.valuationLoading) {
+    renderQuoteHeader(selectedRawStock);
+    return;
+  }
+  const selectedStock = selectedRawStock ? enrichStock(selectedRawStock) : null;
+  loadWorkspaceData("valuation");
   renderValuationOverview(selectedStock);
   const detail = comparisonStock(selectedStock) || selectedStock;
   renderBrokerReports();
-  renderMarketExpectations(detail);
   renderMarketHistory(detail);
-  renderSelectedSummary(selectedStock);
   renderDurationPanel(detail);
   renderFairValuePanel(detail);
   renderPositionRiskPanel(detail);
+  if (selectedStock) renderStockFinancials(selectedStock, revision);
 }
 
 function syncControlLabels() {
@@ -5061,15 +5169,19 @@ function bindControls() {
     });
   }
 
+  let searchFrame;
   for (const [id, key] of [
     ["valuation-market", "valuationMarket"], ["valuation-scope", "valuationScope"],
     ["valuation-condition", "valuationCondition"], ["valuation-search", "valuationSearch"]
   ]) {
     const control = document.getElementById(id);
-    control.value = state[key];
+    if (key === "valuationSearch") state[key] = control.value;
+    else control.value = state[key];
     control.addEventListener(control.type === "search" ? "input" : "change", () => {
       state[key] = control.value;
-      refreshValuationTable();
+      cancelAnimationFrame(searchFrame);
+      if (key === "valuationSearch") searchFrame = requestAnimationFrame(() => refreshValuationTable());
+      else refreshValuationTable();
     });
   }
   document.getElementById("valuation-prev").addEventListener("click", () => refreshValuationTable(state.valuationPage - 1));
@@ -5170,96 +5282,124 @@ function buildInvestmentScreenMap(payload) {
   return map;
 }
 
-async function loadStocks() {
+async function dashboardJson(url, cache = "no-cache") {
+  const response = await fetch(url, { cache });
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+  return response.json();
+}
+
+function viewJson(version, name) {
+  return dashboardJson(`${DASHBOARD_URL}/${version}/${name}.json`, "force-cache");
+}
+
+async function loadQuotes() {
   try {
-    const marketPromise = fetch(`${MARKET_DATA_URL}?v=${Date.now()}`, { cache: "no-store" }).then((response) => {
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} for market data`);
-      }
-      return response.json();
+    const { version, columns, rows, crawled_at_utc } = await dashboardJson(`${DASHBOARD_URL}/quotes.json`);
+    if (!version || !rows?.length || !columns?.length) throw new Error("Missing quote index");
+    const stocks = rows.map(row => {
+      const stock = {};
+      columns.forEach((key, i) => { stock[key] = row[i]; });
+      return stock;
     });
+    return { stocks, version, crawled_at_utc };
+  } catch {
+    // A local checkout or an older deployment may only have the raw sources.
+    return dashboardJson(MARKET_DATA_URL);
+  }
+}
 
-    const valuationPromise = fetch(`${VALUATION_METRICS_URL}?v=${Date.now()}`, { cache: "no-store" })
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status} for valuation metrics`);
-        return response.json();
-      })
-      .catch(() => null);
+async function loadValuationInputs(version) {
+  if (version) {
+    try {
+      const data = await viewJson(version, "valuation");
+      if (!data?.valuation?.metrics) throw new Error("Missing valuation inputs");
+      state.dashboardVersion = version;
+      for (const [code, [start_year, end_year, roic_pct, revenue_pct]] of Object.entries(data.watch)) {
+        state.investmentScreenByCode.set(code, { long_term_financials: {
+          period: { start_year, end_year }, latest: { roic_pct }, cagr: { revenue_pct }
+        } });
+      }
+      return data;
+    } catch (error) {
+      state.dashboardVersion = null;
+      console.warn("Using original valuation files", error);
+    }
+  }
+  const [valuation, financialN, holders, history, screens] = await Promise.all([
+    dashboardJson(VALUATION_METRICS_URL),
+    dashboardJson(FINANCIAL_N_URL).catch(() => ({})),
+    dashboardJson(DART_MAJOR_URL).catch(() => ({})),
+    dashboardJson(VALUATION_HISTORY_URL).catch(() => ({})),
+    dashboardJson(INVESTMENT_SCREENS_URL).catch(() => ({}))
+  ]);
+  state.valuationHistory = history.companies || {};
+  state.investmentScreenByCode = buildInvestmentScreenMap(screens);
+  state.investmentScreensPayload = screens;
+  return { valuation, financialN, holders };
+}
 
-    const historyPromise = fetch(`${VALUATION_HISTORY_URL}?v=${Date.now()}`, { cache: "no-store" })
-      .then(response => response.ok ? response.json() : null)
-      .catch(() => null);
-
-    const dartPromise = fetch(DART_MAJOR_URL)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status} for DART major holders`);
-        }
-        return response.json();
-      })
-      .catch(() => ({ stocks: [] }));
-
-    const financialNPromise = fetch(`${FINANCIAL_N_URL}?v=${Date.now()}`, {
-      cache: "no-store"
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status} for financial N`);
-        }
-        return response.json();
-      })
-      .catch(() => ({ estimates: {} }));
-
-    const investmentScreensPromise = fetch(`${INVESTMENT_SCREENS_URL}?v=${Date.now()}`, {
-      cache: "no-store"
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status} for investment screens`);
-        }
-        return response.json();
-      })
-      .catch(() => ({ results: {} }));
-
-    const [
-      marketPayload,
-      dartPayload,
-      financialNPayload,
-      investmentScreensPayload,
-      valuationPayload,
-      historyPayload
-    ] = await Promise.all([
-      marketPromise,
-      dartPromise,
-      financialNPromise,
-      investmentScreensPromise,
-      valuationPromise,
-      historyPromise
-    ]);
-
-    state.valuationMetricsPayload = valuationPayload;
-    state.valuationHistory = historyPayload?.companies || {};
-    state.rawStocks = (marketPayload.stocks || []).map((stock) => applyValuationMetrics(stock, valuationPayload));
-    state.rawStockByCode = new Map(
-      state.rawStocks.map((stock) => [stock.code, stock])
-    );
-    state.marketDataUpdatedAt = marketPayload.crawled_at_utc || null;
-    state.dartMajorByCode = buildDartMajorMap(dartPayload);
-    state.financialNByCode = buildFinancialNMap(financialNPayload);
-    state.financialNPeriod = financialNPayload.source_panel?.period || null;
-    state.investmentScreenByCode = buildInvestmentScreenMap(investmentScreensPayload);
-    state.investmentScreensPayload = investmentScreensPayload;
-    prepareValuationStocks();
-    updateLastUpdated(marketPayload.crawled_at_utc);
-    bindControls();
-    bindPrioritySortHeaders();
-    bindTableSortHeaders();
+async function loadStocks() {
+  state.valuationLoading = true;
+  bindControls();
+  bindPrioritySortHeaders();
+  bindTableSortHeaders();
+  try {
+    const market = await loadQuotes();
+    const inputs = loadValuationInputs(market.version);
+    state.marketDataUpdatedAt = market.crawled_at_utc || null;
+    updateLastUpdated(state.marketDataUpdatedAt);
+    state.rawStocks = market.stocks;
+    state.rawStockByCode = new Map(market.stocks.map(stock => [stock.code, stock]));
+    state.valuationStocks = market.stocks;
+    state.valuationDirty = true;
+    updateStockSuggestions();
     renderDashboard();
-    document.getElementById("stock-search-options").innerHTML = state.rawStocks.map((stock) =>
-      `<option value="${escapeHtml(stock.code)}">${escapeHtml(stock.name)}</option>`
-    ).join("");
+    if (state.pendingSearch) openStockSearch(state.pendingSearch);
+
+    const { valuation, financialN, holders } = await inputs;
+    state.valuationMetricsPayload = valuation;
+    state.dartMajorByCode = buildDartMajorMap(holders);
+    state.financialNByCode = buildFinancialNMap(financialN);
+    state.financialNPeriod = financialN.source_panel?.period || null;
+
+    // Keep the quote list searchable between batches. Publish only complete rows.
+    const periods = new Map();
+    const stocks = [], rows = [];
+    const adjustments = [state.discountRate, state.durationOffset, state.roeAdjustment];
+    let sliceStart = Date.now();
+    for (const quote of market.stocks) {
+      const stock = applyValuationMetrics(quote, valuation, periods);
+      stocks.push(stock);
+      rows.push(valuationRow(stock));
+      if (rows.length % 64 === 0 && Date.now() - sliceStart >= 12) {
+        await new Promise(resolve => setTimeout(resolve, 0));
+        sliceStart = Date.now();
+      }
+    }
+    state.rawStocks = stocks;
+    state.rawStockByCode = new Map(stocks.map(stock => [stock.code, stock]));
+    state.valuationStocks = rows;
+    state.valuationLoading = false;
+    if (adjustments[0] !== state.discountRate || adjustments[1] !== state.durationOffset || adjustments[2] !== state.roeAdjustment) {
+      prepareValuationStocks();
+    }
+    state.valuationDirty = true;
+    renderDashboard();
   } catch (error) {
-    renderError("데이터를 불러오지 못했습니다. 최신 JSON을 다시 생성한 뒤 서버에서 페이지를 열어주세요.");
+    if (state.rawStocks.length) {
+      state.valuationError = "재무 자료를 불러오지 못했습니다. 새로고침해 주세요.";
+      document.getElementById("valuation-exclusion-summary").textContent = state.valuationError;
+      document.querySelector(".workbench-loading").textContent = state.valuationError;
+      state.valuationDirty = true;
+      renderError(state.valuationError);
+      renderDashboard();
+    } else {
+      state.valuationError = "시세를 불러오지 못했습니다. 페이지를 새로고침해 주세요.";
+      document.getElementById("stock-search-status").textContent = state.valuationError;
+      document.getElementById("roe-count-badge").textContent = "시세 없음";
+      document.getElementById("table-summary-badge").textContent = state.valuationError;
+      renderError(state.valuationError);
+    }
     console.error(error);
   }
 }
@@ -5353,7 +5493,9 @@ async function loadWorkspaceData(name, force = false) {
   state.loadingWorkspaces.add(name);
   setWorkspaceLoading(name, true);
   try {
-    if (name === "valuation") {
+    if (name === "market" || name === "portfolio") {
+      if (!state.marketMapData) await loadMarketMap();
+    } else if (name === "valuation") {
       state.featureData.research = await fetchOptionalJson(NAVER_RESEARCH_URL);
       renderBrokerReports();
       if (!state.featureData.research.reports) return;
@@ -5399,7 +5541,7 @@ async function loadWorkspaceData(name, force = false) {
       renderUsWorkspace();
     } else if (name === "intelligence") {
       const [news, briefing, sec, finnhub] = await Promise.all([
-        fetchOptionalJson(NAVER_NEWS_URL, { items: [] }),
+        loadTodayNews(),
         fetchOptionalJson(AI_BRIEFING_URL, {}),
         fetchOptionalJson(SEC_FILINGS_URL, { filings: {}, category_counts: {} }),
         fetchOptionalJson(FINNHUB_URL, { stocks: {} })
@@ -5442,13 +5584,17 @@ function switchWorkspace(name, updateHash = true) {
   if (updateHash) {
     history.replaceState(null, "", `#${name}`);
   }
-  loadWorkspaceData(name);
+  if (name !== "valuation") loadWorkspaceData(name);
+  if (state.rawStocks.length) renderDashboard();
   if (name === "market") {
     requestAnimationFrame(renderMarketMap);
   }
   if (updateHash) {
-    // Keep the small header and navigation visible when switching workspaces.
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (name === "valuation" && window.matchMedia("(max-width: 640px)").matches) {
+      target.scrollIntoView({ block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
     document.querySelector(`.workspace-tabs [data-workspace="${name}"]`)
       ?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
   }
@@ -6252,8 +6398,72 @@ function renderDataWorkspace() {
   }).join("") : emptyFeature("데이터 manifest가 아직 없습니다.");
 }
 
+function updateStockSuggestions() {
+  const query = stockSearchKey(document.getElementById("stock-search-input").value || "");
+  const suggestions = [];
+  if (query) {
+    for (const stock of state.rawStocks) {
+      if (matchesStock(stock, query)) suggestions.push(stock);
+      if (suggestions.length === 12) break;
+    }
+  }
+  document.getElementById("stock-search-options").innerHTML = suggestions.map(stock =>
+    `<option value="${escapeHtml(stock.code)}">${escapeHtml(stock.name)}</option>`
+  ).join("");
+}
+
+function openStockSearch(value) {
+  const query = stockSearchKey(value);
+  const status = document.getElementById("stock-search-status");
+  state.pendingSearch = "";
+  if (!query) {
+    status.textContent = "종목명 또는 코드를 입력하세요.";
+    return;
+  }
+  if (!state.rawStocks.length) {
+    if (state.valuationError) {
+      status.textContent = state.valuationError;
+      return;
+    }
+    state.pendingSearch = value;
+    status.textContent = "시세가 도착하면 바로 검색합니다.";
+    return;
+  }
+  const exact = state.rawStockByCode.get(query.toUpperCase())
+    || state.rawStocks.find(stock => stockSearchKey(stock.name) === query);
+  const matches = exact ? [exact] : state.rawStocks.filter(stock => matchesStock(stock, query));
+  if (!matches.length) {
+    status.textContent = "일치하는 국내 종목이 없습니다.";
+    return;
+  }
+  if (matches.length === 1) {
+    state.selectedCode = matches[0].code;
+    status.textContent = `${matches[0].name} 상세 가치평가를 열었습니다.`;
+  } else {
+    status.textContent = `${matches.length}개 종목이 검색됩니다.`;
+    for (const [id, key] of [["market", "valuationMarket"], ["scope", "valuationScope"], ["condition", "valuationCondition"]]) {
+      document.getElementById("valuation-" + id).value = state[key] = "all";
+    }
+    document.getElementById("valuation-search").value = state.valuationSearch = value;
+    state.valuationPage = 0;
+    state.valuationDirty = true;
+  }
+  switchWorkspace("valuation", false);
+  history.replaceState(null, "", "#valuation");
+  if (matches.length > 1) document.querySelector("#valuation-panel .table-wrap").scrollTop = 0;
+  const anchor = document.getElementById(matches.length === 1 ? "selected-stock-workbench" : "valuation-panel");
+  anchor.setAttribute("tabindex", "-1");
+  anchor.focus({ preventScroll: true });
+  anchor.scrollIntoView({ block: "start" });
+}
+
 function bindFeatureControls() {
   bindStockWorkbench();
+  document.getElementById("valuation-filter-toggle").addEventListener("click", event => {
+    const open = document.getElementById("valuation-panel").classList.toggle("filters-open");
+    event.currentTarget.setAttribute("aria-expanded", String(open));
+    event.currentTarget.textContent = open ? "접기" : "필터·기준";
+  });
   document.querySelectorAll("[data-workspace]").forEach((button) => {
     button.addEventListener("click", () => switchWorkspace(button.dataset.workspace));
   });
@@ -6267,39 +6477,15 @@ function bindFeatureControls() {
     });
   });
 
-  document.getElementById("stock-search-form")?.addEventListener("submit", (event) => {
+  const stockInput = document.getElementById("stock-search-input");
+  stockInput?.addEventListener("input", () => {
+    state.pendingSearch = "";
+    document.getElementById("stock-search-status").textContent = "";
+    updateStockSuggestions();
+  });
+  document.getElementById("stock-search-form")?.addEventListener("submit", event => {
     event.preventDefault();
-    const query = document.getElementById("stock-search-input").value.trim().toLowerCase();
-    const status = document.getElementById("stock-search-status");
-    if (!query) {
-      status.textContent = "종목명 또는 코드를 입력하세요.";
-      return;
-    }
-    if (!state.rawStocks.length) {
-      status.textContent = "종목 데이터를 준비 중입니다. 잠시 후 다시 검색하세요.";
-      return;
-    }
-    const exact = state.rawStocks.find((stock) =>
-      stock.code.toLowerCase() === query || stock.name.toLowerCase() === query
-    );
-    const matches = exact ? [exact] : state.rawStocks.filter((stock) =>
-      stock.code.toLowerCase().includes(query) || stock.name.toLowerCase().includes(query)
-    );
-    if (matches.length !== 1) {
-      status.textContent = matches.length
-        ? `${matches.length}개 종목이 검색됩니다. 종목명 전체 또는 코드를 입력하세요.`
-        : "일치하는 국내 종목이 없습니다.";
-      return;
-    }
-    state.selectedCode = matches[0].code;
-    status.textContent = `${matches[0].name} 상세 가치평가를 열었습니다.`;
-    renderDashboard();
-    switchWorkspace("valuation", false);
-    history.replaceState(null, "", "#valuation");
-    const workbench = document.getElementById("selected-stock-workbench");
-    workbench.setAttribute("tabindex", "-1");
-    workbench.focus({ preventScroll: true });
-    workbench.scrollIntoView({ behavior: "smooth", block: "start" });
+    openStockSearch(stockInput.value);
   });
 
   const bindings = [
@@ -6348,7 +6534,6 @@ function bindFeatureControls() {
       if (state.rawStocks.some((row) => row.code === code)) {
         state.selectedCode = code;
         switchWorkspace("valuation");
-        renderDashboard();
         document.getElementById("selected-stock-workbench")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
@@ -6382,22 +6567,23 @@ function initResponsiveTables() {
     return;
   }
 
-  let syncFrame = null;
-  const syncAll = () => {
-    syncFrame = null;
-    root.querySelectorAll(".table-wrap table").forEach(syncResponsiveTableLabels);
-  };
-  const scheduleSync = () => {
-    if (syncFrame === null) {
-      syncFrame = requestAnimationFrame(syncAll);
+  root.querySelectorAll(".table-wrap table").forEach(syncResponsiveTableLabels);
+  // A stock detail or a ticker update must not relabel every cell on the site.
+  new MutationObserver(changes => {
+    const changed = new Set();
+    for (const change of changes) {
+      const table = change.target.closest?.(".table-wrap table");
+      if (table) {
+        changed.add(table);
+        continue;
+      }
+      for (const node of change.addedNodes) {
+        if (node.matches?.(".table-wrap table")) changed.add(node);
+        node.querySelectorAll?.(".table-wrap table").forEach(t => changed.add(t));
+      }
     }
-  };
-
-  syncAll();
-  new MutationObserver(scheduleSync).observe(root, {
-    childList: true,
-    subtree: true
-  });
+    changed.forEach(syncResponsiveTableLabels);
+  }).observe(root, { childList: true, subtree: true });
 }
 
 function bindSiteModes() {
@@ -6438,14 +6624,12 @@ function bindSiteModes() {
     switchWorkspace(route || "priority", false);
     if (!analysisStarted) {
       analysisStarted = true;
+      loadStocks();
       loadTreasuryTicker();
       loadEtfBrandTickers();
       loadMarketOverview();
-      loadTodayNews();
-      loadMarketMap();
       loadPortfolio();
       renderWatchlist();
-      loadStocks();
     }
   }
 

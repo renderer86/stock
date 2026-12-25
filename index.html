@@ -6,8 +6,10 @@
   <title>최재혁 방식 가치평가</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261225-formula">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css?v=20261225-fast">
+  <script defer src="assets/market-history.js?v=20261220-ccc-label"></script>
+  <script defer src="script.js?v=20261225-fast"></script>
 </head>
 <body>
   <a class="skip-link" href="#dashboard-main">본문으로 이동</a>
@@ -227,7 +229,7 @@
           </div>
           <div class="section-side">
             <button class="table-detail-toggle" type="button" data-detail-panel="valuation-panel" aria-controls="valuation-table" aria-expanded="false">상세 지표 보기</button>
-            <span class="stat-pill" id="roe-count-badge">Loading</span>
+            <span class="stat-pill" id="roe-count-badge" aria-live="polite">시세 준비 중</span>
             <span class="stat-pill subtle" id="table-summary-badge">전체 종목 불러오는 중</span>
           </div>
         </div>
@@ -240,7 +242,7 @@
         <p class="section-description">현재가·시가총액·상장주식수는 네이버 전 종목 시세로 매일 갱신합니다. 적자·중단영업이익·최근 자본잠식 이력은 유의 사항으로 표시합니다. 최신 DART 실적이나 유효한 자본 자료가 없으면 사유를 표시합니다. ETF·ETN 등 기업 재무평가 대상이 아닌 상품도 목록에는 포함됩니다. ROE·ROA 기준은 아래 필터 및 기본 가정에서 조정할 수 있습니다.</p>
         </details>
         <details class="screen-method"><summary id="valuation-exclusion-summary">제외 사유 확인 중</summary><div class="section-description" id="valuation-exclusion-details"></div></details>
-        <div class="valuation-comparison-tools">
+        <div class="valuation-comparison-tools" id="valuation-tools">
           <label>시장
             <select id="valuation-market">
               <option value="all">코스피 + 코스닥</option>
@@ -264,9 +266,10 @@
               <option value="conservative">보수 수익률도 요구수익률 이상</option>
             </select>
           </label>
-          <label>검색
+          <label class="valuation-search-label">검색
             <input type="search" id="valuation-search" placeholder="종목명 또는 코드" autocomplete="off">
           </label>
+          <button type="button" id="valuation-filter-toggle" class="table-detail-toggle" aria-expanded="false" aria-controls="valuation-tools valuation-price-summary">필터·기준</button>
           <span>표는 자동 추정 기준입니다. 필요 N은 예상 ROE로 <b id="valuation-required-rate">연 10%</b>를 얻는 데 필요한 기간입니다. 종목을 선택해 다른 가정과 비교하세요.</span>
         </div>
         <nav id="valuation-pager" aria-label="가치평가 목록 페이지" hidden>
@@ -301,7 +304,7 @@
                 <th data-sort-key="reporterCount">5% 공시자</th>
               </tr>
             </thead>
-            <tbody id="roe-table-body"></tbody>
+            <tbody id="roe-table-body"><tr><td class="empty-state" colspan="20">시세를 불러오는 중입니다.</td></tr></tbody>
           </table>
         </div>
       </section>
@@ -318,6 +321,7 @@
           </div>
         </header>
 
+        <p class="workbench-loading" role="status">재무 지표를 계산하고 있습니다.</p>
         <section id="broker-reports" class="broker-reports" aria-labelledby="broker-reports-title" hidden>
           <div class="broker-reports-head">
             <h3 id="broker-reports-title">증권사 리포트</h3>
@@ -1038,7 +1042,5 @@
     </button>
   </aside>
 
-  <script src="assets/market-history.js?v=20261220-ccc-label"></script>
-  <script src="script.js?v=20261225-formula"></script>
 </body>
 </html>
