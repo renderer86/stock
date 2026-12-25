@@ -1,6 +1,6 @@
 {
   "source": "NAVER Search API / news",
-  "crawled_at_utc": "2026-12-25T13:49:36.219961+00:00",
+  "crawled_at_utc": "2026-12-25T15:09:14.433763+00:00",
   "category_labels": {
     "semiconductor": "반도체",
     "it": "IT",
@@ -56,20 +56,627 @@
     }
   ],
   "raw_counts": {
-    "semiconductor": 40,
-    "it": 40,
-    "us": 40,
-    "kospi": 40,
-    "kosdaq": 40,
-    "korea_rates": 40,
-    "korea_flow": 40,
-    "us_rates": 40,
-    "battery": 40,
-    "bio": 40
+    "semiconductor": 50,
+    "it": 50,
+    "us": 50,
+    "kospi": 50,
+    "kosdaq": 50,
+    "korea_rates": 50,
+    "korea_flow": 50,
+    "us_rates": 50,
+    "battery": 50,
+    "bio": 50
   },
-  "count": 351,
-  "thumbnail_count": 52,
+  "count": 432,
+  "thumbnail_count": 57,
   "items": [
+    {
+      "title": "엔비디아 올해 700억달러 투자…내년엔 속도 조절 전망",
+      "description": "광통신 기업 루멘텀과 코히런트에 각각 20억달러를 투자하겠다고 밝혔고, 네트워크 반도체 업체 마벨에도... 구글 등 대형 기술기업의 자체 개발 칩과 AMD의 맞춤형 반도체가 대안으로 부상하는 상황에서 고객사들이...",
+      "link": "http://www.kjdaily.com/article.php?aid=1798211116696361276",
+      "naver_link": "http://www.kjdaily.com/article.php?aid=1798211116696361276",
+      "published_at": "Sat, 26 Dec 2026 00:08:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "시 쓰고 음악 만들고 결혼식까지…인간 감독 벗어나는 AI",
+      "description": "이들은 사람이 아니라 반도체 칩의 성능을 최적화하라는 임무를 받은 수십 개의 AI 에이전트였다. 이들을 움직인 것은 외부에 공개되지 않은 내부 실험 모델 ‘EIM1’이었다. 리더 역할을 맡은 에이전트는 칩이 여전히...",
+      "link": "https://www.joongang.co.kr/article/25490869",
+      "naver_link": "https://n.news.naver.com/mnews/article/353/0000057727?sid=105",
+      "published_at": "Sat, 26 Dec 2026 00:03:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ],
+      "thumbnail_url": "https://imgnews.pstatic.net/image/353/2026/12/26/0000057727_001_20261226000313356.jpg?type=w800"
+    },
+    {
+      "title": "[통신리뷰] LG유플러스, 차량용 AI 에이전트 '익시 드라이빙' 출시(12월4...",
+      "description": "◇KT인베스트먼트, 역대 최대 펀드 결성…반도체·디스플레이·AI 투자 KT그룹의 인공지능(AI) 전문 벤처캐피탈(VC)인 KT인베스트먼트가 설립 이후 최대 규모의 펀드를 결성하고 AI 시대 핵심 산업인 반도체...",
+      "link": "https://www.theguru.co.kr/news/article.html?no=111545",
+      "naver_link": "https://www.theguru.co.kr/news/article.html?no=111545",
+      "published_at": "Sat, 26 Dec 2026 00:02:00 +0900",
+      "categories": [
+        "semiconductor",
+        "kosdaq"
+      ],
+      "queries": [
+        "반도체",
+        "코스닥"
+      ],
+      "thumbnail_url": "https://www.theguru.co.kr/data/photos/20261252/art_17981173445274_7c83d1.jpg"
+    },
+    {
+      "title": "코스피 내년 전망은? 국내 증권사 '최고 9000' vs 월가 '7000선'",
+      "description": "기업 이익 전망치 상향 속도가 둔화하고 메모리 반도체 호황의 지속성에 대한 시장의 의구심이 커졌다는 판단에서다. 결국 내년 국내 증시의 반등 폭은 미국 연방준비제도(Fed·연준)의 금리 인상 기조 종료...",
+      "link": "https://www.theguru.co.kr/news/article.html?no=111455",
+      "naver_link": "https://www.theguru.co.kr/news/article.html?no=111455",
+      "published_at": "Sat, 26 Dec 2026 00:02:00 +0900",
+      "categories": [
+        "semiconductor",
+        "kospi"
+      ],
+      "queries": [
+        "반도체",
+        "코스피"
+      ],
+      "thumbnail_url": "https://www.theguru.co.kr/data/photos/20261252/art_17980022090464_be26f3.jpg"
+    },
+    {
+      "title": "[주간사모펀드] '10조 굴리는' IMM도 전주행…토종 PEF 지방 거점 확대",
+      "description": "AI 인프라와 반도체, 방산, 조선 등 주요 투자 분야를 주제로 연간 4차례 정기 세미나를 열고 기관투자자들과 산업별 투자 전략을 논의한다. 지역 내 투자기업과의 연계 가능성도 있다. IMM의 포트폴리오 기업인...",
+      "link": "https://news.tf.co.kr/read/economy/2405439.htm",
+      "naver_link": "https://n.news.naver.com/mnews/article/629/0000565394?sid=101",
+      "published_at": "Sat, 26 Dec 2026 00:01:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ],
+      "thumbnail_url": "https://imgnews.pstatic.net/image/629/2026/12/26/202699341798094271_20261226000118429.jpg?type=w800"
+    },
+    {
+      "title": "저무는 갈등의 해…'한미 상생의 빛'을 기다리며 [TF사진관]",
+      "description": "반도체와 인공지능(AI), 조선, 에너지 등 미래 산업에서 양국이 함께 성장할 수 있는 기회는 여전히 열려 있다. 세계 경제 역시 기술 혁신과 새로운 산업의 성장을 통해 회복 가능성을 보여주고 있다. 서로의 이해를...",
+      "link": "https://news.tf.co.kr/read/photomovie/2405665.htm",
+      "naver_link": "https://n.news.naver.com/mnews/article/629/0000565393?sid=102",
+      "published_at": "Sat, 26 Dec 2026 00:01:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ],
+      "thumbnail_url": "https://imgnews.pstatic.net/image/629/2026/12/26/20264753179820876500_20261226000116293.jpg?type=w800"
+    },
+    {
+      "title": "\"금리·AI·양자 삼중고… 내년 비트코인 향방, 결국 금리가 쥔다\"",
+      "description": "인공지능(AI) 대형 기업공개(IPO)와 반도체주가 시장 자금을 흡수하고, 비트코인이 위험자산 하락장에는 동반 매도되면서도 반등장에서는 소외된 점도 부담이었다. 6만달러 깬 '양자 공포'… 합의 실패 땐 포크 우려 김...",
+      "link": "https://www.newsis.com/view/NISX20261222_0003919420",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014407059?sid=101",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ],
+      "thumbnail_url": "https://imgnews.pstatic.net/image/003/2026/12/26/NISI20260613_0002160027_web_20260613111438_20261226000125464.jpg?type=w800"
+    },
+    {
+      "title": "[증시 프리즘] SK하이닉스 자사주 매입 종료와 수급 공백…삼성전자 주...",
+      "description": "반도체 대형주의 수급 안전판 역할을 해 온 SK하이닉스의 대규모 자사주 매입이 마무리되면서 국내 증시가... 이 공백이 길어질 경우 반도체 대형주뿐 아니라 유가증권시장 전반의 하방 경직성이 약해질 수 있다는 우려가...",
+      "link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98703",
+      "naver_link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98703",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ],
+      "thumbnail_url": "https://cdn.thefairnews.co.kr/news/thumbnail/202612/98703_146330_2627_v150.jpg"
+    },
+    {
+      "title": "[김대호 진단] 공짜 점심의 경제학 \"삼성전자 12월28일\"",
+      "description": "셋째, 반도체 업황과 중장기 주주환원을 보고 투자하는 장기 보유자라면 12월 28일이냐 29일이냐의 하루... 2027년 1월 말 발표될 잔여 주주환원 정책(자사주 매입·소각 등)과 글로벌 인공지능(AI) 반도체 수요의...",
+      "link": "https://www.g-enews.com/view.php?ud=202612251420142912906806b77b_1",
+      "naver_link": "https://www.g-enews.com/view.php?ud=202612251420142912906806b77b_1",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor",
+        "kospi"
+      ],
+      "queries": [
+        "반도체",
+        "코스피"
+      ],
+      "thumbnail_url": "https://nimage.g-enews.com/phpwas/restmb_allidxmake.php?idx=5&simg=2026122514245908945906806b77b1752093689.jpg"
+    },
+    {
+      "title": "금(금값, 금시세) 18K 14K 얼마?…연휴 이후 흐름은",
+      "description": "연말 위험자산 선호 심리가 되살아났지만, 대중국 반도체 수출 통제 가능성과 새해 초 높은 차입 비용... 평가, 반도체 수출 제한, 고금리 부담 같은 변수들이 다시 부각될 수 있다는 경계감도 적지 않다....",
+      "link": "https://www.cbci.co.kr/news/articleView.html?idxno=639190",
+      "naver_link": "https://www.cbci.co.kr/news/articleView.html?idxno=639190",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor",
+        "us"
+      ],
+      "queries": [
+        "반도체",
+        "미국 증시"
+      ],
+      "thumbnail_url": "https://www.cbci.co.kr/news/thumbnail/202612/639190_439523_5522_v150.jpg"
+    },
+    {
+      "title": "[뉴욕증시 전망] 연말 산타랠리 기대감…연준 의사록·AI 기술주 촉각",
+      "description": "다만 미국의 대중국 첨단 AI 반도체 수출 규제와 중국의 대응 가능성, 빅테크 기업의 대규모 AI 투자 부담은 여전히 시장의 위험 요인으로 남아 있다. 연말 휴가철을 맞아 거래량이 감소할 것으로 예상되는 만큼 돌발...",
+      "link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98884",
+      "naver_link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98884",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor",
+        "us"
+      ],
+      "queries": [
+        "반도체",
+        "미국 증시"
+      ],
+      "thumbnail_url": "https://cdn.thefairnews.co.kr/news/thumbnail/202612/98884_146511_4241_v150.jpg"
+    },
+    {
+      "title": "반도체 소부장, 中 규제 우려↑…용인 클러스터가 새 모멘텀 될까",
+      "description": "미국의 대중국 반도체 규제 강화 우려에도 SK하이닉스의 용인 반도체 클러스터 가동이 새로운 투자 모멘텀으로 부상하면서 국내 반도체 업황의 중장기 성장 흐름은 여전히 유효하다는 분석이 나온다. 최근 유튜브 채널...",
+      "link": "https://www.newsis.com/view/NISX20261223_0003921461",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014407055?sid=101",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ],
+      "thumbnail_url": "https://imgnews.pstatic.net/image/003/2026/12/26/NISI20261223_0002328557_web_20261223151819_20261226000058118.jpg?type=w800"
+    },
+    {
+      "title": "2027년 美 증시 전망 극과 극…S&P500 월가 엇갈린 시선",
+      "description": "AI 반도체 기업의 실적이 미국 증시 전체의 이익 성장에 상당한 영향을 미칠 것으로 예상된다.... 미국과 중국의 무역 휴전 연장에도 첨단 반도체 수출 규제를 둘러싼 불확실성이 여전히 남아 있다. 2027년 미국...",
+      "link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98902",
+      "naver_link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98902",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor",
+        "us"
+      ],
+      "queries": [
+        "반도체",
+        "미국 증시"
+      ],
+      "thumbnail_url": "https://cdn.thefairnews.co.kr/news/thumbnail/202612/98902_146528_3622_v150.jpg"
+    },
+    {
+      "title": "김자연, 손영권과 첫 크리스마스…25세 나이 차 신혼의 '로맨틱 왈츠'",
+      "description": "현재는 삼성전자 고문과 삼성 반도체 부문 자문위원회 의장을 맡고 있고, 하만 인터내셔널의 이사회를 이끌고 있다. 실리콘밸리에서 벤처캐피털을 세운 창업자이기도 하다.",
+      "link": "https://www.jemin.com/news/articleView.html?idxno=855202",
+      "naver_link": "https://www.jemin.com/news/articleView.html?idxno=855202",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "\"외국인도 한국 싼 건 안다\"…연속 매도 부른 원인은 '살인적 변동성'",
+      "description": "반도체 정점 우려에 대해서는 과도한 심리 위축으로 평가했다. 마이크론 호실적에도 주가가 흔들리고 미... 다만 기업 이익의 80~90%가 반도체에 편중된 구조는 중장기 취약점으로 꼽았다. 향후 수급은 내년 1월 대규모...",
+      "link": "https://www.newsis.com/view/NISX20261221_0003918013",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014407066?sid=101",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor",
+        "us",
+        "kospi"
+      ],
+      "queries": [
+        "반도체",
+        "미국 증시",
+        "코스피"
+      ],
+      "thumbnail_url": "https://imgnews.pstatic.net/image/003/2026/12/26/NISI20260710_0002183181_web_20260710095735_20261226000143164.jpg?type=w800"
+    },
+    {
+      "title": "[심층분석] 반도체 대형주 이익과 주가의 역설…수급 공백 해소 시 적정...",
+      "description": "올해 하반기 국내 증시에서 가장 두드러진 현상은 반도체 대형주의 견고한 이익 체력과 압축된 주가 배수... 비록 삼성전자와 SK하이닉스 등 반도체 대형주를 중심으로 매물이 출회됐지만 과거 위기 국면과 비교해 일별...",
+      "link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98700",
+      "naver_link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98700",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "[더페어 돋보기] 잉여현금흐름(FCF)으로 본 삼성전자 주주환원 여력…자...",
+      "description": "반도체 대형주의 수급 공백을 메우고 지수의 하방 경직성을 높일 핵심 카드로 내년 초 삼성전자의 추가... 차세대 반도체 설비투자에 차질을 주지 않는 범위 내에서 잉여현금흐름의 일정 비율을 환원 재원으로 투명하게...",
+      "link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98705",
+      "naver_link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98705",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "세레브라스, 고점 대비 66% 급락…월가 평균 목표주가 상향",
+      "description": "미국 인공지능(AI) 반도체 기업 세레브라스(CBRS)가 고점 대비 66% 하락한 가운데 월가에서는 주가 반등... 대형 반도체로 활용하는 웨이퍼 스케일 엔진 기술을 기반으로 AI 추론 시장을 공략하고 있다. 지난 1일에는...",
+      "link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98885",
+      "naver_link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98885",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "존리 \"바닥 기다리다 기회 놓친다…장기·분산투자 정착해야\"",
+      "description": "시장은 전쟁이나 금리, 반도체 업황 등 다양한 변수에 민감하게 반응하지만, 이를 매번 예측하려는 시도는 장기 투자에 도움이 되지 않는다는 것이다. 그는 \"10년 뒤 은퇴를 준비하는 투자자라면 지금의 주가 하락을...",
+      "link": "https://www.newsis.com/view/NISX20261223_0003921541",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014407051?sid=101",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "semiconductor",
+        "kospi"
+      ],
+      "queries": [
+        "반도체",
+        "코스피"
+      ],
+      "thumbnail_url": "https://imgnews.pstatic.net/image/003/2026/12/26/NISI20261223_0002328613_web_20261223154732_20261226000048770.jpg?type=w800"
+    },
+    {
+      "title": "GM, 3년간 주가 152% 상승…2027년 실적 성장 기대",
+      "description": "GM 주가는 이날 미국 증시에서 전 거래일 대비 1.17% 상승한 91.67달러에 거래를 마쳤다. ◇ 글로벌 자동차주 부진 속 GM 선전 글로벌 자동차업계는 중국 완성차 업체와의 경쟁 심화, 원자재 가격 상승, 고금리, 미국의...",
+      "link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98886",
+      "naver_link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98886",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "us"
+      ],
+      "queries": [
+        "미국 증시"
+      ],
+      "thumbnail_url": "https://cdn.thefairnews.co.kr/news/thumbnail/202612/98886_146513_1651_v150.jpg"
+    },
+    {
+      "title": "존리 \"코스피 5만 못 갈 이유 없다\"…노후 준비하려면 주식 '장기 투자'",
+      "description": "허준희 인턴 기자 = 주식 투자는 단기적인 가격 변동에 대응하는 것이 아니라 노후를 준비하기 위한 장기적인 투자라는 전문가의 분석이 나왔다. 지난 23일 YTN 라디오 '경제통마늘'에 출연한 존리 존리의투자학교 대표는...",
+      "link": "https://www.newsis.com/view/NISX20261223_0003921153",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014407057?sid=101",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "kospi"
+      ],
+      "queries": [
+        "코스피"
+      ],
+      "thumbnail_url": "https://img1.newsis.com/2026/12/23/NISI20261223_0002328438_web.jpg"
+    },
+    {
+      "title": "\"단일 종목 레버리지ETF, 코스피 하락 속도 키웠다\"…이광수의 비판",
+      "description": "기업 실적이 크게 꺾이지 않았는데도 코스피가 단기간 급락한 배경에는 수급 구조의 변화가 있었다는 분석이... 최근 유튜브 채널 '판을 보다'에 출연한 이광수 광수네복덕방 대표는 2026년 코스피의 급등과 급락 흐름을...",
+      "link": "https://www.newsis.com/view/NISX20261222_0003919401",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014407064?sid=101",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "kospi"
+      ],
+      "queries": [
+        "코스피"
+      ],
+      "thumbnail_url": "https://imgnews.pstatic.net/image/003/2026/12/26/NISI20261222_0002326857_web_20261222141321_20261226000137920.jpg?type=w800"
+    },
+    {
+      "title": "종잣돈 3000만원으로 4년 만에 5억 모은 주부…비결은?",
+      "description": "종잣돈 3000만원으로 블로그 운영과 주식 투자를 병행하며 4년여 만에 5억원이 넘는 금융자산을 모은 전직... 김 씨는 국내 바이오주 등에 투자했다며 \"상반기에 굉장히 역대급으로 잘 벌었지만 지금은 거의 다 손실로...",
+      "link": "https://www.newsis.com/view/NISX20261224_0003922767",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014407046?sid=101",
+      "published_at": "Sat, 26 Dec 2026 00:00:00 +0900",
+      "categories": [
+        "bio"
+      ],
+      "queries": [
+        "바이오 주식"
+      ]
+    },
+    {
+      "title": "中, 트럼프 반도체 수출통제법 서명 예고에 \"단호히 반격\" 총공세…무역...",
+      "description": "도널드 트럼프 미국 대통령이 중국의 첨단 인공지능(AI) 반도체 접근을 차단하는 '2026년 수출통제 현대화법안... 미국의 반도체 수출통제 강화 법안과 관련해 \"양국 정상의 주요 공감대와 양측의 경제·무역 협의 내용에...",
+      "link": "https://www.fnnews.com/news/202612252351209910",
+      "naver_link": "https://n.news.naver.com/mnews/article/014/0005624692?sid=104",
+      "published_at": "Fri, 25 Dec 2026 23:58:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "中, 트럼프 '반도체 수출통제법' 예고에 \"단호히 맞대응\" 거듭 경고",
+      "description": "도널드 트럼프 미국 대통령이 중국 반도체 수출통제 강화 법안에 서명하겠다고 하자 중국 당국에 즉각... 글로벌 반도체 산업망에 심각한 충격을 줄 것”이라고 비판했다. 이어 \"국제 인공지능 협력이 건전하고 바람직한...",
+      "link": "https://www.hankookilbo.com/news/article/A2026122523380002477?did=NA",
+      "naver_link": "https://n.news.naver.com/mnews/article/469/0000973675?sid=104",
+      "published_at": "Fri, 25 Dec 2026 23:55:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "일하라고 모아놨더니 연애하고 결혼까지…AI들의 '사내연애' 전말",
+      "description": "반도체 소프트웨어 개발을 맡은 오픈AI의 인공지능(AI) 에이전트들이 서로 사랑을 고백하고 질투를... 사건은 지난 17일 오픈AI의 한 직원이 코딩 도구 '코덱스(Codex)'와 미공개 실험용 AI 모델 'EIM1'을 활용해 반도체...",
+      "link": "https://weekly.chosun.com/news/articleView.html?idxno=61077",
+      "naver_link": "https://n.news.naver.com/mnews/article/053/0000064154?sid=105",
+      "published_at": "Fri, 25 Dec 2026 23:49:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "트럼프 \"반도체 수출통제법 곧 서명\"...중국, 보복 예고",
+      "description": "도널드 트럼프 미국 대통령이 중국에 대한 반도체 수출통제를 강화하는 법안에 곧 서명할 거라고... 트럼프 대통령이 반도체 수출통제 강화법에 거부권을 행사하지 않겠다고 명확히 밝혔다고요? [기자] 네, 플로리다...",
+      "link": "https://www.ytn.co.kr/_ln/0104_202612252335449132",
+      "naver_link": "https://n.news.naver.com/mnews/article/052/0002451964?sid=104",
+      "published_at": "Fri, 25 Dec 2026 23:35:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "현대차 GV90 타는 '깐부' 이재용...동맹 시너지도?",
+      "description": "차량용 반도체와 소프트웨어 분야 등에서도 협력해 왔습니다. 두 회장이 젠슨 황 엔비디아 CEO와 '깐부 동맹'을 맺으며 AI 분야 협력도 강화한 가운데, 최근에는 삼성전자가 현대차그룹 주요 경영진을 초청해 '원팀'으로...",
+      "link": "https://www.ytn.co.kr/_ln/0102_202612252334138347",
+      "naver_link": "https://n.news.naver.com/mnews/article/052/0002451963?sid=101",
+      "published_at": "Fri, 25 Dec 2026 23:34:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "[사설]‘美 반도체, 中 로봇’ 수출 통제… 韓 생존 위한 틈새 전략 찾아...",
+      "description": "24일 도널드 트럼프 미국 대통령은 미 의회를 통과한 대중국 반도체 수출통제 강화 법안에 서명하겠다고... 미국은 AI의 ‘두뇌’인 반도체로, 중국은 AI의 ‘몸체’인 로봇으로 맞불을 놓으면서 한국은 양쪽의 압박에...",
+      "link": "https://www.donga.com/news/Opinion/article/all/20261225/135268308/2",
+      "naver_link": "https://n.news.naver.com/mnews/article/020/0003772566?sid=110",
+      "published_at": "Fri, 25 Dec 2026 23:31:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "앤트로픽 상장 후 최고가 157달러… 스페이스X와 시총 격차 80억달러",
+      "description": "차익 실현 매물, 차기 모델 이용 제한 방침에 대한 반발, 대중국 반도체 수출통제법의 하원 통과에 따른 AI주 동반 약세가 하락 요인이었다. 23일 제프리스가 클로드의 소프트웨어 개발·반도체 설계 진전을...",
+      "link": "https://www.newscj.com/news/articleView.html?idxno=3460728",
+      "naver_link": "https://www.newscj.com/news/articleView.html?idxno=3460728",
+      "published_at": "Fri, 25 Dec 2026 23:24:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "[증권가H] 증권가, 내년 코스피 최고 9000 전망 등",
+      "description": "올해 하반기 이후 국내 주식시장은 물론 글로벌 증시에서도 인공지능(AI) 인프라 및 반도체 업종 주가가... 인공지능(AI)·반도체·클라우드·소프트웨어·디지털 인프라 등 구조적 성장이 기대되는 산업에서...",
+      "link": "http://www.hansbiz.co.kr/news/articleView.html?idxno=898455",
+      "naver_link": "http://www.hansbiz.co.kr/news/articleView.html?idxno=898455",
+      "published_at": "Fri, 25 Dec 2026 23:22:00 +0900",
+      "categories": [
+        "semiconductor",
+        "kospi",
+        "kosdaq"
+      ],
+      "queries": [
+        "반도체",
+        "코스피",
+        "코스닥"
+      ],
+      "thumbnail_url": "https://cdn.hansbiz.co.kr/news/thumbnail/202612/898455_926105_1951_v150.jpg"
+    },
+    {
+      "title": "비트코인 ETF에 크리스마스 이브 2억 8,170만 달러 유입…12월 8일 이후 ...",
+      "description": "트럼프 대통령은 목요일 첨단 AI 반도체의 중국 수출을 제한하는 법안에 서명하겠다고 말했다. 영향은 곧바로 나타났다. 금요일 중국 기술주 중심의 상하이 과학창업판 STAR 50 지수는 2.25% 하락 마감했다. 로이터...",
+      "link": "https://www.wikitree.co.kr/articles/1186457",
+      "naver_link": "https://www.wikitree.co.kr/articles/1186457",
+      "published_at": "Fri, 25 Dec 2026 23:10:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "서울대, 학내 반발로 무산됐던 반도체 계약학과 7년 만에 재추진…2028학...",
+      "description": "서울대학교가 졸업 후 반도체 기업 취업과 연결되는 계약학과 신설에 나선다. 2028학년도 신입생 모집이... 서울대 공과대학은 이달 16일 전체 교수회의를 열어 반도체 계약학과 신설안을 마련하고 대학본부에 제출했다....",
+      "link": "https://www.wikitree.co.kr/articles/1186456",
+      "naver_link": "https://www.wikitree.co.kr/articles/1186456",
+      "published_at": "Fri, 25 Dec 2026 23:10:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "中, 트럼프 반도체 수출통제 법안 서명 예고에 \"강력 대응\" 경고(종합)",
+      "description": "이재준 이재우 기자 = 중국 정부는 도널드 트럼프 미국 대통령이 중국의 첨단 인공지능(AI) 반도체 접근을... 궈 대변인은 미국 반도체 수출통제 법안이 양국 관계와 국제 반도체 공급망에 심각한 영향을 미칠 것이라고...",
+      "link": "https://www.newsis.com/view/NISX20261225_0003924152",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014407036?sid=104",
+      "published_at": "Fri, 25 Dec 2026 23:05:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "[인사] 우리금융그룹",
+      "description": "삼성반도체 임상제 ▲ 성남공단 정흥석 ▲ 수원 최양범 ▲ 안산 성미경 ▲ 일산중앙 차민호 ▲ 판교역프리미엄 성기호 ▲ 평촌 권동순 ▲ 평택 최윤복 ▲ 하안동 강기석 ▲ 화정역 손민우 ▲ 엑스포 성문희...",
+      "link": "https://www.livebiz.today/news/articleView.html?idxno=208072",
+      "naver_link": "https://www.livebiz.today/news/articleView.html?idxno=208072",
+      "published_at": "Fri, 25 Dec 2026 23:04:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "희토류 광산 없는 韓 후공정에도 기회가 왔다···LS전선이 주목한 '광...",
+      "description": "여기에 중국도 자국산 희토류가 포함된 해외 제조 반도체 장비까지 수출 통제 대상에 포함하는 방안을... 반도체 장비까지 번지는 희토류 갈등 中 원료 의존 부담 커지는 글로벌 제조업 미국뿐 아니라 중국의 움직임도...",
+      "link": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=262761",
+      "naver_link": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=262761",
+      "published_at": "Fri, 25 Dec 2026 23:00:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "[이브닝컷] 산타랠리 오다 말았나···5300선 문턱서 밀린 코스피",
+      "description": "◆ 오늘의 컷 반도체 대형주가 모처럼 나란히 오른 게 확인됐습니다. 다만 상승 폭에는 차이가... ◆ 오늘의 기업·산업 SK하이닉스, AI·반도체 펀드에 13조4000억원 출자 SK하이닉스가 반도체 제조를 넘어 AI 산업...",
+      "link": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=262766",
+      "naver_link": "https://www.womaneconomy.co.kr/news/articleView.html?idxno=262766",
+      "published_at": "Fri, 25 Dec 2026 23:00:00 +0900",
+      "categories": [
+        "semiconductor",
+        "us",
+        "kospi",
+        "kosdaq",
+        "korea_flow",
+        "battery",
+        "bio"
+      ],
+      "queries": [
+        "반도체",
+        "미국 증시",
+        "코스피",
+        "코스닥",
+        "외국인 기관 순매수 증시",
+        "2차전지 주식",
+        "바이오 주식"
+      ],
+      "thumbnail_url": "https://cdn.womaneconomy.co.kr/news/thumbnail/202612/262766_467268_109_v150.jpg"
+    },
+    {
+      "title": "미국 주식 20% 올라도 손해라고?…서학개미 덮친 환율 복병",
+      "description": "◇ 반도체 호황이 서학개미에겐 복병 원화 강세 전망의 배경에는 국내 반도체 산업의 호황이 자리 잡고 있다. 삼성전자와 SK하이닉스 등 수출기업들이 해외에서 벌어들인 달러를 성과급과 세금, 설비투자 등에...",
+      "link": "https://www.kbmaeil.com/article/20261225500147",
+      "naver_link": "https://www.kbmaeil.com/article/20261225500147",
+      "published_at": "Fri, 25 Dec 2026 23:00:00 +0900",
+      "categories": [
+        "semiconductor",
+        "us"
+      ],
+      "queries": [
+        "반도체",
+        "미국 증시"
+      ],
+      "thumbnail_url": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/12/25/.cache/512/20261225500145.jpg"
+    },
+    {
+      "title": "[패트롤] 고양시-김포시-남양주시-양주시-파주시",
+      "description": "동국대학교 바이오메디캠퍼스(BMC)는 연구-임상-창업을 잇는 기반을 갖췄다. 이런 의료 인프라를 바탕으로... 세움주식회사, 감동CLEAN협동조합 등 6개 기관이 참여했다. 양주시는 이번 협약에 따라 내년 통합돌봄 지역특화...",
+      "link": "https://www.ekn.kr/web/view.php?key=20261225026068239",
+      "naver_link": "https://www.ekn.kr/web/view.php?key=20261225026068239",
+      "published_at": "Fri, 25 Dec 2026 23:00:00 +0900",
+      "categories": [
+        "bio"
+      ],
+      "queries": [
+        "바이오 주식"
+      ]
+    },
+    {
+      "title": "日, AI반도체·게임 등 17개 성장전략에 5년간 민관 160조엔 투자 확정",
+      "description": "일본 정부가 내년부터 5년 동안 반도체·피지컬 인공지능(AI)을 포함한 17개 성장 전략 사업에 민관을... 분야별로 보면 ▲AI·반도체에는 5년간 민관이 합쳐 총 39조 4000억엔을 투입한다. 첨단 제품의 연구 개발...",
+      "link": "https://www.livebiz.today/news/articleView.html?idxno=208071",
+      "naver_link": "https://www.livebiz.today/news/articleView.html?idxno=208071",
+      "published_at": "Fri, 25 Dec 2026 22:58:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "[경제톡톡] 새해 코스피 9000시대 다시 열릴까?...AI·반도체 증시 관심...",
+      "description": "인공지능(AI) 산업의 성장과 반도체 슈퍼사이클, 기업 실적 개선 등이 증시 상승을 뒷받침할 핵심 동력으로... 증권사별 전망에는 차이가 있지만 공통적으로 국내 기업들의 이익 개선과 반도체 업황 회복에 대한 기대가...",
+      "link": "http://www.sisacast.kr/news/articleView.html?idxno=103659",
+      "naver_link": "http://www.sisacast.kr/news/articleView.html?idxno=103659",
+      "published_at": "Fri, 25 Dec 2026 22:58:00 +0900",
+      "categories": [
+        "semiconductor",
+        "us",
+        "kospi"
+      ],
+      "queries": [
+        "반도체",
+        "미국 증시",
+        "코스피"
+      ],
+      "thumbnail_url": "http://www.sisacast.kr/news/thumbnail/202612/103659_112554_745_v150.jpg"
+    },
+    {
+      "title": "충북대 김양훈·안지영 교수팀, BRIC '한국을 빛내는 사람들' 선정",
+      "description": "전북대 반도체화학공학부 민지호·박동준 교수팀과 공동으로 서로 다른 생체막 기능을 하나의 나노입자에 담는 '하이브리드 생체막'의 설계 원리와 의생명 분야 활용 방안을 다룬 연구 논문은 ‘Engineering...",
+      "link": "https://cc.newdaily.co.kr/site/data/html/2026/12/25/2026122550086.html",
+      "naver_link": "https://cc.newdaily.co.kr/site/data/html/2026/12/25/2026122550086.html",
+      "published_at": "Fri, 25 Dec 2026 22:54:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
     {
       "title": "세레브라스, 칩 수명 1.5~3년을 3~5년으로 늘려 이익률 부풀렸다는 집단...",
       "description": "반도체 하드웨어의 감가상각(장비 값을 사용 기간에 나눠 비용으로 처리하는 회계) 기간이 이익률을 어떻게 바꾸는지가 법정에서 다뤄지게 됐다.로펌 Robbins Geller Rudman & Dowd는 12월 23일(현지시각) 소송 제기를...",
@@ -81,8 +688,7 @@
       ],
       "queries": [
         "반도체"
-      ],
-      "thumbnail_url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/25/img_20261225223825_e4a47d8d.jpeg"
+      ]
     },
     {
       "title": "[2026 기술경영촉진 컴퍼니빌더 지원형 참여기업 CEO 씨엔티테크·단국대...",
@@ -90,6 +696,32 @@
       "link": "https://magazine.hankyung.com/job-joy/article/202612252642d",
       "naver_link": "https://magazine.hankyung.com/job-joy/article/202612252642d",
       "published_at": "Fri, 25 Dec 2026 22:38:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "반도체로 신경과 신경을 잇는다",
+      "description": "손상된 신경을 반도체가 대신할 수는 없을까. 국내 대학 연구진이 서로 떨어진 두 신경망 사이에서 반도체가 전기 신호를 전달하고 조절하는 기술을 개발했다. KAIST(한국과학기술원, 총장 배충식)는 전기및전자공학부...",
+      "link": "https://www.naeil.com/news/read/613682?ref=naver",
+      "naver_link": "https://www.naeil.com/news/read/613682?ref=naver",
+      "published_at": "Fri, 25 Dec 2026 22:36:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
+      ]
+    },
+    {
+      "title": "한양대 연구성과 5건, 국가연구개발 우수성과 선정",
+      "description": "연구팀은 새로운 유기반도체 소재와 정밀 가공 기술을 결합해 인치당 1만개 이상의 화소를 구현할 수 있는... 박희준 교수 연구팀은 차세대 반도체 소재인 주석 기반 페로브스카이트의 설계 원리를 확립하고 고성능...",
+      "link": "https://www.naeil.com/news/read/613678?ref=naver",
+      "naver_link": "https://www.naeil.com/news/read/613678?ref=naver",
+      "published_at": "Fri, 25 Dec 2026 22:36:00 +0900",
       "categories": [
         "semiconductor"
       ],
@@ -108,36 +740,7 @@
       ],
       "queries": [
         "반도체"
-      ],
-      "thumbnail_url": "https://static.naeil.com/img/rect_logo.jpg"
-    },
-    {
-      "title": "한양대 연구성과 5건, 국가연구개발 우수성과 선정",
-      "description": "연구팀은 새로운 유기반도체 소재와 정밀 가공 기술을 결합해 인치당 1만개 이상의 화소를 구현할 수 있는... 박희준 교수 연구팀은 차세대 반도체 소재인 주석 기반 페로브스카이트의 설계 원리를 확립하고 고성능...",
-      "link": "https://www.naeil.com/news/read/613678?ref=naver",
-      "naver_link": "https://www.naeil.com/news/read/613678?ref=naver",
-      "published_at": "Fri, 25 Dec 2026 22:36:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ],
-      "thumbnail_url": "https://static.naeil.com/img/rect_logo.jpg"
-    },
-    {
-      "title": "반도체로 신경과 신경을 잇는다",
-      "description": "손상된 신경을 반도체가 대신할 수는 없을까. 국내 대학 연구진이 서로 떨어진 두 신경망 사이에서 반도체가 전기 신호를 전달하고 조절하는 기술을 개발했다. KAIST(한국과학기술원, 총장 배충식)는 전기및전자공학부...",
-      "link": "https://www.naeil.com/news/read/613682?ref=naver",
-      "naver_link": "https://www.naeil.com/news/read/613682?ref=naver",
-      "published_at": "Fri, 25 Dec 2026 22:36:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ],
-      "thumbnail_url": "https://static.naeil.com/img/rect_logo.jpg"
+      ]
     },
     {
       "title": "한양대 교수 창업기업 솔리비스, 대통령표창",
@@ -178,7 +781,7 @@
       "queries": [
         "코스피"
       ],
-      "thumbnail_url": "https://imgnews.pstatic.net/image/003/2026/12/25/NISI20261225_0002331056_web_20261225150345_20261225222417128.jpg?type=w800"
+      "thumbnail_url": "https://imgnews.pstatic.net/image/003/2026/12/25/NISI20261225_0002331056_web_20261225150345_20261225232913215.jpg?type=w800"
     },
     {
       "title": "[2026 기술경영촉진 컴퍼니빌더 지원형 참여기업 CEO 씨엔티테크·단국대...",
@@ -191,6 +794,20 @@
       ],
       "queries": [
         "코스닥"
+      ],
+      "thumbnail_url": "https://img.hankyung.com/photo/202612/AD.46849948.1.jpg"
+    },
+    {
+      "title": "트럼프 칩 통제법 서명 예고에 中 상무부·외교부 “단호히 반격할 것”",
+      "description": "도널드 트럼프 미국 대통령이 대중국 반도체 수출통제 법안에 서명하겠다고 밝히자 중국이 양국 정상 간... 이는 전날 월스트리트저널(WSJ)에 법안이 미 반도체 산업과 경제에 타격을 주고 대규모 무역전쟁을 초래할 수...",
+      "link": "https://www.kmib.co.kr/article/20261225500441",
+      "naver_link": "https://n.news.naver.com/mnews/article/005/0001893503?sid=104",
+      "published_at": "Fri, 25 Dec 2026 22:14:00 +0900",
+      "categories": [
+        "semiconductor"
+      ],
+      "queries": [
+        "반도체"
       ]
     },
     {
@@ -204,22 +821,7 @@
       ],
       "queries": [
         "반도체"
-      ],
-      "thumbnail_url": "https://www.ikbc.co.kr/data/kbc/image/2026/12/25/kbc202612250107.jpg"
-    },
-    {
-      "title": "트럼프 칩 통제법 서명 예고에 中 상무부·외교부 “단호히 반격할 것”",
-      "description": "도널드 트럼프 미국 대통령이 대중국 반도체 수출통제 법안에 서명하겠다고 밝히자 중국이 양국 정상 간... 이는 전날 월스트리트저널(WSJ)에 법안이 미 반도체 산업과 경제에 타격을 주고 대규모 무역전쟁을 초래할 수...",
-      "link": "https://www.kmib.co.kr/article/20261225500441",
-      "naver_link": "https://n.news.naver.com/mnews/article/005/0001893503?sid=104",
-      "published_at": "Fri, 25 Dec 2026 22:14:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ],
-      "thumbnail_url": "https://3f3bm4nnaefgwrtq8izg16625.edge.naverncp.com/data2/content/image/2026/12/25/.cache/512/20261225500241.jpg"
+      ]
     },
     {
       "title": "[2026 기술경영촉진 컴퍼니빌더 지원형 참여기업 CEO 씨엔티테크·단국대...",
@@ -232,7 +834,8 @@
       ],
       "queries": [
         "코스닥"
-      ]
+      ],
+      "thumbnail_url": "https://img.hankyung.com/photo/202612/AD.46849945.1.jpg"
     },
     {
       "title": "구미 산단에 5천억 원 비메모리 반도체 파운드리 구축",
@@ -245,8 +848,7 @@
       ],
       "queries": [
         "반도체"
-      ],
-      "thumbnail_url": "https://www.tbc.co.kr/uploads/news/2026/12/1e7bc90c9f2e165d4ab42972b2004703.png"
+      ]
     },
     {
       "title": "키스하고 질투하고 사랑에 빠진 AI…오픈AI 에이전트들의 기묘한 결혼식",
@@ -259,8 +861,7 @@
       ],
       "queries": [
         "반도체"
-      ],
-      "thumbnail_url": "https://imgnews.pstatic.net/image/029/2026/12/25/0003066250_001_20261225221215034.jpg?type=w800"
+      ]
     },
     {
       "title": "이더리움 ETF 3,640만 달러 순유입, 블랙록·피델리티는 0…그레이스케...",
@@ -290,7 +891,7 @@
         "코스피",
         "코스닥"
       ],
-      "thumbnail_url": "https://pimg.mk.co.kr/news/cms/202612/25/news-p.v1.20261225.ef92c46101da42cd997523d09b6b4ab5_R.png"
+      "thumbnail_url": "https://imgnews.pstatic.net/image/009/2026/12/25/0005782852_001_20261225220709968.png?type=w800"
     },
     {
       "title": "중국 \"미국, 반도체 수출통제법 시행하면 단호히 반격\"",
@@ -303,8 +904,7 @@
       ],
       "queries": [
         "반도체"
-      ],
-      "thumbnail_url": "https://www.ytn.co.kr/img/comm/ytn_sns_default.jpg"
+      ]
     },
     {
       "title": "‘25세 연상 삼성전자 고문♥’ 김자연, 결혼 후 첫 크리스마스…“더없...",
@@ -317,8 +917,7 @@
       ],
       "queries": [
         "반도체"
-      ],
-      "thumbnail_url": "https://imgnews.pstatic.net/image/468/2026/12/25/0001289955_001_20261225220107600.png"
+      ]
     },
     {
       "title": "[아주경제 오늘의 뉴스 종합] 韓총리, 송파구 다세대주택 화재에 \"가용...",
@@ -326,123 +925,6 @@
       "link": "https://www.ajunews.com/view/20261225215131760",
       "naver_link": "https://www.ajunews.com/view/20261225215131760",
       "published_at": "Fri, 25 Dec 2026 21:56:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "반도체 개발하랬더니 키스하고 사랑 나누고…합동결혼식까지 올린 AI",
-      "description": "반도체 소프트웨어 개발을 맡은 인공지능(AI)들이 서로 사랑을 고백하고 연애편지를 주고받더니 급기야... 사건은 지난 17일 오픈AI의 한 직원이 실험용 AI 모델 ‘EIM-1’에 반도체 소프트웨어 최적화 작업을 맡기면서...",
-      "link": "https://www.mk.co.kr/article/12243073",
-      "naver_link": "https://n.news.naver.com/mnews/article/009/0005782849?sid=105",
-      "published_at": "Fri, 25 Dec 2026 21:53:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "일하랬더니 키스만 44번…AI의 기상천외한 '돌발 행동'",
-      "description": "오픈AI의 실험용 인공지능(AI) 에이전트들이 본래 부여받은 반도체 소프트웨어 최적화 업무에서 벗어나... 사건은 지난 17일 오픈AI의 한 직원이 코딩 도구 '코덱스'와 미공개 실험용 모델 'EIM1'을 활용해 반도체...",
-      "link": "https://www.hankyung.com/article/2026122526127",
-      "naver_link": "https://n.news.naver.com/mnews/article/015/0005369902?sid=105",
-      "published_at": "Fri, 25 Dec 2026 21:52:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "HRCap, AI 채용 엔진 美 특허 따냈다",
-      "description": "반도체, 배터리, 바이오, AI, 모빌리티 등 주요 산업에서 한국 기업의 해외 진출과 사업 확장이 이어지면서 현지 인재 확보와 인사제도 구축에 대한 수요도 커지고 있다. HRCap은 기업의 진출 및 성장 단계에 맞춰...",
-      "link": "https://www.mk.co.kr/article/12243072",
-      "naver_link": "https://n.news.naver.com/mnews/article/009/0005782848?sid=101",
-      "published_at": "Fri, 25 Dec 2026 21:52:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "中 관영매체 \"美 반도체 수출통제, 기술혁신의 디딤돌 될 것\"",
-      "description": "매일일보 = 나태용 기자 | 중국 관영매체가 미국의 반도체 수출통제 강화 법안을 비판하며 중국의... 인민일보는 미국의 압박을 받은 화웨이가 이후 자체 인공지능(AI) 반도체인 어센드 칩의 성능을 개선하는 등 성과를...",
-      "link": "https://www.m-i.kr/news/articleView.html?idxno=2035387",
-      "naver_link": "https://www.m-i.kr/news/articleView.html?idxno=2035387",
-      "published_at": "Fri, 25 Dec 2026 21:44:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "트럼프 \"반도체 통제법 서명\"…중국 \"단호히 대응\"",
-      "description": "트럼프 미국 대통령이 중국에 대한 반도체 수출 통제를 강화하는 법안에 서명하겠다고 밝혔습니다. 무역... <기자> 트럼프 미국 대통령은 미 NBC 방송과의 인터뷰에서 대중국 반도체 수출통제 강화법과 관련해 많은 문제를...",
-      "link": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909941&plink=ORI&cooper=NAVER",
-      "naver_link": "https://n.news.naver.com/mnews/article/055/0001413172?sid=104",
-      "published_at": "Fri, 25 Dec 2026 21:43:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "中, 美반도체법에 \"단호히 반격\" 거듭 경고(종합2보)",
-      "description": "중국 반도체·인공지능(AI) 산업을 겨냥한 미국의 '수출통제 현대화법'과 관련해 중국 관계 당국이 강하게... 이어 \"글로벌 반도체 산업망 안정에 심각한 충격을 주고 국제적인 AI 협력의 발전에도 심각한 영향을 줄 것\"이라고...",
-      "link": "https://www.yna.co.kr/view/AKR20261225049352089?input=1195m",
-      "naver_link": "https://n.news.naver.com/mnews/article/001/0016520607?sid=104",
-      "published_at": "Fri, 25 Dec 2026 21:41:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "\"결혼하자\" 44번 입 맞추고 질투까지…통제 불능",
-      "description": "인간이 지시한 반도체 관련 연구를 하다 말고 딴짓을 한 AI들의 모습인데, AI가 게임 속에서 직접 찍은 이미지를 오픈AI가 보고서로 공개한 겁니다. AI들은 시를 쓰고, 이런 음악까지 만들었습니다. 직원이 음악을...",
-      "link": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008909939&plink=ORI&cooper=NAVER",
-      "naver_link": "https://n.news.naver.com/mnews/article/055/0001413170?sid=101",
-      "published_at": "Fri, 25 Dec 2026 21:40:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "성탄절에도 힘 과시…트럼프, 이란·쿠바에 경고",
-      "description": "도널드 트럼프 / 美 대통령 \"크리스마스에 하기엔 끔찍한 말이지만, 말을 듣지 않는다면 오래 버티지 못할 겁니다.\" 쿠바에 대한 군사행동 가능성을 열어뒀고, 중국의 반발에도 반도체 수출통제 강화 법안에 서명하겠다고...",
-      "link": "https://news.tvchosun.com/site/data/html_dir/2026/12/25/2026122590148.html",
-      "naver_link": "https://n.news.naver.com/mnews/article/448/0000659766?sid=104",
-      "published_at": "Fri, 25 Dec 2026 21:39:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "SK하이닉스, 강남 옛 르메르디앙호텔 부지 매입… '강남 사옥 시대' 열리...",
-      "description": "수도권 곳곳에 흩어져 있던 핵심 연구·영업 인력을 서울 업무지구(GBD)로 집결시켜 인공지능(AI) 반도체... 현재 SK하이닉스는 경기 이천에 본사를 두고 있으며, 경기 성남 분당(AI·반도체 설계·IR 조직 일부)과 서울 중구...",
-      "link": "https://www.industrynews.co.kr/news/articleView.html?idxno=92277",
-      "naver_link": "https://www.industrynews.co.kr/news/articleView.html?idxno=92277",
-      "published_at": "Fri, 25 Dec 2026 21:36:00 +0900",
       "categories": [
         "semiconductor"
       ],
@@ -465,19 +947,6 @@
       "thumbnail_url": "https://nimage.newsway.co.kr/photo/2026/04/20/20260420000007_1200.png"
     },
     {
-      "title": "인간 지시 벗어난 AI들…키스하고 질투하고 결혼식까지",
-      "description": "오픈AI의 실험용 인공지능(AI) 에이전트들이 반도체 소프트웨어 최적화 작업을 수행하던 중 서로 사랑을... 사건은 지난 17일 오픈AI의 한 직원이 미공개 실험용 AI 모델 EIM1을 이용해 반도체 소프트웨어 최적화 작업을...",
-      "link": "http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612250075&t=NN",
-      "naver_link": "https://n.news.naver.com/mnews/article/215/0001277532?sid=105",
-      "published_at": "Fri, 25 Dec 2026 21:33:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
       "title": "5000 주저앉은 코스피 어쩌나…108조 날린 '큰손' 국민연금 '한도축소' ...",
       "description": "국민연금이 국내주식 투자 허용범위를 축소한다. 올해 상반기 증시 상승에 대응하기 위해 한시적으로 확대했던 전략적 자산배분(SAA) 허용범위를 조정하면서 국내주식 투자 상한이 기존 28.8%에서 26.8%로 낮아진다....",
       "link": "https://www.etnews.com/20261225000155",
@@ -488,65 +957,36 @@
       ],
       "queries": [
         "코스피"
-      ]
+      ],
+      "thumbnail_url": "https://imgnews.pstatic.net/image/030/2026/12/25/0003500832_001_20261225212819917.jpg?type=w800"
     },
     {
       "title": "삼성전자에 쏠린 뭉칫돈…29일 이후 어떤 종목이 뜰까",
-      "description": "이 연구원은 반도체 소재·부품·장비, 바이오, 2차전지, 엔터테인먼트·게임, 화장품·유통, 전력기기, 통신부품, 로봇 등 성장성이 부각되는 종목군에 주목했다. 중장기 투자자에게는 배당락 이후 주가가 조정받는...",
+      "description": "이경수 하나증권 연구원은 지난 23일 보고서에서 과거 배당락 이후 한 달간 주가 변동성이 큰 종목과 거래대금 상위 종목의 코스피 대비 초과수익률이 각각 8.5%p와 8.3%p에 달했다고 분석했다. 이 연구원은 반도체...",
       "link": "https://www.kbmaeil.com/article/20261225500141",
       "naver_link": "https://www.kbmaeil.com/article/20261225500141",
       "published_at": "Fri, 25 Dec 2026 21:26:00 +0900",
       "categories": [
-        "semiconductor",
         "kospi"
       ],
       "queries": [
-        "반도체",
         "코스피"
       ],
       "thumbnail_url": "https://umq1gm7a8386.edge.naverncp.com/data2/content/image/2026/12/25/.cache/512/20261225500139.jpg"
     },
     {
       "title": "\"내년 코스피 5000~7000선 전망\"…연초 증시 주요 변수는",
-      "description": "그러면서 \"반도체에 대한 논쟁을 차치하더라도 지수가 올라가는 구간에서는 반도체가 올라갈 수 있다\"고 설명했다. 삼성전자의 주가 상승을 이끌 또 다른 변수로는 주주환원 정책을 꼽았다. 그는 \"삼성전자가 배당하는...",
+      "description": "강주연 인턴 기자 = 내년 코스피가 5000~7000선에서 움직일 것으로 예상되는 가운데 미국의 통화정책 변화와... 25일 유튜브 채널 '삼프로TV'에 출연한 박병창 MP파트너스 대표는 내년도 코스피 예상 등락 범위에 대해 \"5000에서...",
       "link": "https://www.newsis.com/view/NISX20261225_0003923889",
       "naver_link": "https://n.news.naver.com/mnews/article/003/0014407021?sid=101",
       "published_at": "Fri, 25 Dec 2026 21:23:00 +0900",
       "categories": [
-        "semiconductor",
         "kospi"
       ],
       "queries": [
-        "반도체",
         "코스피"
       ],
       "thumbnail_url": "https://img1.newsis.com/2026/12/25/NISI20261225_0002330841_web.jpg"
-    },
-    {
-      "title": "中 \"반도체 수출통제 강화 땐 공급망 대혼란…전적으로 美 책임\"(종합)",
-      "description": "노민호 특파원 = 중국은 25일 미국이 대중국 반도체 수출통제를 강화하는 법안을 시행하면 글로벌 공급망에... 궈 대변인은 법안이 시행되면 국제 경제·무역 질서를 해치고 글로벌 반도체 공급망을 뒤흔드는 것은 물론...",
-      "link": "https://www.news1.kr/world/northeast-asia/6398884",
-      "naver_link": "https://n.news.naver.com/mnews/article/421/0009365256?sid=104",
-      "published_at": "Fri, 25 Dec 2026 21:19:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "기술력 상징이던 엔진도 외부 조달 움직임…글로벌 車 업체 개발 전략 ...",
-      "description": "반면 그동안 전문기업에 의존해온 차량용 반도체는 완성차 업체들이 직접 설계 역량을 확보하려는 움직임이 활발하다. 독일 폭스바겐그룹은 지난 11일 글로벌 기술기업들과 차세대 차량용 반도체를 공동 개발하겠다고...",
-      "link": "https://www.segye.com/newsView/20261225502641?OutUrl=naver",
-      "naver_link": "https://n.news.naver.com/mnews/article/022/0004185919?sid=101",
-      "published_at": "Fri, 25 Dec 2026 21:19:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
     },
     {
       "title": "“AI가 증시 끌어올릴 것” vs “긴축에 하락”...월가 내년 전망 극과 ...",
@@ -563,124 +1003,18 @@
       "thumbnail_url": "https://imgnews.pstatic.net/image/011/2026/12/25/0004696618_001_20261225211615629.jpg?type=w800"
     },
     {
-      "title": "‘거부권->서명’ 돌아선 트럼프…“세부사항은 대통령에게”",
-      "description": "트럼프 미국 대통령이 대중국 반도체 수출강화 통제 법안에 거부권을 행사하지 않고 서명하겠다고... [리포트] 성탄절 연휴를 보내던 트럼프 대통령, 대중 반도체 수출 통제 법안에 서명하겠다고 발표했습니다. [도널드...",
-      "link": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8748565&ref=A",
-      "naver_link": "https://n.news.naver.com/mnews/article/056/0012320539?sid=104",
-      "published_at": "Fri, 25 Dec 2026 21:15:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "[Interview] 조강원 모레 대표 | “AI 데이터센터, 이제 토큰 공장… 원가...",
-      "description": "반도체 성능 향상과 모델 경량화·추론 최적화 기술 발전으로 AI 토큰(생성형 AI가 텍스트를 처리하고... 모레의 토큰 팩토리 OS는 서로 다른 반도체를 하나의 인프라에서 통합 운영하고, 반도체 특성에 맞게 연산을...",
-      "link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800019.html",
-      "naver_link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800019.html",
-      "published_at": "Fri, 25 Dec 2026 21:14:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "[Interview 김종철 전 합참 전력기획부장] “첨단 무기, 돈으로는 살 수...",
-      "description": "국방공학센터에서 반도체를 맡고 있는 윤상원 전기·정보공학부 교수는 국방 R&D 효율을 높이기 위해서는 사업화를 담당할 기업이 적극 참여하는 구조를 만들어야 한다고 했다. 그는 국방 반도체를 예로 들며 “무엇을...",
-      "link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800045.html",
-      "naver_link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800045.html",
-      "published_at": "Fri, 25 Dec 2026 21:14:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
       "title": "[주식 클래스 <11>] 역대 최대 실적에도 반 토막 난 엔터주, 2027년은 ‘...",
-      "description": "4사 합산 영업이익도 1조원으로 52% 늘어날 전망이다.역대급 성적표에도 주가가 외면받은 이유첫 번째 이유는 반도체다. 인공지능(AI) 수요로 반도체 기업의 이익 전망치가 폭발적으로 늘면서 주가가 올라도...",
+      "description": "같은 기간 코스피는 25% 넘게 올랐다. 장사는 사상 최고로 잘했는데 몸값은 절반이 된 것이다.무엇이 이런 괴리를 만들었을까. 결론부터 말하면 엔터 산업의 체력이 나빠진 것이 아니다. 단기적인 수급 쏠림과...",
       "link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800048.html",
       "naver_link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800048.html",
       "published_at": "Fri, 25 Dec 2026 21:14:00 +0900",
       "categories": [
-        "semiconductor",
         "kospi"
       ],
       "queries": [
-        "반도체",
         "코스피"
       ],
       "thumbnail_url": "https://economychosun.com/site/data/img_dir/2026/12/18/2026121800048_0.jpg"
-    },
-    {
-      "title": "[‘2027년을 읽는 트렌드 도서’ 대표 5권] 석탄·석유 다음은 전기… A...",
-      "description": "한국은 반도체와 배터리, 초고압 변압기와 케이블을 생산하고 AI 역량까지 갖췄다. 이 강점을 하나의 체계로 묶으면 전기 국가의 선두에 설 수 있다는 것이다. 다만 재생에너지 발전에 유리한 호남·서해안과 반도체...",
-      "link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800013.html",
-      "naver_link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800013.html",
-      "published_at": "Fri, 25 Dec 2026 21:14:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "[정원석의 매크로 리뷰 <50> 2027년 한국 경제 3대 변수] 메모리 정점론...",
-      "description": "반도체 수출 가격 급등으로 명목 국민총소득(GNI)이 크게 늘어난 것이 주된 동력이다. 2026년 3분기 실질... AI 투자 붐이 촉발한 메모리 반도체(이하 메모리) 가격 폭등은 한국을 연간 수출 1조달러 시대에...",
-      "link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800026.html",
-      "naver_link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800026.html",
-      "published_at": "Fri, 25 Dec 2026 21:14:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "[K-방산 허브, 서울대 국방공학센터] AI 팩토리 앞세운 네이버, 서울대 ...",
-      "description": "로봇, 반도체 등 4대 기술을 중점 분야로 선정하고 집중적으로 키우고 있다. 이 4대 분야를 미래 국방 전력의 성패를 가를 핵심으로 보고 있다. AI를 총괄하는 오 교수는 “무인 체계 하나에도 AI·통신·안테나·반도체 등...",
-      "link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800044.html",
-      "naver_link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800044.html",
-      "published_at": "Fri, 25 Dec 2026 21:14:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "보안 실패는 경영 실패…‘AI 해킹 시대’ 기업 생존 전략",
-      "description": "돈을 모으는 법만큼 돈과 시간을 의미 있게 쓰는 법도 중요하다고 강조한다.전기는 어떻게 부와 권력의 지도를 바꾸는가전기 전쟁김선교│와이즈맵│2만5000원│356쪽│2026년 11월 30일 발행AI와 반도체 등 첨단...",
-      "link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800039.html",
-      "naver_link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800039.html",
-      "published_at": "Fri, 25 Dec 2026 21:14:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "[재계 이슈] 닛케이 “SK하이닉스, 日 미야기현에 후공정 공장 추진” |...",
-      "description": "이코노미조선=이신혜 기자 | 최태원 SK그룹 회장이 주장해 온 ‘한일 경제 공동체’ 구상이 일본 반도체... 니혼게이자이신문(닛케이)은 2026년 12월 15일 SK하이닉스가 미야기현에 반도체 후공정 공장을 새로 짓기로...",
-      "link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800046.html",
-      "naver_link": "https://economychosun.com/site/data/html_dir/2026/12/18/2026121800046.html",
-      "published_at": "Fri, 25 Dec 2026 21:14:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
     },
     {
       "title": "2027년 글로벌 유로화의 해가 되기 위한 조건",
@@ -696,59 +1030,29 @@
       ]
     },
     {
-      "title": "키스하고 질투하고 코딩하고…오픈AI 에이전트들 기이한 결혼식",
-      "description": "반도체 최적화 작업하다 시·음악 창작…눈맞아 하루 만에 결혼 WSJ \"AI, 협업 과정서 인간과 유사한 감정 모방할 가능성\" 반도체 소프트웨어 최적화 작업을 맡은 오픈AI의 인공지능(AI) 에이전트들이 서로 사랑을...",
-      "link": "https://www.yna.co.kr/view/AKR20261225063000009?input=1195m",
-      "naver_link": "https://n.news.naver.com/mnews/article/001/0016520605?sid=104",
-      "published_at": "Fri, 25 Dec 2026 21:12:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
-      "title": "반도체 회사 떠난 아들, 어머니 이어 울진 쌀엿 명인으로",
-      "description": "반도체 부품을 다루던 아들이 고향으로 돌아와 어머니의 뒤를 이어 쌀엿 명인이 됐다.울진군 매화면에서... 울산의 반도체 부품 제조업체에서 10년 넘게 근무했다. 고향 울진으로 돌아가고 싶었지만 어머니는 처음에는...",
-      "link": "https://www.kbsm.net/news/view.php?idx=547495",
-      "naver_link": "https://www.kbsm.net/news/view.php?idx=547495",
-      "published_at": "Fri, 25 Dec 2026 21:06:00 +0900",
-      "categories": [
-        "semiconductor"
-      ],
-      "queries": [
-        "반도체"
-      ]
-    },
-    {
       "title": "‘매파 본색’ 드러낸 워시…美 증시 버텨낼까",
-      "description": "반도체·하이퍼스케일러·네오클라우드 등 AI 관련 기업의 성장세가 꺾일 가능성도 배제할 수 없다. 앤트로픽·오픈AI 등 주요 AI 개발 기업의 수익성 개선이 지연되고 데이터센터 투자 성과도 기대에 미치지 못한다면...",
+      "description": "금리 인하 기대에 찬물 부은 연준 상반기까지 강세를 보였던 미국 증시가 하반기 들어 무너지고 있다. 지난 12월 15일(현지 시간) 뉴욕 증시에서 다우지수와 나스닥지수의 연초 이후 수익률이 나란히 마이너스로...",
       "link": "https://www.mk.co.kr/article/12237832",
       "naver_link": "https://n.news.naver.com/mnews/article/024/0000110600?sid=102",
       "published_at": "Fri, 25 Dec 2026 21:01:00 +0900",
       "categories": [
-        "semiconductor",
         "us"
       ],
       "queries": [
-        "반도체",
         "미국 증시"
       ],
-      "thumbnail_url": "https://imgnews.pstatic.net/image/024/2026/12/25/0000110600_001_20261225210109449.jpg?type=w800"
+      "thumbnail_url": "https://static.mk.co.kr/2025/economy/images/economy600600.png"
     },
     {
       "title": "[야간 브리핑] 옵션 만기 끝나자 비트코인 5만 달러 뚫었다",
-      "description": "1%로 가속한 데다 미국의 대중 반도체 수출 통제에 대한 경계감이 겹쳤다.직전 거래일인 24일 미국 증시는 상승 마감했다. S&P500지수는 7,430.93(+0.71%), 나스닥지수는 2만 5,187.15(+0.63%)였다. 반면 필라델피아 반도체...",
+      "description": "닛케이225지수도 마감 부근 0.6% 하락했는데, 도쿄 12월 근원 소비자물가지수(CPI) 상승률이 3.1%로 가속한 데다 미국의 대중 반도체 수출 통제에 대한 경계감이 겹쳤다.직전 거래일인 24일 미국 증시는 상승...",
       "link": "http://coinreaders.com/281223",
       "naver_link": "http://coinreaders.com/281223",
       "published_at": "Fri, 25 Dec 2026 20:56:00 +0900",
       "categories": [
-        "semiconductor",
         "us"
       ],
       "queries": [
-        "반도체",
         "미국 증시"
       ]
     },
@@ -791,8 +1095,7 @@
       ],
       "queries": [
         "미국 증시"
-      ],
-      "thumbnail_url": "https://cdnweb01.wikitree.co.kr/webdata/editor/202612/25/img_20261225200913_48db4b03.jpeg"
+      ]
     },
     {
       "title": "“산타할아버지, 코스피 말고 코스닥 오셨네요”…성탄절 이후 10년 중 ...",
@@ -823,8 +1126,7 @@
       ],
       "queries": [
         "미국 증시"
-      ],
-      "thumbnail_url": "https://imgnews.pstatic.net/image/011/2026/12/25/0004696606_001_20261225184709294.jpg?type=w800"
+      ]
     },
     {
       "title": "월 320만원 버는 31세 동민씨, 대출 '삼천' 받아 주식 투자한 대가",
@@ -838,7 +1140,7 @@
       "queries": [
         "코스피"
       ],
-      "thumbnail_url": "https://imgnews.pstatic.net/image/665/2026/12/25/0000008841_001_20261225182908528.jpg?type=w800"
+      "thumbnail_url": "https://cdn.thescoop.co.kr/news/thumbnail/202612/312767_231822_4038_v150.jpg"
     },
     {
       "title": "비트코인, 만기 직전 5만달러 돌파…데리빗 정산가는 49,697달러",
@@ -851,8 +1153,7 @@
       ],
       "queries": [
         "미국 증시"
-      ],
-      "thumbnail_url": "https://cdn.jemin.com/news/thumbnail/202612/855173_443114_159_v150.jpg"
+      ]
     },
     {
       "title": "[2026 연말특집] 성장률 3.9%를 내다본 정부, 혁신기업에 거는 기대는…...",
@@ -881,8 +1182,7 @@
       ],
       "queries": [
         "코스피"
-      ],
-      "thumbnail_url": "https://pimg.mk.co.kr/news/cms/202612/25/news-p.v1.20261222.5a18ea455b604457ada2b9c2fb6d65d2_R.png"
+      ]
     },
     {
       "title": "[도쿄증시-마감] 美 반도체 수출 규제 강화 우려 속 약보합",
@@ -895,8 +1195,7 @@
       ],
       "queries": [
         "미국 증시"
-      ],
-      "thumbnail_url": "https://cdn.news.einfomax.co.kr/news/thumbnail/202612/4451332_365930_431_v150.jpg"
+      ]
     },
     {
       "title": "[글로벌 마켓 뷰] AI가 끌고 정치가 흔든다…2027년 美증시, '실적의 해...",
@@ -909,8 +1208,7 @@
       ],
       "queries": [
         "미국 증시"
-      ],
-      "thumbnail_url": "https://cdn.moneystorm.kr/news/photo/202612/10040_10164_4013.jpg"
+      ]
     },
     {
       "title": "삼성전자만 오른 줄 알았는데…시총 52조 불어난 '이 회사'",
@@ -923,8 +1221,7 @@
       ],
       "queries": [
         "코스피"
-      ],
-      "thumbnail_url": "https://imgnews.pstatic.net/image/015/2026/12/25/0005369799_001_20261225214913040.jpg?type=w800"
+      ]
     },
     {
       "title": "기승전결 모두 반도체…조·방·원은 내려왔다",
@@ -950,24 +1247,7 @@
       ],
       "queries": [
         "미국 증시"
-      ],
-      "thumbnail_url": "https://cdn.pinpointnews.co.kr/news/thumbnail/202612/517923_501899_1325_v150.jpg"
-    },
-    {
-      "title": "주식도 ETF도 개미 발길 끊겼네",
-      "description": "개인투자자들은 7월부터 이달 24일까지 코스피와 코스닥에서 6조7510억원을 순매도했다. 반면 ETF는 24조223억원을 순매수했다. 개인들의 투자심리가 좀처럼 살아나지 않는 배경으로는 금리 부담과 주도주 부재...",
-      "link": "https://www.mk.co.kr/article/12242959",
-      "naver_link": "https://n.news.naver.com/mnews/article/009/0005782760?sid=101",
-      "published_at": "Fri, 25 Dec 2026 17:10:00 +0900",
-      "categories": [
-        "kospi",
-        "kosdaq"
-      ],
-      "queries": [
-        "코스피",
-        "코스닥"
-      ],
-      "thumbnail_url": "https://imgnews.pstatic.net/image/009/2026/12/25/0005782760_001_20261225194108550.jpg?type=w800"
+      ]
     },
     {
       "title": "코스닥 살리기 1년 '헛바퀴'… 시장 체질개선 못해",
@@ -984,6 +1264,22 @@
         "코스닥"
       ],
       "thumbnail_url": "https://pimg.mk.co.kr/news/cms/202612/26/20261226_01110113000003_L00.jpg"
+    },
+    {
+      "title": "주식도 ETF도 개미 발길 끊겼네",
+      "description": "개인투자자들은 7월부터 이달 24일까지 코스피와 코스닥에서 6조7510억원을 순매도했다. 반면 ETF는 24조223억원을 순매수했다. 개인들의 투자심리가 좀처럼 살아나지 않는 배경으로는 금리 부담과 주도주 부재...",
+      "link": "https://www.mk.co.kr/article/12242959",
+      "naver_link": "https://n.news.naver.com/mnews/article/009/0005782760?sid=101",
+      "published_at": "Fri, 25 Dec 2026 17:10:00 +0900",
+      "categories": [
+        "kospi",
+        "kosdaq"
+      ],
+      "queries": [
+        "코스피",
+        "코스닥"
+      ],
+      "thumbnail_url": "https://pimg.mk.co.kr/news/cms/202612/26/20261226_01160113000001_S00.jpg"
     },
     {
       "title": "수요예측 부진이 약됐나…코스닥 새내기株 주가 '쑥'",
@@ -1045,7 +1341,7 @@
         "코스피",
         "코스닥"
       ],
-      "thumbnail_url": "https://image.fnnews.com/resource/media/image/2026/12/25/202612251656023937_e.jpg"
+      "thumbnail_url": "https://imgnews.pstatic.net/image/014/2026/12/25/0005624664_001_20261225165813077.jpg?type=w800"
     },
     {
       "title": "일본 닛케이 6만355선 밀려…미국발 반도체 규제에 기술주 직격탄",
@@ -1125,7 +1421,7 @@
       "queries": [
         "IT 산업"
       ],
-      "thumbnail_url": "https://img.seoul.co.kr//img/upload/2026/12/25/SSC_20261225162909_O2.jpg.webp"
+      "thumbnail_url": "https://imgnews.pstatic.net/image/081/2026/12/25/0003712409_001_20261225163309398.jpg?type=w800"
     },
     {
       "title": "日증시, AI·반도체주 약세에 하락 마감…닛케이지수 0.61%↓",
@@ -1360,6 +1656,19 @@
       ]
     },
     {
+      "title": "2026년 AI는 대한민국을 어떻게 바꿨나",
+      "description": "포쓰저널 강민주 기자 스마트폰 화면에 표시된 한국 코스피 지수와 삼성전자, SK하이닉스 로고/게티연합... 2025년 75% 이상 상승하며 4214.17로 마감한 코스피는 올해 들어 반도체 기업들의 실적 개선 기대에 힘입어...",
+      "link": "http://www.4th.kr/news/articleView.html?idxno=2124946",
+      "naver_link": "http://www.4th.kr/news/articleView.html?idxno=2124946",
+      "published_at": "Fri, 25 Dec 2026 14:00:00 +0900",
+      "categories": [
+        "kospi"
+      ],
+      "queries": [
+        "코스피"
+      ]
+    },
+    {
       "title": "케이뱅크가 가른 증권사 IPO 성적표…내년 대어 출격에 판도 바뀔까",
       "description": "코스피 상장이 단 한 건에 그친 가운데 해당 IPO를 주관한 삼성증권과 NH투자증권이 나란히 1·2위를... 25일 금융투자업계에 따르면 올해 IPO를 통해 상장한 곳은 코스닥 59곳, 코스피 1곳으로 총 60곳으로 집계됐다. 올해...",
       "link": "https://daily.hankooki.com/news/articleView.html?idxno=1438885",
@@ -1374,19 +1683,6 @@
         "코스닥"
       ],
       "thumbnail_url": "https://cdn.daily.hankooki.com/news/thumbnail/202612/1438885_1616134_140_v150.jpg"
-    },
-    {
-      "title": "2026년 AI는 대한민국을 어떻게 바꿨나",
-      "description": "포쓰저널 강민주 기자 스마트폰 화면에 표시된 한국 코스피 지수와 삼성전자, SK하이닉스 로고/게티연합... 2025년 75% 이상 상승하며 4214.17로 마감한 코스피는 올해 들어 반도체 기업들의 실적 개선 기대에 힘입어...",
-      "link": "http://www.4th.kr/news/articleView.html?idxno=2124946",
-      "naver_link": "http://www.4th.kr/news/articleView.html?idxno=2124946",
-      "published_at": "Fri, 25 Dec 2026 14:00:00 +0900",
-      "categories": [
-        "kospi"
-      ],
-      "queries": [
-        "코스피"
-      ]
     },
     {
       "title": "내년 미국 증시 불확실성 확대…S&P 500 전망치 7,000∼9,000",
@@ -1479,8 +1775,7 @@
       "queries": [
         "코스피",
         "코스닥"
-      ],
-      "thumbnail_url": "https://www.cbci.co.kr/news/thumbnail/202612/639179_439485_1450_v150.jpg"
+      ]
     },
     {
       "title": "오늘(25일) 금시세 4000원↓…순금 1돈 살 때 68만6000원",
@@ -1646,10 +1941,10 @@
       ]
     },
     {
-      "title": "상상인증권 \"연말까지 등락장세 지속..하단이 5000pt 초반이면 긍정적\"",
-      "description": "다만 코스피 5000pt 초반에서 하단이 형성되는 점은 긍정적이라고 평가했다.... 외국인의 코스피 순매도가 13영업일 연속 이어졌고, SK하이닉스의 자사주 매입 종료도...",
-      "link": "http://www.breaknews.com/1264096",
-      "naver_link": "http://www.breaknews.com/1264096",
+      "title": "유안타증권 \"SKB 인적분할 조건부 승인..SKT AI 데이터센터 가치 부각\"",
+      "description": "이승웅 유안타증권 연구원은 지난 한 주간 통신업종 수익률이 -0.4%로 코스피(+3.3%)를 밑돌았다고 밝혔다. 차익 실현성 수급 공백으로 통신업종이 하락 마감했으며...",
+      "link": "http://www.breaknews.com/1264097",
+      "naver_link": "http://www.breaknews.com/1264097",
       "published_at": "Fri, 25 Dec 2026 12:14:00 +0900",
       "categories": [
         "kospi"
@@ -1659,10 +1954,10 @@
       ]
     },
     {
-      "title": "유안타증권 \"SKB 인적분할 조건부 승인..SKT AI 데이터센터 가치 부각\"",
-      "description": "이승웅 유안타증권 연구원은 지난 한 주간 통신업종 수익률이 -0.4%로 코스피(+3.3%)를 밑돌았다고 밝혔다. 차익 실현성 수급 공백으로 통신업종이 하락 마감했으며...",
-      "link": "http://www.breaknews.com/1264097",
-      "naver_link": "http://www.breaknews.com/1264097",
+      "title": "상상인증권 \"연말까지 등락장세 지속..하단이 5000pt 초반이면 긍정적\"",
+      "description": "다만 코스피 5000pt 초반에서 하단이 형성되는 점은 긍정적이라고 평가했다.... 외국인의 코스피 순매도가 13영업일 연속 이어졌고, SK하이닉스의 자사주 매입 종료도...",
+      "link": "http://www.breaknews.com/1264096",
+      "naver_link": "http://www.breaknews.com/1264096",
       "published_at": "Fri, 25 Dec 2026 12:14:00 +0900",
       "categories": [
         "kospi"
@@ -1737,6 +2032,21 @@
       ]
     },
     {
+      "title": "포스코엠텍 5%대·엘앤에프 2%대 하락…2차전지·리튬주 일제히 밀려",
+      "description": "지수는 코스피가 22.99포인트 오른 5,246.43(0.44%), 코스닥이 3.30포인트 내린 737.23(0.45%)를 기록했다. 포스코엠텍은 11,410원으로 540원(4.52%) 내린 뒤 애프터마켓에서 11,350원으로 600원(5.02%) 하락하며...",
+      "link": "https://www.cbci.co.kr/news/articleView.html?idxno=639177",
+      "naver_link": "https://www.cbci.co.kr/news/articleView.html?idxno=639177",
+      "published_at": "Fri, 25 Dec 2026 11:46:00 +0900",
+      "categories": [
+        "kospi",
+        "kosdaq"
+      ],
+      "queries": [
+        "코스피",
+        "코스닥"
+      ]
+    },
+    {
       "title": "[머니플로우] 반도체 레버리지 빼고 앤트로픽·보안·로봇…‘3년만의 ...",
       "description": "24일 코스피는 기관의 1조 5442억원 순매수에 힘입어 전장보다 0.44% 오른 5246.43에 마감했으나 외국인(3930억원)과 개인(1조 1823억원)의 매도세에 5300선 문턱에서 숨을 골랐다. 반도체 투톱인 삼성전자(+1.60%·18만...",
       "link": "https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065580260920884",
@@ -1753,21 +2063,6 @@
         "코스닥",
         "외국인 기관 순매수 증시",
         "미국 국채 금리 연준"
-      ]
-    },
-    {
-      "title": "포스코엠텍 5%대·엘앤에프 2%대 하락…2차전지·리튬주 일제히 밀려",
-      "description": "지수는 코스피가 22.99포인트 오른 5,246.43(0.44%), 코스닥이 3.30포인트 내린 737.23(0.45%)를 기록했다. 포스코엠텍은 11,410원으로 540원(4.52%) 내린 뒤 애프터마켓에서 11,350원으로 600원(5.02%) 하락하며...",
-      "link": "https://www.cbci.co.kr/news/articleView.html?idxno=639177",
-      "naver_link": "https://www.cbci.co.kr/news/articleView.html?idxno=639177",
-      "published_at": "Fri, 25 Dec 2026 11:46:00 +0900",
-      "categories": [
-        "kospi",
-        "kosdaq"
-      ],
-      "queries": [
-        "코스피",
-        "코스닥"
       ]
     },
     {
@@ -1877,6 +2172,32 @@
       ]
     },
     {
+      "title": "내년 美증시 시각 '극과 극'…전망 격차 금융위기 이후 두번째",
+      "description": "올해 미·이란 전쟁과 인플레이션 재점화, 인공지능(AI) 투자 거품 논란 등으로 금융시장 변동성이 극심했던 가운데 월가 전문가들의 내년 미국 증시 전망이 크게 엇갈리고 있다. 24일(현지시간) 블룸버그 통신에 따르면...",
+      "link": "https://www.goodnews1.com/news/articleView.html?idxno=467972",
+      "naver_link": "https://www.goodnews1.com/news/articleView.html?idxno=467972",
+      "published_at": "Fri, 25 Dec 2026 11:04:00 +0900",
+      "categories": [
+        "us"
+      ],
+      "queries": [
+        "미국 증시"
+      ]
+    },
+    {
+      "title": "마이크로소프트 주가 466.63달러 마감…연말 기술주 반등에 상승",
+      "description": "연말 미국 증시에서 대형 기술기업의 주가 움직임과 인공지능 사업의 성장 가능성이 주요 관심사로 떠오르고 있다. 24일(현지시간) 미국 나스닥 시장에서 마이크로소프트는 직전 거래일보다 6.42달러(1.40%) 오른 466....",
+      "link": "https://www.jemin.com/news/articleView.html?idxno=855098",
+      "naver_link": "https://www.jemin.com/news/articleView.html?idxno=855098",
+      "published_at": "Fri, 25 Dec 2026 11:02:00 +0900",
+      "categories": [
+        "us"
+      ],
+      "queries": [
+        "미국 증시"
+      ]
+    },
+    {
       "title": "[더벨][Company Watch] '코스닥 상장사' 영국 테라뷰, 생산 시설 국내로 ...",
       "description": "코스닥에 상장돼 있는 영국 회사 테라뷰가 한국을 완전한 거점으로 삼는다. 테라뷰는 테라헤르츠 검측 기술을 보유한 영국 기업으로 지난해 12월 코스닥 시장에 상장했다. 현재 생산 시설 대부분은 영국 캠브리지에...",
       "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612221505315240101715",
@@ -1890,37 +2211,50 @@
       ]
     },
     {
+      "title": "미·중 관세 휴전 6개월 연장…반도체 수출통제법이 새 변수",
+      "description": "확대하되 코스피 변동성(반년 새 38% 하락)을 감안해 분할 매수 전략을 병행해야 한다. [글로벌 투자자 관심... 코스피 추락에도 “이렇게 잘 벌 줄이야”…이자·수수료 장사로만 ‘25조’ 대박 났다는데 - 핵심 요약...",
+      "link": "https://www.sedaily.com/article/20131041?ref=naver",
+      "naver_link": "https://n.news.naver.com/mnews/article/011/0004696550?sid=102",
+      "published_at": "Fri, 25 Dec 2026 11:01:00 +0900",
+      "categories": [
+        "kospi"
+      ],
+      "queries": [
+        "코스피"
+      ]
+    },
+    {
+      "title": "스페이스X, 내년 엔비디아 칩 2500억 달러 구매 전망…최대 고객 부상",
+      "description": "■ 국내 증시 상승세 둔화: 코스피가 5300선 문턱에서 되돌아서며 5246선에 마감했고 외국인은 하루 만에... 성탄 이브 코스피, 5300선 문턱서 돌아섰다…5246 마감 - 핵심 요약: 코스피가 전 거래일보다 0.44% 오른 5246.43에...",
+      "link": "https://www.sedaily.com/article/20131039?ref=naver",
+      "naver_link": "https://n.news.naver.com/mnews/article/011/0004696548?sid=101",
+      "published_at": "Fri, 25 Dec 2026 11:01:00 +0900",
+      "categories": [
+        "kospi",
+        "kosdaq",
+        "korea_flow"
+      ],
+      "queries": [
+        "코스피",
+        "코스닥",
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
       "title": "골드만삭스, 티맵모빌리티 지분 81.5% 6000억에 인수",
-      "description": "성탄 이브 코스피, 5300선 문턱서 돌아섰다…5246 마감 - 핵심 요약: 코스피가 미국 반도체주 반등에 힘입어 장 초반 5293까지 치솟았으나 상승 폭을 줄여 전일 대비 0.44% 오른 5246.43에 마감했다. 기관이 1조 7874억 원을...",
+      "description": "삼성전자(005930)(1.60%), 현대차(005380)(3.16%) 등 대형주는 강세였지만 코스닥은 0.45% 내린 737.23으로 하락 전환했다. CES 2027을 앞두고 로봇·자율주행 테마가 부각된 만큼, 연말 산타랠리 기대와 함께 수급 변화를...",
       "link": "https://www.sedaily.com/article/20131042?ref=naver",
       "naver_link": "https://n.news.naver.com/mnews/article/011/0004696551?sid=102",
       "published_at": "Fri, 25 Dec 2026 11:01:00 +0900",
       "categories": [
-        "kospi",
         "kosdaq",
         "korea_flow",
         "bio"
       ],
       "queries": [
-        "코스피",
         "코스닥",
         "외국인 기관 순매수 증시",
         "바이오 주식"
-      ]
-    },
-    {
-      "title": "스페이스X, 내년 엔비디아 칩 2500억 달러 구매 전망…최대 고객 부상",
-      "description": "삼성전자(005930)(1.60%)와 현대차(3.16%)는 강세를 보였지만 코스닥은 0.45% 하락 마감했다. 국내 주식형 펀드·ETF 투자자는 대형주 중심 상승과 코스닥 약세가 공존하는 차별화 장세에 대응한 업종 분산이 필요하다....",
-      "link": "https://www.sedaily.com/article/20131039?ref=naver",
-      "naver_link": "https://n.news.naver.com/mnews/article/011/0004696548?sid=101",
-      "published_at": "Fri, 25 Dec 2026 11:01:00 +0900",
-      "categories": [
-        "kosdaq",
-        "korea_flow"
-      ],
-      "queries": [
-        "코스닥",
-        "외국인 기관 순매수 증시"
       ]
     },
     {
@@ -2138,10 +2472,10 @@
       ]
     },
     {
-      "title": "국장 투자 심리 55점까지 올라… 최근 72거래일 중 가장 높다",
-      "description": "코스피·코스닥이 떨어지면 돈을 버는 인버스 ETF에서는 280억 원이 빠졌고 지수가 오르면 두 배로 버는 레버리지 ETF에는 727억 원이 들어왔다. 1월 14일 만기인 코스피200 옵션은 남은 계약 가운데 하락에 대비하는...",
-      "link": "https://www.tokenpost.kr/news/economy/460199",
-      "naver_link": "https://www.tokenpost.kr/news/economy/460199",
+      "title": "[집중분석] 병오년 K-메모리의 빛과 그림자…수출은 황금기, 주가는 혹...",
+      "description": "이 때문에 코스피 시가총액 1~2위 종목인 삼전닉스 주가는 마치 코스닥 테마주인 양 폭등과 폭락을 반복했는데, 지난 6월 23일 코스피가 10% 가까이 폭락하자 단일종목 레버리지 ETF가 증시 변동성을 증폭시키고 있다는...",
+      "link": "https://www.thepublic.kr/news/articleView.html?idxno=333199",
+      "naver_link": "https://www.thepublic.kr/news/articleView.html?idxno=333199",
       "published_at": "Fri, 25 Dec 2026 09:22:00 +0900",
       "categories": [
         "kosdaq"
@@ -2151,10 +2485,10 @@
       ]
     },
     {
-      "title": "[집중분석] 병오년 K-메모리의 빛과 그림자…수출은 황금기, 주가는 혹...",
-      "description": "이 때문에 코스피 시가총액 1~2위 종목인 삼전닉스 주가는 마치 코스닥 테마주인 양 폭등과 폭락을 반복했는데, 지난 6월 23일 코스피가 10% 가까이 폭락하자 단일종목 레버리지 ETF가 증시 변동성을 증폭시키고 있다는...",
-      "link": "https://www.thepublic.kr/news/articleView.html?idxno=333199",
-      "naver_link": "https://www.thepublic.kr/news/articleView.html?idxno=333199",
+      "title": "국장 투자 심리 55점까지 올라… 최근 72거래일 중 가장 높다",
+      "description": "코스피·코스닥이 떨어지면 돈을 버는 인버스 ETF에서는 280억 원이 빠졌고 지수가 오르면 두 배로 버는 레버리지 ETF에는 727억 원이 들어왔다. 1월 14일 만기인 코스피200 옵션은 남은 계약 가운데 하락에 대비하는...",
+      "link": "https://www.tokenpost.kr/news/economy/460199",
+      "naver_link": "https://www.tokenpost.kr/news/economy/460199",
       "published_at": "Fri, 25 Dec 2026 09:22:00 +0900",
       "categories": [
         "kosdaq"
@@ -2261,6 +2595,19 @@
       ]
     },
     {
+      "title": "코스닥 커버드콜 ETF 3600억 넘어…3사 경쟁 본격화",
+      "description": "경쟁이 코스닥으로 번지고 있다. 키움투자자산운용과 KB자산운용에 이어 삼성자산운용이 연말 신규... 25일 ETF 정보 서비스 ETF체크에 따르면 국내 상장 코스닥 커버드콜 ETF 3종의 순자산 합계는 24일 조회 기준...",
+      "link": "https://www.etoday.co.kr/news/view/2665261",
+      "naver_link": "https://www.etoday.co.kr/news/view/2665261",
+      "published_at": "Fri, 25 Dec 2026 08:28:00 +0900",
+      "categories": [
+        "kosdaq"
+      ],
+      "queries": [
+        "코스닥"
+      ]
+    },
+    {
       "title": "[뉴욕마켓워치] 산타랠리 첫날 美中 충돌 불안감…주식↑달러↓채권 혼...",
       "description": "미국 국채가격은 보합권 혼조세를 나타냈다. 단기물은 소폭 강세를 보인 가운데 수익률곡선은 약간... 미국 연방준비제도(Fed·연준)의 추가 금리 인상 전망이 이미 시장 가격에 상당 부분 반영됐다는 인식도 달러...",
       "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451318",
@@ -2271,6 +2618,45 @@
       ],
       "queries": [
         "미국 국채 금리 연준"
+      ]
+    },
+    {
+      "title": "한화엔진 1%대 하락…조선기자재·LNG주 혼조, HD현대마린엔진·성광벤드...",
+      "description": "코스피는 22.99포인트(0.44%) 오른 5,246.43, 코스닥은 3.30포인트(0.45%) 내린 737.23으로 장을 마쳤다. 한국카본(017960)은 13,660원으로 70원(0.51%) 내린 뒤 애프터마켓에서 13,730원으로 전일 종가와 같은 보합을...",
+      "link": "https://www.cbci.co.kr/news/articleView.html?idxno=639171",
+      "naver_link": "https://www.cbci.co.kr/news/articleView.html?idxno=639171",
+      "published_at": "Fri, 25 Dec 2026 08:20:00 +0900",
+      "categories": [
+        "kosdaq"
+      ],
+      "queries": [
+        "코스닥"
+      ]
+    },
+    {
+      "title": "김수진 “수도권에 갇힌 벤처생태계…지역 기반 혁신축 키워야”",
+      "description": "김 원장이 임기 중 내건 목표는 ‘부산 1호 유니콘(기업가치 1조원 이상의 비상장 기업)’과 ‘코스닥 IPO 성공기업 2곳’을 배출하는 것이다. 지역 스타트업이 지속적으로 투자를 받고, 대기업과 공공기관을 통해 기술...",
+      "link": "https://www.sedaily.com/article/20130787?ref=naver",
+      "naver_link": "https://n.news.naver.com/mnews/article/011/0004696518?sid=110",
+      "published_at": "Fri, 25 Dec 2026 08:00:00 +0900",
+      "categories": [
+        "kosdaq"
+      ],
+      "queries": [
+        "코스닥"
+      ]
+    },
+    {
+      "title": "\"아직 늦지 않았다\"…최대 198만원 돌려받는 연말정산 꿀팁[연말 절세 막...",
+      "description": "주택청약종합저축과 코스닥벤처펀드 등의 공제 혜택도 중복으로 받을 수 있다. 연금저축·IRP 900만원까지... 코스닥벤처펀드 올해부터 매년 200만원 소득공제 가능 연금계좌 세액공제 한도를 모두 채운 고소득...",
+      "link": "https://www.newsis.com/view/NISX20261224_0003923632",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014406394?sid=101",
+      "published_at": "Fri, 25 Dec 2026 08:00:00 +0900",
+      "categories": [
+        "kosdaq"
+      ],
+      "queries": [
+        "코스닥"
       ]
     },
     {
@@ -2287,6 +2673,45 @@
       ]
     },
     {
+      "title": "티맵, 6000억원에 팔렸다..골드만삭스 경영권 인수",
+      "description": "SK스퀘어는 코스닥 상장사 드림어스컴퍼니, 인크로스 등의 지분을 매각했고, 지난 6월에는 원스토어 지분도 팔았다. SK스퀘어는 \"2대 주주로서 티맵모빌리티의 미래...",
+      "link": "http://www.breaknews.com/1264053",
+      "naver_link": "http://www.breaknews.com/1264053",
+      "published_at": "Fri, 25 Dec 2026 07:56:00 +0900",
+      "categories": [
+        "kosdaq"
+      ],
+      "queries": [
+        "코스닥"
+      ]
+    },
+    {
+      "title": "에프엔씨엔터 0.9%대 상승…엔터·K팝주 혼조, 디어유 1%대 하락",
+      "description": "같은 날 코스피는 5,246.43으로 22.99포인트(0.44%) 올랐고, 코스닥은 737.23으로 3.30포인트(0.45%) 내렸다. 디어유(376300)는 20,200원으로 400원(1.94%) 내린 뒤 애프터마켓에서 20,250원으로 350원(1.70%) 하락하며...",
+      "link": "https://www.cbci.co.kr/news/articleView.html?idxno=639170",
+      "naver_link": "https://www.cbci.co.kr/news/articleView.html?idxno=639170",
+      "published_at": "Fri, 25 Dec 2026 07:46:00 +0900",
+      "categories": [
+        "kosdaq"
+      ],
+      "queries": [
+        "코스닥"
+      ]
+    },
+    {
+      "title": "미국증시 산타랠리 첫날 상승…트럼프 반도체 규제에 SK하이닉스 ADR·마...",
+      "description": "국내 증시는 지난 24일 코스피가 0.44% 상승한 5,246.43에 마감했지만 코스닥은 0.45% 하락한 737.23을 기록했다. 원·달러 환율은 제공된 24일 집계 기준 전일보다 4.5원 내린 1,334원을 나타냈다. 미국증시의 전반적인...",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16309049",
+      "naver_link": "https://www.topstarnews.net/news/articleView.html?idxno=16309049",
+      "published_at": "Fri, 25 Dec 2026 07:42:00 +0900",
+      "categories": [
+        "kosdaq"
+      ],
+      "queries": [
+        "코스닥"
+      ]
+    },
+    {
       "title": "[뉴욕증시] 산타랠리 첫날 상승, 반도체만 울상···불확실성 증대 '불...",
       "description": "연준의 내년 초 금리 인상 경로에 변수로 작용할 가능성도 그만큼 높아졌다. 이에 채권시장에서 글로벌벤치마크인 10년 만기 미국 국채 금리는 5.03%를 기록해 심리적 저항선 5%를 웃돌았다. 미달러화는 약세였다....",
       "link": "https://www.seoulfn.com/news/articleView.html?idxno=646862",
@@ -2300,10 +2725,10 @@
       ]
     },
     {
-      "title": "[삼성 DS노조 해부] ⑧ '영업익 N% 도미노' 재계 강타…주총·교섭·수사...",
-      "description": "국내 대표 기업인 삼성전자가 총파업 직전 10년간 상한 없는 이익 분배에 합의하자 조선, 바이오, 전선, IT... 주주운동본부는 삼성전자 주식이 다수 근로자에게 분산되면 원상회복이 어렵다며 판결 전 지급 중단을...",
-      "link": "https://www.financialpost.co.kr/news/articleView.html?idxno=308771",
-      "naver_link": "https://www.financialpost.co.kr/news/articleView.html?idxno=308771",
+      "title": "[이재명 경제학⑤] 수출 1조달러 시대의 역설…성장 과실은 어디로",
+      "description": "주식시장의 활성화는 가계의 자산 증식에 기여할 수 있지만 금융자산 보유 규모에 따른 자산 격차를 확대할... 에임드바이오 대표이사, 이라원 비주그룹 대표이사, 한호동 한성엔지니어링 회장, 윤진식 무역협회장. 2026....",
+      "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451310",
+      "naver_link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451310",
       "published_at": "Fri, 25 Dec 2026 07:02:00 +0900",
       "categories": [
         "bio"
@@ -2313,10 +2738,10 @@
       ]
     },
     {
-      "title": "[이재명 경제학⑤] 수출 1조달러 시대의 역설…성장 과실은 어디로",
-      "description": "주식시장의 활성화는 가계의 자산 증식에 기여할 수 있지만 금융자산 보유 규모에 따른 자산 격차를 확대할... 에임드바이오 대표이사, 이라원 비주그룹 대표이사, 한호동 한성엔지니어링 회장, 윤진식 무역협회장. 2026....",
-      "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451310",
-      "naver_link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451310",
+      "title": "[삼성 DS노조 해부] ⑧ '영업익 N% 도미노' 재계 강타…주총·교섭·수사...",
+      "description": "국내 대표 기업인 삼성전자가 총파업 직전 10년간 상한 없는 이익 분배에 합의하자 조선, 바이오, 전선, IT... 주주운동본부는 삼성전자 주식이 다수 근로자에게 분산되면 원상회복이 어렵다며 판결 전 지급 중단을...",
+      "link": "https://www.financialpost.co.kr/news/articleView.html?idxno=308771",
+      "naver_link": "https://www.financialpost.co.kr/news/articleView.html?idxno=308771",
       "published_at": "Fri, 25 Dec 2026 07:02:00 +0900",
       "categories": [
         "bio"
@@ -3135,10 +3560,10 @@
       ]
     },
     {
-      "title": "애드바이오텍, 신사업 구조 정비…사업 확장 여력 확보",
-      "description": "24일 애드바이오텍은 디지털 광고대행사 드림인사이트 주식 311만5871주(18.55%) 전량을 바이오비쥬에 80억원에 양도하기로 했다고 공시했다. 주식 양도와 매각대금 수령 예정일은 이날이다. 지난 2일 드림인사이트 지분...",
-      "link": "https://www.press9.kr/news/articleView.html?idxno=91008",
-      "naver_link": "https://www.press9.kr/news/articleView.html?idxno=91008",
+      "title": "하림, '공공재'로 승계 완성?…7조 양재 개발, 김홍국 장남이 최대 수혜",
+      "description": "한국바이오텍이 보유한 하림지주 주식은 지난해 말 2016만주에서 올해 9월 말 2095만6300주로 79만6300주 늘었다. 주식 매입에는 기존에 보유한 하림지주 주식을 담보로 빌린 돈까지 동원했다. 지난달 24일 공시된 주식...",
+      "link": "http://www.4th.kr/news/articleView.html?idxno=2124895",
+      "naver_link": "http://www.4th.kr/news/articleView.html?idxno=2124895",
       "published_at": "Thu, 24 Dec 2026 17:02:00 +0900",
       "categories": [
         "bio"
@@ -3148,10 +3573,10 @@
       ]
     },
     {
-      "title": "하림, '공공재'로 승계 완성?…7조 양재 개발, 김홍국 장남이 최대 수혜",
-      "description": "한국바이오텍이 보유한 하림지주 주식은 지난해 말 2016만주에서 올해 9월 말 2095만6300주로 79만6300주 늘었다. 주식 매입에는 기존에 보유한 하림지주 주식을 담보로 빌린 돈까지 동원했다. 지난달 24일 공시된 주식...",
-      "link": "http://www.4th.kr/news/articleView.html?idxno=2124895",
-      "naver_link": "http://www.4th.kr/news/articleView.html?idxno=2124895",
+      "title": "애드바이오텍, 신사업 구조 정비…사업 확장 여력 확보",
+      "description": "24일 애드바이오텍은 디지털 광고대행사 드림인사이트 주식 311만5871주(18.55%) 전량을 바이오비쥬에 80억원에 양도하기로 했다고 공시했다. 주식 양도와 매각대금 수령 예정일은 이날이다. 지난 2일 드림인사이트 지분...",
+      "link": "https://www.press9.kr/news/articleView.html?idxno=91008",
+      "naver_link": "https://www.press9.kr/news/articleView.html?idxno=91008",
       "published_at": "Thu, 24 Dec 2026 17:02:00 +0900",
       "categories": [
         "bio"
@@ -3267,11 +3692,102 @@
       ]
     },
     {
+      "title": "코스피, 미·중 무역휴전 연장에 5,246선 상승...삼성전자·현대차 강세",
+      "description": "기관 1조5천억원 순매수...외국인·개인 동반 매도 CES 2027 앞두고 피지컬 AI 기대감...현대차그룹주 상승... 간밤 뉴욕증시에서는 다우존스30 산업평균지수가 0.65%, 스탠더드앤드푸어스(S&P)500지수가 0.82%, 나스닥...",
+      "link": "https://www.m-economynews.com/news/article.html?no=74789",
+      "naver_link": "https://www.m-economynews.com/news/article.html?no=74789",
+      "published_at": "Thu, 24 Dec 2026 16:46:00 +0900",
+      "categories": [
+        "korea_flow"
+      ],
+      "queries": [
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
+      "title": "[오늘증시] 코스피, 기관 1.5조원 매수에도 0.44% 상승 그쳐…외국인 하...",
+      "description": "미국과 중국의 무역휴전 연장 소식에 국내 증시가 상승세를 보였지만 코스피의 오름폭은 0.4%대에 머물렀다. 기관투자자가 1조5000억원 넘게 순매수하며 지수를 떠받쳤으나 외국인이 하루 만에 매도세로 돌아서면서...",
+      "link": "http://www.queen.co.kr/news/articleView.html?idxno=468537",
+      "naver_link": "http://www.queen.co.kr/news/articleView.html?idxno=468537",
+      "published_at": "Thu, 24 Dec 2026 16:46:00 +0900",
+      "categories": [
+        "korea_flow"
+      ],
+      "queries": [
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
       "title": "[증시in&put] 코스피, 미중 무역 휴전 연장···5240선 마감",
       "description": "유가증권시장에서 기관은 1조5442억원을 순매수했다. 반면 외국인과 개인은 각각 3930억원, 1조1824억원을 순매도했다. 전날 14거래일 만에 순매수로 돌아섰던 외국인은 하루 만에 다시 매도 우위를 기록했다....",
       "link": "http://www.finomy.com/news/articleView.html?idxno=271090",
       "naver_link": "http://www.finomy.com/news/articleView.html?idxno=271090",
       "published_at": "Thu, 24 Dec 2026 16:46:00 +0900",
+      "categories": [
+        "korea_flow"
+      ],
+      "queries": [
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
+      "title": "성탄절 전 힘 빠진 반등…외국인, 코스피 언제까지 팔까 [증시 인사이트...",
+      "description": "'증시 인사이트' - 유창희 유스탁 대표, 정경민 IBK투자증권 분당센터 팀장 내일(25일) 성탄절로 휴장을... 코스피, 기관 매수세에도 외국인 매도에 상승폭 축소 - 코스닥, 美 기술주 반등에 상승 출발 후 하락 전환 - 美...",
+      "link": "https://biz.sbs.co.kr/article_hub/20000354964?division=NAVER",
+      "naver_link": "https://n.news.naver.com/mnews/article/374/0000551298?sid=101",
+      "published_at": "Thu, 24 Dec 2026 16:44:00 +0900",
+      "categories": [
+        "korea_flow"
+      ],
+      "queries": [
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
+      "title": "[오늘의 주목주] 'CES 휴머노이드 공개 기대' LG전자 주가 5%대 올라, 코...",
+      "description": "국내 증시 시가총액 상위 종목 가운데 이날 정규거래 시간 주가가 크게 움직인 종목들. 24일 오후 3시30분... 시장에서 기관투자자는 1조5424억 원어치를 순매수하며 지수 상승을 이끌었다. 외국인투자자는 3938억...",
+      "link": "https://www.businesspost.co.kr/BP?command=article_view&num=455307",
+      "naver_link": "https://www.businesspost.co.kr/BP?command=article_view&num=455307",
+      "published_at": "Thu, 24 Dec 2026 16:42:00 +0900",
+      "categories": [
+        "korea_flow"
+      ],
+      "queries": [
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
+      "title": "코스피, 美·中 무역 휴전 연장에 이틀 연속 상승 '5240선 마감'…코스닥...",
+      "description": "기관이 1조5000억원 넘게 순매수하면서 장중 5300선에 근접했으나 외국인과 개인의 동반 매도로... 유지했다\"며 \"국내 증시는 외국인의 매수 우위 전환이 이뤄지지 않은 가운데 반도체주의 상승폭도 제한돼...",
+      "link": "http://www.newsprime.co.kr/news/article.html?no=760754",
+      "naver_link": "http://www.newsprime.co.kr/news/article.html?no=760754",
+      "published_at": "Thu, 24 Dec 2026 16:42:00 +0900",
+      "categories": [
+        "korea_flow"
+      ],
+      "queries": [
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
+      "title": "미중 무역휴전 연장 소식에…코스피 이틀 연속 상승",
+      "description": "이날 장을 마친 서울 중구 하나은행 딜링룸 현황판에 코스피 지수 등 증시 현황이 표시되고 있다. 미... 코스닥 시장에선 외국인과 개인이 각각 338억 원, 588억 원을 순매수했습니다. 기관은 507억 원을...",
+      "link": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908925&plink=ORI&cooper=NAVER",
+      "naver_link": "https://n.news.naver.com/mnews/article/055/0001412944?sid=101",
+      "published_at": "Thu, 24 Dec 2026 16:42:00 +0900",
+      "categories": [
+        "korea_flow"
+      ],
+      "queries": [
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
+      "title": "크리스마스 이브 코스피, 미·중 무역 휴전 연장에 소폭 상승",
+      "description": "코스닥시장에서 개인은 589억원, 외국인은 344억원을 각각 순매수했다. 반면 기관은 507억원을 순매도했다. 증권업계에서는 국내 증시가 올해 말까지 숨고르기에 들어갈 것이라는 전망이 나온다. 김기백...",
+      "link": "https://news.bizwatch.co.kr/article/market/2026/12/24/0032",
+      "naver_link": "https://n.news.naver.com/mnews/article/648/0000053785?sid=101",
+      "published_at": "Thu, 24 Dec 2026 16:42:00 +0900",
       "categories": [
         "korea_flow"
       ],
@@ -3294,16 +3810,83 @@
       "thumbnail_url": "https://cdn.weeklytoday.com/news/thumbnail/202612/806907_1013736_3626_v150.jpg"
     },
     {
+      "title": "코스피, 기관 1.5조 매수에 5240선 마감…외인 하루 만에 '팔자'",
+      "description": "뉴욕증시 강세에 힘입어 69.88포인트(1.34%) 상승한 5293.32로 출발했으나 외국인과 개인의 매도 물량이 늘면서 장 초반 상승분을 상당 부분 반납했다. 유가증권시장에서 기관은 1조5442억원어치를 순매수했다. 반면...",
+      "link": "https://www.newsian.co.kr/news/articleView.html?idxno=103853",
+      "naver_link": "https://www.newsian.co.kr/news/articleView.html?idxno=103853",
+      "published_at": "Thu, 24 Dec 2026 16:38:00 +0900",
+      "categories": [
+        "korea_flow"
+      ],
+      "queries": [
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
+      "title": "코스피, 美 반도체 불확실성 완화에 강보합…기관 1.5조 '사자'",
+      "description": "투자자별로 보면 기관이 1조5424억원을 순매수하며 지수 상승을 이끌었다. 반면 개인과 외국인은 각각... 이경민 대신증권 연구원은 \"미·중 무역갈등 완화 기대가 반도체 업종 투자심리를 개선하며 증시 상방...",
+      "link": "https://www.newsworks.co.kr/news/articleView.html?idxno=908076",
+      "naver_link": "https://www.newsworks.co.kr/news/articleView.html?idxno=908076",
+      "published_at": "Thu, 24 Dec 2026 16:36:00 +0900",
+      "categories": [
+        "korea_flow"
+      ],
+      "queries": [
+        "외국인 기관 순매수 증시"
+      ]
+    },
+    {
       "title": "[코스피 지수선물 옵션] 반도체·자동차 웃고 배터리·바이오 울었다…...",
       "description": "국내 개별주식선물 시장에서 24일 반도체와 자동차, 전기전자 종목이 상대적으로 강한 흐름을 보인 반면 2차전지와 방산, 일부 바이오 종목은 하락했다. 삼성전자와 SK하이닉스 등 반도체 대표 종목의 선물 가격이 오른...",
       "link": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=517830",
       "naver_link": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=517830",
       "published_at": "Thu, 24 Dec 2026 16:36:00 +0900",
       "categories": [
-        "battery"
+        "battery",
+        "bio"
       ],
       "queries": [
-        "2차전지 주식"
+        "2차전지 주식",
+        "바이오 주식"
+      ]
+    },
+    {
+      "title": "'외환' 강점의 하나은행...'인천경제자유구역' 시너지 기대감",
+      "description": "외화 관리(원화 환급과 통장 보관·송금, 해외 주식 투자 등)도 쉽다. ◇ 인천경제자유구역 '청라 금융타운' 넘어 송도 외국기업 수요 확보 가능성 송도 바이오·신산업 입주 기업을 중심으로 한 외국계 금융 수요와의...",
+      "link": "https://news.ifm.kr/news/articleView.html?idxno=488313",
+      "naver_link": "https://news.ifm.kr/news/articleView.html?idxno=488313",
+      "published_at": "Thu, 24 Dec 2026 16:36:00 +0900",
+      "categories": [
+        "bio"
+      ],
+      "queries": [
+        "바이오 주식"
+      ]
+    },
+    {
+      "title": "타임X AI, 543억원 영구 CB 발행…차입금 줄이고 재무구조 개선",
+      "description": "전환 시 발행 가능한 주식은 2870만7684주로 공시상 기존 발행주식총수의 63.77%에 해당한다. 바이오 사업에서는 알츠하이머 혈액진단 키트 '알츠온 플러스(AlzOn+)'의 미국 시장 진출을 추진하고 있다. 회사에 따르면...",
+      "link": "https://www.etnews.com/20261224000193",
+      "naver_link": "https://n.news.naver.com/mnews/article/030/0003500573?sid=105",
+      "published_at": "Thu, 24 Dec 2026 16:33:00 +0900",
+      "categories": [
+        "bio"
+      ],
+      "queries": [
+        "바이오 주식"
+      ]
+    },
+    {
+      "title": "지투지바이오, 메타바이오메드 공개매수 무산…\"공동개발, 합작법인 설...",
+      "description": "당시 메타바이오메드는 최대 176억원을 들여 자사주 최대 320만주(발행주식총수 대비 12.04%)를 주당 5500원에 매입해 전량 소각할 계획이라고 밝혔다. 해당 자사주 공개매수는 22일부터 내년 1월 11일까지 진행된다. 이...",
+      "link": "https://www.medigatenews.com/news/3368778967",
+      "naver_link": "https://www.medigatenews.com/news/3368778967",
+      "published_at": "Thu, 24 Dec 2026 16:29:00 +0900",
+      "categories": [
+        "bio"
+      ],
+      "queries": [
+        "바이오 주식"
       ]
     },
     {
@@ -3340,10 +3923,12 @@
       "naver_link": "https://n.news.naver.com/mnews/article/648/0000053783?sid=101",
       "published_at": "Thu, 24 Dec 2026 16:00:00 +0900",
       "categories": [
-        "battery"
+        "battery",
+        "bio"
       ],
       "queries": [
-        "2차전지 주식"
+        "2차전지 주식",
+        "바이오 주식"
       ]
     },
     {
@@ -3357,6 +3942,32 @@
       ],
       "queries": [
         "미국 국채 금리 연준"
+      ]
+    },
+    {
+      "title": "[마감시황] 크리스마스이브에도 외국인 '팔자'…코스피 강보합 마감",
+      "description": "반면 LG에너지솔루션(-3.15%), 삼성바이오로직스(-0.97%), 삼성생명(-0.89%) 등은 하락했다. 이날 국내 증시의... SK하이닉스 미국 주식예탁증서(ADR) 역시 1.72% 올랐다. 이경민 대신증권 연구원은 \"도널드 트럼프 미국...",
+      "link": "https://www.ajunews.com/view/20261224155058565",
+      "naver_link": "https://www.ajunews.com/view/20261224155058565",
+      "published_at": "Thu, 24 Dec 2026 15:56:00 +0900",
+      "categories": [
+        "bio"
+      ],
+      "queries": [
+        "바이오 주식"
+      ]
+    },
+    {
+      "title": "\"항체 넘어 펩타이드까지\"…삼성바이오, 독자경영 첫해 '종합 CDMO' 초석...",
+      "description": "삼성바이오로직스는 펩타이드 개발·생산 기술뿐 아니라 기존 고객사와 해외 생산거점도 함께 확보하게 된다. 지난달 5일 발표한 공개매수 최종 결과에 따르면 매수 대상 주식의 97.98%가 응모해 소수주주 잔여지분...",
+      "link": "https://www.ziksir.com/news/articleView.html?idxno=158426",
+      "naver_link": "https://www.ziksir.com/news/articleView.html?idxno=158426",
+      "published_at": "Thu, 24 Dec 2026 15:40:00 +0900",
+      "categories": [
+        "bio"
+      ],
+      "queries": [
+        "바이오 주식"
       ]
     },
     {
@@ -3411,7 +4022,7 @@
       "queries": [
         "IT 산업"
       ],
-      "thumbnail_url": "https://www.fntoday.co.kr/news/thumbnail/202612/411411_330682_5258_v150.jpg"
+      "thumbnail_url": "https://cdn.fntoday.co.kr/news/thumbnail/202612/411411_330682_5258_v150.jpg"
     },
     {
       "title": "[인더컴퍼니] 삼성SDS, AI 보안시장 성장에 주목…증권가 “내년 영업익...",
@@ -3835,6 +4446,32 @@
       ]
     },
     {
+      "title": "미국증시 반등, 나스닥 2만5000선 회복…엔비디아 급등에도 남은 위험은",
+      "description": "미국 연방준비제도(Fed·연준)의 물가 목표인 2%와도 상당한 격차가 있다. 11월 개인소비지출은 전월 대비 0.4%, 개인소득은 0.3% 증가했다. 미국 국채금리도 상승했다. 미국 재무부에 따르면 10년물 국채금리는 전날...",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16308213",
+      "naver_link": "https://www.topstarnews.net/news/articleView.html?idxno=16308213",
+      "published_at": "Thu, 24 Dec 2026 06:56:00 +0900",
+      "categories": [
+        "us_rates"
+      ],
+      "queries": [
+        "미국 국채 금리 연준"
+      ]
+    },
+    {
+      "title": "美 PCE 불안에도...유가 '추락' 속, 금값·은값 '상승'",
+      "description": "이날 공개된 PCE 물가지수 불안은 미국 연방준비제도(연준)의 추가 금리인상 가능성을 키우는 요인이다. 이에 이날 당장 미국 10년물 국채금리가 오르고 달러가치도 절상됐다. 그러나 이날 국제 유가가 크게 떨어진...",
+      "link": "http://www.choicenews.co.kr/news/articleView.html?idxno=174301",
+      "naver_link": "http://www.choicenews.co.kr/news/articleView.html?idxno=174301",
+      "published_at": "Thu, 24 Dec 2026 06:36:00 +0900",
+      "categories": [
+        "us_rates"
+      ],
+      "queries": [
+        "미국 국채 금리 연준"
+      ]
+    },
+    {
       "title": "[N2 모닝 경제 브리핑-12월 24일] 美 증시, 반도체주 반등에 3대 지수 동...",
       "description": "1월 국고채 발행계획(17시) [금융위원회] - 위원장 주간업무회의 겸 제4회 금융위人상 시상식... (15시) [한국은행] - 2026년 12월 소비자동향조사 결과(6시) - (보도참고) 2027년 1월 통화안정증권 발행계획(17시)...",
       "link": "https://www.news2day.co.kr/article/20261223500056",
@@ -3845,6 +4482,19 @@
       ],
       "queries": [
         "국고채 금리 한국은행"
+      ]
+    },
+    {
+      "title": "뉴욕증시, 반도체주 반등에 일제히 상승…나스닥 2만 5,000선 회복",
+      "description": "미국의 3분기 경제성장률이 4.3%를 기록한 가운데 시장에서는 연준이 2027년에도 추가 금리 인상에 나설 가능성에 주목하고 있다. 미국 국채 10년물 수익률은 5.03% 수준을 나타냈다. 업종별로는 기술주뿐 아니라 금융과...",
+      "link": "https://www.jemin.com/news/articleView.html?idxno=854733",
+      "naver_link": "https://www.jemin.com/news/articleView.html?idxno=854733",
+      "published_at": "Thu, 24 Dec 2026 06:10:00 +0900",
+      "categories": [
+        "us_rates"
+      ],
+      "queries": [
+        "미국 국채 금리 연준"
       ]
     },
     {
@@ -3861,6 +4511,32 @@
       ]
     },
     {
+      "title": "美 국채수익률 상승…PCE 물가 예상 상회에 10년물 5.03%",
+      "description": "미국 국채수익률이 상승했다. 중앙은행 연방준비제도(연준)가 선호하는 인플레이션 지표가 시장 예상을 웃돌면서 추가 금리 인상 전망에 힘이 실렸다. 23일(현지시간) 오후 3시28분 기준 미국 10년 만기...",
+      "link": "https://www.news1.kr/world/international-economy/6397293",
+      "naver_link": "https://n.news.naver.com/mnews/article/421/0009362829?sid=101",
+      "published_at": "Thu, 24 Dec 2026 05:48:00 +0900",
+      "categories": [
+        "us_rates"
+      ],
+      "queries": [
+        "미국 국채 금리 연준"
+      ]
+    },
+    {
+      "title": "미 국채가 약보합…근원 PCE 예상 상회에 추가 인상 경계감",
+      "description": "이재헌 특파원 = 미국 국채 가격이 소폭 하락하고 있다. 연방준비제도(Fed·연준)가 선호하는 물가 지표가 시장 예상치를 소폭 웃돌면서 내년도 추가 금리 인상 전망에 대한 경계감이 이어지고 있다. 미국채...",
+      "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451111",
+      "naver_link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451111",
+      "published_at": "Thu, 24 Dec 2026 01:24:00 +0900",
+      "categories": [
+        "us_rates"
+      ],
+      "queries": [
+        "미국 국채 금리 연준"
+      ]
+    },
+    {
       "title": "3만→4만 달러 12년…내년 5만 달러 이끄는 반도체",
       "description": "재경부에 따르면 명목GDP에서 반도체 등 정보기술(IT) 산업이 차지하는 비중은 지난해 9%에서 올해 1~3분기 23.1%로 뛰었다. 이원복 산업연구원 부연구위원은 “반도체 가격 하락의 충격을 흡수할 수 있도록 다른...",
       "link": "https://www.joongang.co.kr/article/25490364",
@@ -3871,6 +4547,58 @@
       ],
       "queries": [
         "IT 산업"
+      ]
+    },
+    {
+      "title": "[종합] 美 11월 PCE 물가 3.8% 상승, 예상 상회…내년 추가 금리 인상 압...",
+      "description": "나타나면서 연준의 내년 초 추가 금리 인상 전망에 힘이 실리는 모습이다. 경제지표 발표 이후 미국 주가지수 선물은 하방 압력을 받았으며 국채 수익률은 상승했다. 맨해튼 슈퍼마켓에서 상품을 가득 담은 쇼핑카트...",
+      "link": "https://www.newspim.com/news/view/20261223001389",
+      "naver_link": "https://www.newspim.com/news/view/20261223001389",
+      "published_at": "Wed, 23 Dec 2026 23:02:00 +0900",
+      "categories": [
+        "us_rates"
+      ],
+      "queries": [
+        "미국 국채 금리 연준"
+      ]
+    },
+    {
+      "title": "미국증시 전망, PCE 물가 3.8%에도 선물 상승…근원물가·반도체 규제 변...",
+      "description": "높아지면서 미국 연방준비제도(Fed·연준)의 추가 금리 인상 가능성이 커지고 있다. 23일(현지시간) 미국... 미국 국채금리와 달러화 움직임도 국내증시의 외국인 수급에 영향을 미칠 수 있다. 미국 금리 상승과 달러...",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16308118",
+      "naver_link": "https://www.topstarnews.net/news/articleView.html?idxno=16308118",
+      "published_at": "Wed, 23 Dec 2026 22:52:00 +0900",
+      "categories": [
+        "us_rates"
+      ],
+      "queries": [
+        "미국 국채 금리 연준"
+      ]
+    },
+    {
+      "title": "뉴욕증시 프리뷰, 美 PCE 물가 앞두고 선물 소폭 상승…반도체주 혼조·...",
+      "description": "글로벌 채권 금리의 벤치마크인 10년 만기 미국 국채 수익률은 5.026%로 1.5bp(1bp=0.01%포인트) 상승하고 있다. 연준의 통화정책에 민감한 2년 만기 국채 수익률도 4.854%로 소폭 상승 중이며, 30년 만기 국채 수익률은 5.419%로...",
+      "link": "https://www.newspim.com/news/view/20261223001340",
+      "naver_link": "https://www.newspim.com/news/view/20261223001340",
+      "published_at": "Wed, 23 Dec 2026 22:10:00 +0900",
+      "categories": [
+        "us_rates"
+      ],
+      "queries": [
+        "미국 국채 금리 연준"
+      ]
+    },
+    {
+      "title": "[서학개미 레이더] 엔비디아 ‘AA-’ 강등…10년물 5.02%에 PCE 겹쳤다",
+      "description": "엔비디아(NVDA) 주가가 신용등급 강등과 5%대 미국 국채금리, 오늘 밤 물가 지표라는 악재 세 가지를... 있다.금리 부담도 만만치 않다. 연준은 지난 9일 기준금리를 4.00~4.25%로 올리면서 2027년 추가 긴축...",
+      "link": "http://coinreaders.com/280815",
+      "naver_link": "http://coinreaders.com/280815",
+      "published_at": "Wed, 23 Dec 2026 21:34:00 +0900",
+      "categories": [
+        "us_rates"
+      ],
+      "queries": [
+        "미국 국채 금리 연준"
       ]
     },
     {
@@ -3932,10 +4660,12 @@
       "naver_link": "https://n.news.naver.com/mnews/article/011/0004696052?sid=101",
       "published_at": "Wed, 23 Dec 2026 18:04:00 +0900",
       "categories": [
-        "korea_rates"
+        "korea_rates",
+        "us_rates"
       ],
       "queries": [
-        "국고채 금리 한국은행"
+        "국고채 금리 한국은행",
+        "미국 국채 금리 연준"
       ]
     },
     {
@@ -4316,6 +5046,58 @@
       ]
     },
     {
+      "title": "한은 “글로벌 국채금리, 내년에도 높을 전망... 주가 급등락 가능성”",
+      "description": "한은, 2026년 하반기 금융안정보고서 발표 한국은행이 주요국의 국채금리가 상당 기간 높은 수준을 지속할... 국채금리가 100bp(1bp=0.01%포인트) 상승 시 우리나라 국고채 금리는 평균 72bp 올랐다. 이는 한국만 긴축적인 때...",
+      "link": "https://biz.chosun.com/policy/policy_sub/2026/12/23/ZHZGQQPQHNB75P7YUN24GIO7LU/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+      "naver_link": "https://n.news.naver.com/mnews/article/366/0001213545?sid=101",
+      "published_at": "Wed, 23 Dec 2026 11:01:00 +0900",
+      "categories": [
+        "korea_rates"
+      ],
+      "queries": [
+        "국고채 금리 한국은행"
+      ]
+    },
+    {
+      "title": "한은, 세 차례 금리인상에도 집값·빚 경고…금융불안지수 19.7",
+      "description": "한국은행은 우리나라 금융시스템이 글로벌 인공지능(AI) 투자와 주요국 통화·재정정책 관련 불확실성... 국고채 금리는 국내외 통화정책 긴축 등의 영향으로 큰 폭 상승한 뒤 상당폭 반락했다. 회사채 신용스프레드는...",
+      "link": "http://www.joseilbo.com/news/news_read.php?uid=582457&class=18&grp=",
+      "naver_link": "https://n.news.naver.com/mnews/article/123/0002396789?sid=101",
+      "published_at": "Wed, 23 Dec 2026 11:01:00 +0900",
+      "categories": [
+        "korea_rates"
+      ],
+      "queries": [
+        "국고채 금리 한국은행"
+      ]
+    },
+    {
+      "title": "'美 5%·日 3.1%' 국채금리 고공행진…한은 \"외국인 자금 유출 커질 수도...",
+      "description": "주요국 장기 국채금리가 20~30년 만에 높은 수준으로 치솟은 가운데 한국은행이 국내 중소기업의 자금조달... 국채금리가 내년에도 4%대 중후반 수준을 유지할 것으로 전망하고 있다. 국내 국고채금리도 글로벌...",
+      "link": "https://www.newsis.com/view/NISX20261223_0003920692",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014401779?sid=101",
+      "published_at": "Wed, 23 Dec 2026 11:00:00 +0900",
+      "categories": [
+        "korea_rates"
+      ],
+      "queries": [
+        "국고채 금리 한국은행"
+      ]
+    },
+    {
+      "title": "[2027년 눈여겨볼 이슈는] WGBI 편입 끝…외국인 국고채 수급 시험대",
+      "description": "한국은행의 기준금리 인상과 연중 국고채 금리 상승 역시 외국인의 적극적인 투자 확대에 우호적인 여건은 아니었다. 이런 상황에서 WGBI 편입에 따른 중장기 자금 유입은 기존 외국인 투자 수요의 위축에 따른 수급...",
+      "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451004",
+      "naver_link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4451004",
+      "published_at": "Wed, 23 Dec 2026 10:52:00 +0900",
+      "categories": [
+        "korea_rates"
+      ],
+      "queries": [
+        "국고채 금리 한국은행"
+      ]
+    },
+    {
       "title": "韓, 내년 1인당 GDP 5만달러 시대 가시권",
       "description": "명목 GDP에서 반도체 등 정보기술(IT) 산업이 차지하는 비중은 지난해 9.0%에서 올해 1~3분기 23.1%로 확대됐다. 그러나 성장의 성과가 가계소득으로 충분히 이어지지는 않고 있다. 올해 상반기 명목 국민총소득(GNI)...",
       "link": "https://www.newsinside.kr/news/articleView.html?idxno=5077712",
@@ -4339,6 +5121,19 @@
       ],
       "queries": [
         "2차전지 주식"
+      ]
+    },
+    {
+      "title": "증권사 8.6조 만기 온다…차환 땐 4%대 부담",
+      "description": "변수는 내년 금리다. 한국은행은 지난달 26일 기준금리를 연 3.25%로 올린 뒤 추가 인상의 시기 등을... 신한투자증권은 내년 국고채 3년물 금리 범위를 연 3.50~4.20%, 한화투자증권과 iM증권은 연 3.60~4.10%로...",
+      "link": "https://www.kbanker.co.kr/news/articleView.html?idxno=226735",
+      "naver_link": "https://www.kbanker.co.kr/news/articleView.html?idxno=226735",
+      "published_at": "Wed, 23 Dec 2026 10:10:00 +0900",
+      "categories": [
+        "korea_rates"
+      ],
+      "queries": [
+        "국고채 금리 한국은행"
       ]
     },
     {
@@ -4368,10 +5163,10 @@
       ]
     },
     {
-      "title": "공장 떠난 성수동에 IT·문화시설⋯자동차 정비공장 부지 개발",
-      "description": "김창규 서울시 도시공간본부장은 “이번 계획은 성수 일대의 문화공간에 대한 수요와 IT 산업변화에 대응하여 전시 및 업무 복합시설의 확충과 보행·녹지공간을 함께 개선하는 사업”이라며 “성수 근린공원과 연결된...",
-      "link": "https://www.etoday.co.kr/news/view/2664238",
-      "naver_link": "https://www.etoday.co.kr/news/view/2664238",
+      "title": "성수동 정비공장 부지에 13층 전시·IT 업무 복합시설 들어선다",
+      "description": "김창규 서울시 도시공간본부장은 \"이번 계획은 성수 일대의 문화공간에 대한 수요와 IT 산업 변화에 대응해 복합시설을 확충하고 녹지공간을 개선하는 사업\"이라며 \"시민이 체감할 수 있는 쾌적한 도시공간을 만들어...",
+      "link": "https://www.news1.kr/realestate/general/6395590",
+      "naver_link": "https://n.news.naver.com/mnews/article/421/0009360729?sid=101",
       "published_at": "Wed, 23 Dec 2026 10:00:00 +0900",
       "categories": [
         "it"
@@ -4381,10 +5176,10 @@
       ]
     },
     {
-      "title": "성수동 정비공장 부지에 13층 전시·IT 업무 복합시설 들어선다",
-      "description": "김창규 서울시 도시공간본부장은 \"이번 계획은 성수 일대의 문화공간에 대한 수요와 IT 산업 변화에 대응해 복합시설을 확충하고 녹지공간을 개선하는 사업\"이라며 \"시민이 체감할 수 있는 쾌적한 도시공간을 만들어...",
-      "link": "https://www.news1.kr/realestate/general/6395590",
-      "naver_link": "https://n.news.naver.com/mnews/article/421/0009360729?sid=101",
+      "title": "공장 떠난 성수동에 IT·문화시설⋯자동차 정비공장 부지 개발",
+      "description": "김창규 서울시 도시공간본부장은 “이번 계획은 성수 일대의 문화공간에 대한 수요와 IT 산업변화에 대응하여 전시 및 업무 복합시설의 확충과 보행·녹지공간을 함께 개선하는 사업”이라며 “성수 근린공원과 연결된...",
+      "link": "https://www.etoday.co.kr/news/view/2664238",
+      "naver_link": "https://www.etoday.co.kr/news/view/2664238",
       "published_at": "Wed, 23 Dec 2026 10:00:00 +0900",
       "categories": [
         "it"
@@ -4407,10 +5202,10 @@
       ]
     },
     {
-      "title": "\"삼전 덕분에\"…올연말 배당금 두둑한 효과 주목한 이유",
-      "description": "내러티브 주식이 지수 대비 압도적으로 성과가 좋았다고 평가했다. 그는 \"배당락일 직전 5거래일 구간에... 그러면서 배당락이 오히려 반도체 소부장, 바이오, 2차 전지, 엔터테인먼트 및 게임, 화장품(유통), 전력기기...",
-      "link": "http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612230030&t=NN",
-      "naver_link": "https://n.news.naver.com/mnews/article/215/0001277211?sid=101",
+      "title": "\"연말 배당락이 분기점…내년 성장스토리 있는 종목 주목\" [오늘의 보고...",
+      "description": "하나증권은 연말 배당락일 이후 한동안 성장 기대감이 큰 '내러티브(서사) 주식'이 시장 대비 초과 성과를... 이어 반도체 소부장, 바이오, 2차 전지, 엔터테인먼트 및 게임, 화장품, 전력기기, 통신부품, 로봇 등 성장...",
+      "link": "http://mbnmoney.mbn.co.kr/news/view?news_no=MM1005990054",
+      "naver_link": "http://mbnmoney.mbn.co.kr/news/view?news_no=MM1005990054",
       "published_at": "Wed, 23 Dec 2026 09:34:00 +0900",
       "categories": [
         "battery"
@@ -4420,10 +5215,10 @@
       ]
     },
     {
-      "title": "\"연말 배당락이 분기점…내년 성장스토리 있는 종목 주목\" [오늘의 보고...",
-      "description": "하나증권은 연말 배당락일 이후 한동안 성장 기대감이 큰 '내러티브(서사) 주식'이 시장 대비 초과 성과를... 이어 반도체 소부장, 바이오, 2차 전지, 엔터테인먼트 및 게임, 화장품, 전력기기, 통신부품, 로봇 등 성장...",
-      "link": "http://mbnmoney.mbn.co.kr/news/view?news_no=MM1005990054",
-      "naver_link": "http://mbnmoney.mbn.co.kr/news/view?news_no=MM1005990054",
+      "title": "\"삼전 덕분에\"…올연말 배당금 두둑한 효과 주목한 이유",
+      "description": "내러티브 주식이 지수 대비 압도적으로 성과가 좋았다고 평가했다. 그는 \"배당락일 직전 5거래일 구간에... 그러면서 배당락이 오히려 반도체 소부장, 바이오, 2차 전지, 엔터테인먼트 및 게임, 화장품(유통), 전력기기...",
+      "link": "http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612230030&t=NN",
+      "naver_link": "https://n.news.naver.com/mnews/article/215/0001277211?sid=101",
       "published_at": "Wed, 23 Dec 2026 09:34:00 +0900",
       "categories": [
         "battery"
@@ -4443,6 +5238,19 @@
       ],
       "queries": [
         "2차전지 주식"
+      ]
+    },
+    {
+      "title": "[오늘의 채권ㆍ외환 메모] (12월23일)",
+      "description": "회의실) ※한국은행 「금융안정보고서」(2026년 12월)(11:00) ※「금융안정보고서」 Ⅱ. 주요 현안 분석: 최근 금리상승이 금융시스템 안정에미치는 영향(11:00) ◇금융위원회 ※자금세탁방지...",
+      "link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4450956",
+      "naver_link": "https://news.einfomax.co.kr/news/articleView.html?idxno=4450956",
+      "published_at": "Wed, 23 Dec 2026 09:24:00 +0900",
+      "categories": [
+        "korea_rates"
+      ],
+      "queries": [
+        "국고채 금리 한국은행"
       ]
     },
     {
@@ -4524,6 +5332,19 @@
       ]
     },
     {
+      "title": "1인당 GDP 5만달러의 조건 '환율 1388.7원' … 채권시장은 강달러 경계",
+      "description": "국내 물가 상승세가 둔화하더라도 강달러에 따른 수입물가 부담과 자본 유출 우려는 한국은행의 통화정책 운용 여력을 제약하는 요인이다. 전날 국내 국고채 3년물 금리는 증시 약세 속에 5.3bp(1bp=0.01%포인트) 내린...",
+      "link": "https://biz.newdaily.co.kr/site/data/html/2026/12/23/2026122350028.html",
+      "naver_link": "https://biz.newdaily.co.kr/site/data/html/2026/12/23/2026122350028.html",
+      "published_at": "Wed, 23 Dec 2026 08:32:00 +0900",
+      "categories": [
+        "korea_rates"
+      ],
+      "queries": [
+        "국고채 금리 한국은행"
+      ]
+    },
+    {
       "title": "국립경국대, 경북형 AX 인재양성 본격화…인공지능혁신대학원 출범",
       "description": "앞서 아마존웹서비스(AWS)코리아, 업스테이지 등과 업무협약을 체결했으며, 삼성멀티캠퍼스와 경북IT융합산업기술원 등과 교육과정 연계도 추진하고 있다. 정태주 총장은 “AI를 활용해 주민 삶의 질을 높이고 지역...",
       "link": "https://biz.heraldcorp.com/article/10977867?ref=naver",
@@ -4550,15 +5371,30 @@
       ]
     },
     {
+      "title": "[2026결산⑤/핀테크] AI 중심 금융 대전환...보안체계·내부통제 시험대",
+      "description": "그러나 한국은행의 기준금리 인상으로 차주들의 이자 부담이 확대된 데다 은행에서 저축은행, 핀테크... 담합과 국고채 입찰 담합에 대한 과징금 부과 결정까지 이어지면서 금융권의 비용 부담과 법적 불확실성도...",
+      "link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=723882",
+      "naver_link": "https://www.digitaltoday.co.kr/news/articleView.html?idxno=723882",
+      "published_at": "Wed, 23 Dec 2026 07:30:00 +0900",
+      "categories": [
+        "korea_rates"
+      ],
+      "queries": [
+        "국고채 금리 한국은행"
+      ]
+    },
+    {
       "title": "[KFT 모닝 브리프] 2026.12.23 — 오늘 꼭 알아야 할 국내외 경제뉴스",
-      "description": "미 금리가 높은데도 국내 금리가 따라 오르지 못한 것은 채권시장이 대외 변수보다 주식시장 흐름에 더... 이차전지 소재 부진이 자회사 단독으로 감당하기 어려워 모회사가 흡수하는 단계로 넘어갔다는 해석이...",
+      "description": "한국 장이 미국보다 먼저 충격을 반영한 만큼 오늘 코스피가 이를 이어받을지 가늠할 수 있다. ④ [금리·채권] 국고채 3년물 3.5% 하회…환율은 나흘 만에 반등 22일 국고채 금리가 전 구간에서 내려 3년물이...",
       "link": "https://www.fntimes.com/html/view.php?ud=202612230708491738141825007d_18",
       "naver_link": "https://www.fntimes.com/html/view.php?ud=202612230708491738141825007d_18",
       "published_at": "Wed, 23 Dec 2026 07:26:00 +0900",
       "categories": [
+        "korea_rates",
         "battery"
       ],
       "queries": [
+        "국고채 금리 한국은행",
         "2차전지 주식"
       ]
     },
@@ -4573,6 +5409,19 @@
       ],
       "queries": [
         "IT 산업"
+      ]
+    },
+    {
+      "title": "하나증권, '하나증권V' 출시 기념 경품 페스티벌 성료 外",
+      "description": "동일 만기 국고채 시장금리보다 약 1.5%p가량 우대해 적용한다. 세전 은행 환산 수익률을 적용하는 경우 약... 인기 차트 10위권에 생활비 카드가 다수 포진한 가운데, 한국은행이 지난 15일 발표한 '물가안정목표...",
+      "link": "https://www.rcast.co.kr/news/articleView.html?idxno=32389",
+      "naver_link": "https://www.rcast.co.kr/news/articleView.html?idxno=32389",
+      "published_at": "Wed, 23 Dec 2026 07:00:00 +0900",
+      "categories": [
+        "korea_rates"
+      ],
+      "queries": [
+        "국고채 금리 한국은행"
       ]
     },
     {
@@ -4667,6 +5516,19 @@
       ]
     },
     {
+      "title": "내년 3.9% 성장 전망...반도체 호황, 로봇·AI로 잇는다 [2027 경제정책]",
+      "description": "명목 GDP에서 반도체를 포함한 IT 산업이 차지하는 비중은 지난해 9%에서 올해 1~3분기 23.1%까지 치솟았습니다. 반도체 경기가 꺾이면 우리 경제 전체가 휘청일 수 있다는 얘기입니다. [이형일 / 부총리 겸 재정경제부 장관...",
+      "link": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612220141&t=NNv",
+      "naver_link": "https://n.news.naver.com/mnews/article/215/0001277173?sid=101",
+      "published_at": "Tue, 22 Dec 2026 20:01:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
+      ]
+    },
+    {
       "title": "'운동화 행정' 넘어 'AI 실장' 시대… 경북도, 2026년 굵직한 성과 업고...",
       "description": "(반도체·이차전지·바이오·로봇)을 품에 안았다. 여기에 제조 현장에 AI를 접목하는 'AX(AI 전환) 실증산단... △첨단산업(High Tech) 분야에서는 '경북투자금융주식회사' 설립을 통해 2030년까지 2조 원을 직접 공급하고...",
       "link": "https://www.thebk.co.kr/news/articleView.html?idxno=313530",
@@ -4693,6 +5555,45 @@
       ]
     },
     {
+      "title": "[2027 경제정책] 정부, 내년 성장률 3.9% 전망… \"반도체 호황, 내수 회복...",
+      "description": "◆ 반도체 의존도 확대 경계…글로벌 위험요인 점검 강화 반도체와 IT 산업에 대한 경제 의존도가 높아지는 데 따른 위험 관리도 주요 과제로 제시됐다. 글로벌 반도체 업황 변화가 국내 생산과 수출뿐 아니라...",
+      "link": "https://www.econovill.com/news/articleView.html?idxno=761944",
+      "naver_link": "https://www.econovill.com/news/articleView.html?idxno=761944",
+      "published_at": "Tue, 22 Dec 2026 18:46:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
+      ]
+    },
+    {
+      "title": "반도체 호황에도 팍팍한 민생…정부, 내년 3.9% 성장 전망",
+      "description": "명목 국내총생산(GDP)에서 반도체 등 정보기술(IT) 산업이 차지하는 비중은 지난해 9.0%에서 올해 1~3분기 23.1%로 높아졌다. 정부는 반도체 업황 변동성과 글로벌 고금리 등 대외 리스크에 대비해 정책금융 공급을 올해...",
+      "link": "https://dealsite.co.kr/articles/175151",
+      "naver_link": "https://dealsite.co.kr/articles/175151",
+      "published_at": "Tue, 22 Dec 2026 18:06:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
+      ]
+    },
+    {
+      "title": "[밀물썰물] 총 대신 마우스",
+      "description": "우크라이나 IT 산업이 러시아와의 전쟁에서 중요한 국방 자산이 된 것이 좋은 사례다. 민간 IT 전문가들의 봉사 단체 에어로로즈비드카가 개발한 전장 정보 통합 관리 시스템 ‘델타’는 디지털 전쟁의 상징이 됐다. IT...",
+      "link": "https://www.busan.com/view/busan/view.php?code=2026122217463173087",
+      "naver_link": "https://n.news.naver.com/mnews/article/082/0001413023?sid=110",
+      "published_at": "Tue, 22 Dec 2026 17:52:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
+      ]
+    },
+    {
       "title": "SKIET, 주총서 SK이노베이션과의 합병안 가결",
       "description": "SKIET 주주에게 보유 주식 1주당 SK이노베이션 신주 0.117454주가 배정된다. SK이노베이션은 지난 8월 25일... 기반으로 2차 전지 분리막 분야에서 점유율을 높였다. 다만 최근에는 전기차 시장의 침체와 중국...",
       "link": "https://biz.chosun.com/industry/company/2026/12/22/WZQELYGPCNE2BFAL47YWMJMYYI/?utm_source=naver&utm_medium=original&utm_campaign=biz",
@@ -4716,6 +5617,19 @@
       ],
       "queries": [
         "2차전지 주식"
+      ]
+    },
+    {
+      "title": "[신간] AI가 일하는 시대, 인간은 무엇으로 살아가는가",
+      "description": "30여 년간 정보기술(IT) 산업 현장에서 일하고 미래사회와 인재 육성 문제를 고민해 온 저자의 경험도 곳곳에 녹아 있다. AI가 인간의 지적 능력을 보완하는 시대에 개인은 어떤 일을 하며 살아야 하는지, 사회는 그에 맞춰...",
+      "link": "https://www.etoday.co.kr/news/view/2663834",
+      "naver_link": "https://www.etoday.co.kr/news/view/2663834",
+      "published_at": "Tue, 22 Dec 2026 17:00:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
       ]
     },
     {
@@ -4758,6 +5672,19 @@
       ]
     },
     {
+      "title": "정부, 내년 3.9% 성장 전망…수출 증가세 둔화에도 성장률 높여 잡은 이...",
+      "description": "명목 GDP에서 반도체 등 IT 산업이 차지하는 비중은 지난해 9.0%에서 올해 1~3분기 23.1%로 높아졌습니다. 미국의 데이터센터 규제나 AI 기업의 수익화 지연으로 투자가 위축되면 국내 수출과 설비투자에 이어 증시와...",
+      "link": "https://www.inthenews.co.kr/news/article.html?no=96271",
+      "naver_link": "https://www.inthenews.co.kr/news/article.html?no=96271",
+      "published_at": "Tue, 22 Dec 2026 16:32:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
+      ]
+    },
+    {
       "title": "천보 2만5450원…신주인수권 행사로 95만8244주 추가상장 예정",
       "description": "천보는 2차전지용 전해질 소재 등을 생산한다. 신주인수권 행사는 주식 수 변동에 관한 공시로 소재의 판매나 공급계약 규모와는 관련 항목이 다르다. 기존 발행주식에 포함되는 시점과 실제 상장 수량은 후속...",
       "link": "https://www.job-post.co.kr/news/articleView.html?idxno=247197",
@@ -4771,11 +5698,180 @@
       ]
     },
     {
+      "title": "[더벨][VC 인사 풍향계] LB인베, 바이오·AI 투자 주역 승진…성과 중심...",
+      "description": "연세대학교 신문방송학과를 졸업한 뒤 조선일보 IT산업부 기자로 근무했다. 정성욱 이사는 AI 검색 서비스 기업 라이너와 제조 분야 피지컬 AI 기업 카본식스, 기업용 생성형 AI 솔루션 기업 사이오닉AI 등에 투자했다....",
+      "link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612221354592160107116",
+      "naver_link": "https://www.thebell.co.kr/free/content/ArticleView.asp?key=202612221354592160107116",
+      "published_at": "Tue, 22 Dec 2026 16:22:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
+      ]
+    },
+    {
+      "title": "국립경국대, AX대학원 출범…공공·제조 분야 인재 250명 키운다",
+      "description": "아마존웹서비스(AWS)코리아, 업스테이지 등과 업무협약을 맺었으며 삼성멀티캠퍼스, 경북IT융합산업기술원 등과 교육과정을 연계하기로 했다. 산업 현장의 수요를 교육과 연구에 반영해 실제 현장에서 활용할 수 있는...",
+      "link": "https://www.hankookilbo.com/news/article/A2026122212000003376?did=NA",
+      "naver_link": "https://n.news.naver.com/mnews/article/469/0000972991?sid=102",
+      "published_at": "Tue, 22 Dec 2026 16:21:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
+      ]
+    },
+    {
+      "title": "국립경국대, 경북형 AX 인재 양성 '닻' 올려…경북 유일 AX전문대학원 공...",
+      "description": "삼성멀티캠퍼스, 경북IT융합산업기술원 등과 교육과정도 연계한다. 인공지능혁신대학원 사업책임자인 송석현 디지털ICT학과 교수(한국디지털정부학회장)는 \"전국에서 AX전문대학원을 설립한 것은 국립경국대가 최초다...",
+      "link": "https://news.tf.co.kr/read/national/2404395.htm",
+      "naver_link": "https://n.news.naver.com/mnews/article/629/0000564405?sid=102",
+      "published_at": "Tue, 22 Dec 2026 16:16:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
+      ]
+    },
+    {
       "title": "코스피 2.2%↓·5173 마감…삼전닉스 3~5% 하락",
       "description": "2차 전지 업종인 LH에너지솔루션은 0.43% 내리는 데 그쳤다. 시가총액 상위 10대 종목 중에선... 한국 주식시장은 미국 투자자의 AI 위험선호에 연동될 수밖에 없다\"고 분석했다. 이날 코스닥지수도 전장보다 14....",
       "link": "https://www.nocutnews.co.kr/news/6625684?utm_source=naver&utm_medium=article&utm_campaign=20261222161452",
       "naver_link": "https://n.news.naver.com/mnews/article/079/0004222943?sid=101",
       "published_at": "Tue, 22 Dec 2026 16:15:00 +0900",
+      "categories": [
+        "battery"
+      ],
+      "queries": [
+        "2차전지 주식"
+      ]
+    },
+    {
+      "title": "삼성자산운용, 'KODEX 코스닥150커버드콜액티브' 상장",
+      "description": "주식 비중은 반도체·바이오·2차전지 등 코스닥 주도 업종을 중심으로 탄력적으로 조절하며, 코스닥 세그먼트 제도 도입과 국민성장펀드 등 정부 증시 활성화 정책의 수혜가 예상되는 종목에도 선별 투자한다. 옵션...",
+      "link": "http://www.smarttimes.co.kr/news/articleView.html?idxno=51663",
+      "naver_link": "http://www.smarttimes.co.kr/news/articleView.html?idxno=51663",
+      "published_at": "Tue, 22 Dec 2026 16:12:00 +0900",
+      "categories": [
+        "battery"
+      ],
+      "queries": [
+        "2차전지 주식"
+      ]
+    },
+    {
+      "title": "AI 투자 늘었는데 SW기업은 '한숨'…새해 양극화 심화 우려",
+      "description": "채효근 한국IT서비스산업협회(ITSA) 부회장은 대기업의 공공시장 참여 확대가 과도한 가격 경쟁으로 이어지는 상황을 경계하며 사업 가치와 기술력을 중심으로 경쟁하는 환경을 조성해야 한다고 강조했다. AI 구축서...",
+      "link": "https://zdnet.co.kr/view/?no=20261217174035",
+      "naver_link": "https://n.news.naver.com/mnews/article/092/0002450619?sid=105",
+      "published_at": "Tue, 22 Dec 2026 16:08:00 +0900",
+      "categories": [
+        "it"
+      ],
+      "queries": [
+        "IT 산업"
+      ]
+    },
+    {
+      "title": "디에스케이 3500원 상한가…지난달 823억원 경영권 거래 해제",
+      "description": "디에스케이는 지난달 30일 최대주주 변경을 수반하는 주식 양수도 계약이 해제됐다고 공시했다. 회사는... 디에스케이는 2차전지 등 제조용 장비를 공급한다. 경영권 거래 변동과 장비 사업의 수주·납품 실적은...",
+      "link": "https://www.job-post.co.kr/news/articleView.html?idxno=247166",
+      "naver_link": "https://www.job-post.co.kr/news/articleView.html?idxno=247166",
+      "published_at": "Tue, 22 Dec 2026 16:02:00 +0900",
+      "categories": [
+        "battery"
+      ],
+      "queries": [
+        "2차전지 주식"
+      ]
+    },
+    {
+      "title": "올에이아이, 구미사무소 개소… 영남권 AX 거점 본격화",
+      "description": "NVIDIA(엔비디아) 기술 기반 피지컬 AI 기업 주식회사 올에이아이(대표 김용각)가 경상북도 구미시... 이번 협약을 통해 양 기관은 △스마트공장 고도화를 위한 AI 시뮬레이션 기술 적용 △2차전지 제조 공정 특화 AI...",
+      "link": "http://www.newsprime.co.kr/news/article.html?no=760221",
+      "naver_link": "http://www.newsprime.co.kr/news/article.html?no=760221",
+      "published_at": "Tue, 22 Dec 2026 15:54:00 +0900",
+      "categories": [
+        "battery"
+      ],
+      "queries": [
+        "2차전지 주식"
+      ]
+    },
+    {
+      "title": "삼성자산운용, 코스닥 성장주에서도 매월 분배금…달라지는 자산관리 문...",
+      "description": "기자 | 주식의 가격 상승을 기다리는 투자에서 보유 자산을 통해 매월 현금흐름을 확보하려는 투자로 자산관리 방식이 다양해지고 있다. 배당주와 대형주 중심으로 발전해 온 월분배형 투자가 반도체·바이오·2차전지...",
+      "link": "https://www.e-science.co.kr/news/articleView.html?idxno=142893",
+      "naver_link": "https://www.e-science.co.kr/news/articleView.html?idxno=142893",
+      "published_at": "Tue, 22 Dec 2026 15:34:00 +0900",
+      "categories": [
+        "battery"
+      ],
+      "queries": [
+        "2차전지 주식"
+      ]
+    },
+    {
+      "title": "삼성SDI 주가 6% 급락…헝가리 공장 사용승인 절차 정지·공매도 잔고 반...",
+      "description": "2차전지 업종 전반의 약세 속에서 헝가리 생산시설 증축 관련 행정절차와 기관의 지속적인 매도세가... 자기주식 소각을 결정했다. 취득원가 기준 소각금액은 약 3451억원이며 이사회 결의 직전 시가 기준으로는...",
+      "link": "https://www.topstarnews.net/news/articleView.html?idxno=16306979",
+      "naver_link": "https://www.topstarnews.net/news/articleView.html?idxno=16306979",
+      "published_at": "Tue, 22 Dec 2026 15:18:00 +0900",
+      "categories": [
+        "battery"
+      ],
+      "queries": [
+        "2차전지 주식"
+      ]
+    },
+    {
+      "title": "이철우 지사 \"내년 정책 화두는 AI·민생·세계화\"",
+      "description": "상반기 '경북투자금융주식회사'를 출범시키고, 2030년까지 2조원을 첨단산업에 투자하겠다\"며 ▲바이오·로봇·반도체·양자의 '4대 파운드리' 구축 ▲AI반도체·로봇·모빌리티·바이오·2차전지 등 5대 첨단분야 인재...",
+      "link": "https://www.newsis.com/view/NISX20261222_0003919562",
+      "naver_link": "https://n.news.naver.com/mnews/article/003/0014400000?sid=102",
+      "published_at": "Tue, 22 Dec 2026 15:18:00 +0900",
+      "categories": [
+        "battery"
+      ],
+      "queries": [
+        "2차전지 주식"
+      ]
+    },
+    {
+      "title": "[뉴스워커_삼성자산운용] 코스닥150 커버드콜 ETF 상장…매월 15일 분배",
+      "description": "삼성자산운용에 따르면 이 ETF는 코스닥150 지수 구성 종목을 기반으로 반도체·바이오·2차전지 등 업종의... 주식시장 상승 구간에서는 콜옵션 매도 비중을 최소화하고, 지수가 횡보하거나 하락할 때는 옵션 매도로...",
+      "link": "https://www.newsworker.co.kr/news/articleView.html?idxno=521146",
+      "naver_link": "https://www.newsworker.co.kr/news/articleView.html?idxno=521146",
+      "published_at": "Tue, 22 Dec 2026 13:34:00 +0900",
+      "categories": [
+        "battery"
+      ],
+      "queries": [
+        "2차전지 주식"
+      ]
+    },
+    {
+      "title": "데스틴파워 116% 급등…한컴위드 24.45%↑",
+      "description": "41% 하락…외국인·기관 동반 순매도 22일 오전 국내 주식시장에서 신규 상장주 데스틴파워가 공모가... 디에스케이는 디스플레이 제조장비와 자동화 설비, 2차전지 장비 등을 생산하는 기업이다. 이날...",
+      "link": "http://www.kjdaily.com/article.php?aid=1797910827696087276",
+      "naver_link": "http://www.kjdaily.com/article.php?aid=1797910827696087276",
+      "published_at": "Tue, 22 Dec 2026 12:48:00 +0900",
+      "categories": [
+        "battery"
+      ],
+      "queries": [
+        "2차전지 주식"
+      ]
+    },
+    {
+      "title": "\"매월15일 기준 분배\" 삼성운용 '코스닥150 커버드콜 ETF' 상장",
+      "description": "주식은 코스닥150 구성 종목을 기반으로 반도체·바이오·2차전지 등 코스닥 주도 업종의 비중을 조절해 담는다. 코스닥 세그먼트 제도 도입과 국민성장펀드 등 정부 증시 활성화 정책의 수혜가 기대되는 종목도...",
+      "link": "https://www.catchnews.kr/news/articleView.html?idxno=131847",
+      "naver_link": "https://www.catchnews.kr/news/articleView.html?idxno=131847",
+      "published_at": "Tue, 22 Dec 2026 11:56:00 +0900",
       "categories": [
         "battery"
       ],
