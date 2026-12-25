@@ -6529,7 +6529,7 @@ function bindFeatureControls() {
       return;
     }
     const koreaRow = event.target.closest("[data-select-korea-code]");
-    if (koreaRow) {
+    if (koreaRow && !event.target.closest("a[href]")) {
       const code = koreaRow.dataset.selectKoreaCode;
       if (state.rawStocks.some((row) => row.code === code)) {
         state.selectedCode = code;
