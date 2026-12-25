@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T22:58:01.873998+00:00",
+  "generated_at_utc": "2026-12-25T03:33:24.608813+00:00",
   "file_count": 41,
   "files": [
     {
@@ -150,7 +150,7 @@
         "Nasdaq screener and Yahoo Finance snapshot"
       ],
       "count": 3600,
-      "data_date": "2026-12-24T15:03:36.599014+00:00"
+      "data_date": "2026-12-25T03:33:22.665282+00:00"
     },
     {
       "file": "data/market_history_receipts.json",
@@ -161,10 +161,10 @@
     },
     {
       "file": "data/market_indices.json",
-      "bytes": 644900,
+      "bytes": 644890,
       "source": "Yahoo Finance Chart + Naver Finance index daily",
       "count": 8,
-      "data_date": "2026-12-24T14:59:15.946664+00:00"
+      "data_date": "2026-12-25T03:15:20.216842+00:00"
     },
     {
       "file": "data/market_sum.json",
@@ -227,31 +227,31 @@
     },
     {
       "file": "data/treasury_yields.json",
-      "bytes": 7462,
+      "bytes": 7466,
       "source": null,
       "count": null,
-      "data_date": "2026-12-24T03:32:14Z"
+      "data_date": "2026-12-25T03:15:19Z"
     },
     {
       "file": "data/us_finnhub.json",
-      "bytes": 18425940,
+      "bytes": 18425950,
       "source": "Finnhub API",
       "count": 100,
-      "data_date": "2026-12-24T03:45:03.214348+00:00"
+      "data_date": "2026-12-25T03:33:20.361833+00:00"
     },
     {
       "file": "data/us_finra_short_interest.json",
-      "bytes": 10630296,
+      "bytes": 10652702,
       "source": "FINRA Consolidated Short Interest API",
-      "count": 22555,
-      "data_date": "2026-11-30"
+      "count": 22600,
+      "data_date": "2026-12-15"
     },
     {
       "file": "data/us_finra_short_volume.json",
-      "bytes": 4373356,
+      "bytes": 4277711,
       "source": "FINRA Reg SHO Daily Short Sale Volume",
-      "count": 15188,
-      "data_date": "2026-12-23"
+      "count": 15006,
+      "data_date": "2026-12-24"
     },
     {
       "file": "data/us_market_snapshot.json",
@@ -265,10 +265,10 @@
     },
     {
       "file": "data/us_sec_filings.json",
-      "bytes": 680968,
+      "bytes": 673229,
       "source": "SEC EDGAR Full-Text Search and company ticker mapping",
       "count": 200,
-      "data_date": "2026-12-23T03:39:54.541656+00:00"
+      "data_date": "2026-12-25T03:25:44.571713+00:00"
     },
     {
       "file": "data/valuation_gap_progress.json",
