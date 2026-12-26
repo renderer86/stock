@@ -235,11 +235,12 @@ const OWNER_SERIES = [
 ];
 
 function ownerEarningsRows(annual) {
-  return historyColumns(annual, false).slice(-10).map(({period, net, da, buyPpe, buyInt}) => {
+  return historyColumns(annual, false).slice(-10).map(({period, net, da, dep, buyPpe, buyInt}) => {
     // Acquisition outflows are positive amounts in the history files.
     const capex = [buyPpe, buyInt].every(Number.isFinite) ? 0 - Math.abs(buyPpe) - Math.abs(buyInt) : null;
     const earnings = [net, da, capex].every(Number.isFinite) ? net + da + capex : null;
-    return { period, net, da, capex, earnings };
+    const partial = !Number.isFinite(da) && Number.isFinite(dep);
+    return { period, net, da: partial ? dep : da, partial, capex, earnings };
   });
 }
 
@@ -264,7 +265,8 @@ function ownerEarningsChart(rows) {
       const value = row[key];
       if (!Number.isFinite(value)) return "<i></i>";
       const top = position(Math.max(0, value)), height = Math.abs(position(value) - position(0));
-      return `<i class="owner-series-${key}" title="${escapeHtml(row.period)}년 ${label} · ${formatNumber(value, 0)}원"
+      const qualifier = key === "da" && row.partial ? " (무형자산상각비 포함 여부 미확인)" : "";
+      return `<i class="owner-series-${key}" title="${escapeHtml(row.period)}년 ${label}${qualifier} · ${formatNumber(value, 0)}원"
         style="top:${top}%;height:${height}%"></i>`;
     }).join("");
     return `<div class="owner-group">${bars}</div>`;
@@ -278,12 +280,20 @@ function ownerEarningsMarkup(data, name) {
   const rows = ownerEarningsRows(data.annual);
   if (!rows.length) return '<p class="empty-state">연간 공시 자료가 없습니다.</p>';
   const complete = rows.filter(row => Number.isFinite(row.earnings)).length;
-  const headings = rows.map(row => `<th scope="col">${escapeHtml(row.period)}</th>`).join("");
+  const headings = rows.map(({period}) => {
+    const receipt = data.daReports?.[period];
+    const year = escapeHtml(period);
+    const heading = /^\d{14}$/.test(receipt)
+      ? `<a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${receipt}" target="_blank" rel="noopener noreferrer" title="${year}년 감가상각비 출처 · DART 사업보고서">${year}</a>`
+      : year;
+    return `<th scope="col">${heading}</th>`;
+  }).join("");
   const lines = OWNER_SERIES.map(([key, label]) => {
     const cells = rows.map(row => {
       const value = row[key];
       const detail = Number.isFinite(value) ? formatNumber(value, 0) + "원" : "자료 부족";
-      return `<td title="${detail}">${escapeHtml(historyValue(value))}</td>`;
+      const marker = key === "da" && row.partial ? "*" : "";
+      return `<td title="${detail}">${escapeHtml(historyValue(value))}${marker}</td>`;
     }).join("");
     return `<tr class="owner-series-${key}"><th scope="row">${label}</th>${cells}</tr>`;
   }).join("");
@@ -298,7 +308,8 @@ function ownerEarningsMarkup(data, name) {
         </table>
       </div>
     </div>
-    <p class="history-foot"><strong>오너 어닝 추정치 = 순이익 + 감가상각비 − CAPEX</strong> · 감가상각비에는 무형자산상각비를 포함합니다. CAPEX는 유형·무형자산 취득액을 음수로 표시합니다.${complete < rows.length ? " 자료가 부족한 항목은 —로 표시하고 계산에서 제외합니다." : ""}</p>
+    <p class="history-foot"><strong>오너 어닝 추정치 = 순이익 + 감가상각비 − CAPEX</strong> · 계산에는 무형자산상각비를 포함한 감가상각비를 사용합니다. CAPEX는 유형·무형자산 취득액을 음수로 표시합니다.${complete < rows.length ? " 자료가 부족한 항목은 —로 표시합니다." : ""}</p>
+    ${rows.some(row => row.partial) ? '<p class="history-foot">* 공시된 감가상각비입니다. 무형자산상각비 포함 여부를 확인할 수 없어 해당 연도의 오너 어닝은 계산하지 않았습니다.</p>' : ""}
     <p class="history-basis"><a href="https://www.berkshirehathaway.com/letters/1986.html" target="_blank" rel="noopener noreferrer">버핏의 1986년 주주서한</a>은 경쟁력과 생산량을 유지하는 데 필요한 투자를 기준으로 합니다. 여기서는 성장 투자를 포함한 전체 CAPEX를 차감하고 운전자본 변동은 별도로 반영하지 않습니다.</p>`;
 }
 

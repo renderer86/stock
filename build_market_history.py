@@ -18,6 +18,7 @@ from dart_financial_raw_storage import bulk_group_tables
 from stock_codes import normalize_stock_code
 from market_history_notes import COSTS, FIELDS, validated
 from market_history_segments import build_segments, matched_segments
+from owner_earnings_notes import apply_annual_da, load_annual_da
 
 RAW = Path("data/dart_financial_raw")
 OUTPUT = Path("data/market_history")
@@ -345,6 +346,7 @@ def build(cache, download):
                     collect(header, rows, statement, y, q, universe)
     apply_notes(universe)
     apply_collected_notes(universe)
+    supplements, receipts = load_annual_da()
     shards = defaultdict(dict)
     for ticker, meta in sorted(universe.items()):
         rows = meta.pop("rows")
@@ -361,7 +363,9 @@ def build(cache, download):
                 annual[str(y)] = {k: v for k, v in row.items() if v is not None and not k.startswith("single_")}
             if y >= first_quarter and meta["month"] == 12:
                 quarters[f"{y}Q{q}"] = split_quarter(row, rows.get(index - 1, {}), q)
-        shards[ticker[-3:-1]][ticker] = {**meta, "annual": annual, "quarters": quarters}
+        company = {**meta, "annual": annual, "quarters": quarters}
+        apply_annual_da(company, supplements.get(ticker), receipts)
+        shards[ticker[-3:-1]][ticker] = company
     if not shards:
         raise ValueError("No OpenDART financial history found")
     OUTPUT.mkdir(parents=True, exist_ok=True)

@@ -102,6 +102,14 @@ const ownerRow = changes => env.ownerEarningsRows({2025: {...inputs, ...changes}
 assert.equal(ownerRow().capex, -50);
 assert.equal(ownerRow().earnings, 90);
 assert.equal(ownerRow({da: 35}).earnings, 105);
+assert.equal(ownerRow({amort: null}).partial, true);
+assert.equal(ownerRow({amort: null}).da, 18);
+const partialHtml = env.ownerEarningsMarkup({annual: {2024: {dep: 1000}}, month: 12,
+  daReports: {2024: "20250321000001"}}, "기업");
+assert.match(partialHtml, /무형자산상각비 포함 여부/);
+assert.match(partialHtml, /dart\.fss\.or\.kr\/dsaf001\/main\.do\?rcpNo=20250321000001/);
+assert.equal(issuer("000660").annual["2023"].da, 13673676000000);
+assert.equal(issuer("290650").annual["2024"].da, 6754152000);
 assert.equal(ownerRow({buyPpe: -45, net: -50}).earnings, -80);
 assert.equal(ownerRow({buyPpe: 0, buyInt: 0, da: 0, net: 0}).earnings, 0);
 for (const field of Object.keys(inputs).filter(key => key !== "sellPpe")) {
