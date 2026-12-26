@@ -96,3 +96,33 @@ const chip = qGroups.find(([,label]) => label === "반도체")[0];
 assert.ok(qData[2][chip] === null && Number.isFinite(qData[3][chip]));
 assert.ok(!chart.includes("NaN") && !chart.includes("Infinity"));
 console.log("DART and business segment checks passed");
+
+const inputs = {net: 120, dep: 18, amort: 2, buyPpe: 45, buyInt: 5, sellPpe: 20};
+const ownerRow = changes => env.ownerEarningsRows({2025: {...inputs, ...changes}})[0];
+assert.equal(ownerRow().capex, -50);
+assert.equal(ownerRow().earnings, 90);
+assert.equal(ownerRow({da: 35}).earnings, 105);
+assert.equal(ownerRow({buyPpe: -45, net: -50}).earnings, -80);
+assert.equal(ownerRow({buyPpe: 0, buyInt: 0, da: 0, net: 0}).earnings, 0);
+for (const field of Object.keys(inputs).filter(key => key !== "sellPpe")) {
+  assert.equal(ownerRow({[field]: null}).earnings, null);
+}
+const ownerRows = env.ownerEarningsRows(samsung.annual);
+assert.equal(ownerRows.length, 10);
+assert.ok(ownerRows.every(row => Number.isFinite(row.earnings)));
+assert.equal(ownerRows[0].earnings, 18248416000000);
+assert.equal(ownerRows.find(row => row.period === "2023").earnings, -6380508000000);
+assert.equal(ownerRows.at(-1).earnings, 39980248000000);
+const ownerHtml = env.ownerEarningsMarkup(samsung, "삼성전자");
+assert.equal((ownerHtml.match(/class="owner-group"/g) || []).length, 10);
+assert.equal((ownerHtml.match(/<i class="owner-series-/g) || []).length, 40);
+for (const label of ["순이익", "감가상각비", "CAPEX", "오너 어닝"]) {
+  assert.ok(ownerHtml.includes(`scope="row">${label}</th>`));
+}
+assert.match(env.ownerEarningsMarkup({annual: {}}, "회사"), /연간 공시 자료가 없습니다/);
+for (const row of [{}, {net: 0}, {net: -120}, {da: 20}, inputs]) {
+  const markup = env.ownerEarningsMarkup({annual: {2024: row}, basis: "OFS", month: 3}, "<기업>");
+  assert.doesNotMatch(markup, /NaN|Infinity|undefined|<기업>/);
+  assert.match(markup, /&lt;기업&gt;.*별도.*3월 결산/);
+}
+console.log("Owner earnings checks passed");

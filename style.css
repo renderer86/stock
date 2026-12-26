@@ -5938,8 +5938,54 @@ button.scenario-line[aria-pressed=true] > span:first-child::before { border: 4px
 
 /* Match the two timelines row for row. Keep long won amounts inside their table. */
 /* Market History */
-.market-history { min-width: 0; box-shadow: none; font-variant-numeric: tabular-nums; }
-.market-history .section-head { flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 6px; }
+.market-history, .owner-earnings { min-width: 0; box-shadow: none; font-variant-numeric: tabular-nums; }
+.market-history .section-head, .owner-earnings .section-head { flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 6px; }
+.owner-earnings .history-basis strong, .owner-earnings .history-foot strong { color: var(--text); }
+.owner-earnings .history-basis a { color: var(--accent); }
+.owner-scroll {
+  --label: 110px; overflow-x: auto; margin-top: 8px; scrollbar-color: #a8b7cd #f5f7fa;
+  scroll-snap-type: x mandatory; scroll-padding-left: var(--label);
+}
+.owner-sheet {
+  min-width: calc(var(--label) + (100% - var(--label)) * var(--years) / var(--visible, 10));
+  padding-top: 16px;
+}
+.owner-plot {
+  display: flex; position: relative; isolation: isolate;
+  height: clamp(220px, min(24vw, 100vh - 505px), 340px); margin-bottom: 16px;
+}
+.owner-axis { flex: 0 0 var(--label); position: sticky; left: 0; z-index: 1; background: white; }
+.owner-axis span {
+  position: absolute; width: 100%; text-align: right; padding-right: 14px; transform: translateY(-50%);
+  color: var(--muted); font-size: 11px; background: white;
+}
+.owner-axis .owner-zero { color: var(--text); font-weight: 700; }
+.owner-grid { position: absolute; inset: 0 0 0 var(--label); }
+.owner-grid span { position: absolute; width: 100%; border-top: 1px solid var(--line); }
+.owner-grid .owner-zero { border-color: #69778a; }
+.owner-group { display: flex; flex: 1; justify-content: center; gap: 3%; position: relative; scroll-snap-align: start; }
+.owner-group:hover { background: #315bc808; }
+.owner-group i { position: relative; width: min(16%, 26px); background: var(--series); border-radius: 2px; }
+.owner-series-net { --series: #617a99; }
+.owner-series-da { --series: #b8aa90; }
+.owner-series-capex { --series: #694738; }
+.owner-series-earnings { --series: #de801e; }
+.owner-sheet table { table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 12px; }
+.owner-sheet :is(th, td) {
+  padding: 8px 4px; position: static; text-align: center; font-size: inherit; color: var(--text);
+  background: white; border-bottom: 1px solid var(--line);
+}
+.owner-sheet th:first-child {
+  width: var(--label); position: sticky; left: 0; padding-left: 10px; text-align: left; border-right: 1px solid var(--line);
+}
+.owner-axis, .owner-sheet th:first-child { box-shadow: -2px 0 white; }
+.owner-sheet thead th { background: #eef2f8; color: #344865; }
+.owner-sheet tbody th::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px;
+  border-radius: 2px; vertical-align: baseline; background: var(--series);
+}
+.owner-sheet tr { cursor: default; }
+.owner-sheet tbody tr:last-child > * { color: #90490c; font-weight: 700; background: #fff6e9; }
 .history-periods { display: flex; padding: 3px; border-radius: 9px; background: #eef2f8; }
 .history-periods button, .history-tools button {
   font: inherit; font-size: 12px; font-weight: 600; padding: 7px 13px; color: #536581;
@@ -5990,7 +6036,9 @@ button.scenario-line[aria-pressed=true] > span:first-child::before { border: 4px
 .history-guide p { margin: 6px 0; }
 .history-guide a { color: var(--accent); }
 @media (max-width: 760px) {
-  .market-history { padding: 12px; }
+  .market-history, .owner-earnings { padding: 12px; }
+  .owner-scroll { --label: 90px; }
+  .owner-sheet th:first-child { padding-left: 4px; }
   .history-summary { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 14px; }
   .history-summary > div { padding-inline: 7px; }
   .history-summary > div:nth-child(3) { border: 0; }

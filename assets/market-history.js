@@ -230,6 +230,78 @@ function historyMarkup(data, name, mode, showMissing, peer = null) {
     </details>`;
 }
 
+const OWNER_SERIES = [
+  ["net", "순이익"], ["da", "감가상각비"], ["capex", "CAPEX"], ["earnings", "오너 어닝"]
+];
+
+function ownerEarningsRows(annual) {
+  return historyColumns(annual, false).slice(-10).map(({period, net, da, buyPpe, buyInt}) => {
+    // Acquisition outflows are positive amounts in the history files.
+    const capex = [buyPpe, buyInt].every(Number.isFinite) ? 0 - Math.abs(buyPpe) - Math.abs(buyInt) : null;
+    const earnings = [net, da, capex].every(Number.isFinite) ? net + da + capex : null;
+    return { period, net, da, capex, earnings };
+  });
+}
+
+function ownerEarningsChart(rows) {
+  const amounts = rows.flatMap(row => OWNER_SERIES.map(([key]) => row[key])).filter(Number.isFinite);
+  const min = Math.min(0, ...amounts), max = Math.max(0, ...amounts);
+  if (min === max) return "";
+  const target = Math.max(1, (max - min) / 6);
+  const base = 10 ** Math.floor(Math.log10(target));
+  const step = [1, 2, 5, 10].find(n => n * base >= target) * base;
+  const low = Math.floor(min / step), high = Math.ceil(max / step);
+  const position = n => (high - n / step) / (high - low) * 100;
+  const ticks = [], grid = [];
+  for (let i = low; i <= high; i++) {
+    const label = formatNumber(i * step / 1e8, Math.max(0, 8 - Math.floor(Math.log10(step))));
+    const tick = `<span class="${i === 0 ? "owner-zero" : ""}" style="top:${position(i * step)}%">`;
+    ticks.push(tick + label + "</span>");
+    grid.push(tick + "</span>");
+  }
+  const groups = rows.map(row => {
+    const bars = OWNER_SERIES.map(([key, label]) => {
+      const value = row[key];
+      if (!Number.isFinite(value)) return "<i></i>";
+      const top = position(Math.max(0, value)), height = Math.abs(position(value) - position(0));
+      return `<i class="owner-series-${key}" title="${escapeHtml(row.period)}년 ${label} · ${formatNumber(value, 0)}원"
+        style="top:${top}%;height:${height}%"></i>`;
+    }).join("");
+    return `<div class="owner-group">${bars}</div>`;
+  }).join("");
+  return `<div class="owner-plot" aria-hidden="true">
+    <div class="owner-axis">${ticks.join("")}</div><div class="owner-grid">${grid.join("")}</div>${groups}
+  </div>`;
+}
+
+function ownerEarningsMarkup(data, name) {
+  const rows = ownerEarningsRows(data.annual);
+  if (!rows.length) return '<p class="empty-state">연간 공시 자료가 없습니다.</p>';
+  const complete = rows.filter(row => Number.isFinite(row.earnings)).length;
+  const headings = rows.map(row => `<th scope="col">${escapeHtml(row.period)}</th>`).join("");
+  const lines = OWNER_SERIES.map(([key, label]) => {
+    const cells = rows.map(row => {
+      const value = row[key];
+      const detail = Number.isFinite(value) ? formatNumber(value, 0) + "원" : "자료 부족";
+      return `<td title="${detail}">${escapeHtml(historyValue(value))}</td>`;
+    }).join("");
+    return `<tr class="owner-series-${key}"><th scope="row">${label}</th>${cells}</tr>`;
+  }).join("");
+  return `
+    <p class="history-basis"><strong>${escapeHtml(name)}</strong> · ${data.basis === "CFS" ? "연결" : "별도"} · ${data.month}월 결산 · ${rows.length}개 연도 중 ${complete}개 연도 산출</p>
+    <div class="owner-scroll" tabindex="0" role="region" aria-label="오너 어닝 연도별 그래프와 수치">
+      <div class="owner-sheet" style="--years:${rows.length}">
+        ${ownerEarningsChart(rows)}
+        <table aria-label="${escapeHtml(name)} 연도별 오너 어닝 추정치 (억원)">
+          <thead><tr><th scope="col">결산 연도</th>${headings}</tr></thead>
+          <tbody>${lines}</tbody>
+        </table>
+      </div>
+    </div>
+    <p class="history-foot"><strong>오너 어닝 추정치 = 순이익 + 감가상각비 − CAPEX</strong> · 감가상각비에는 무형자산상각비를 포함합니다. CAPEX는 유형·무형자산 취득액을 음수로 표시합니다.${complete < rows.length ? " 자료가 부족한 항목은 —로 표시하고 계산에서 제외합니다." : ""}</p>
+    <p class="history-basis"><a href="https://www.berkshirehathaway.com/letters/1986.html" target="_blank" rel="noopener noreferrer">버핏의 1986년 주주서한</a>은 경쟁력과 생산량을 유지하는 데 필요한 투자를 기준으로 합니다. 여기서는 성장 투자를 포함한 전체 CAPEX를 차감하고 운전자본 변동은 별도로 반영하지 않습니다.</p>`;
+}
+
 const marketHistoryRequests = new Map();
 function loadHistory(ticker) {
   const shard = ticker.slice(-3, -1);
@@ -254,27 +326,33 @@ function renderMarketHistory(stock) {
   if (panel.dataset.selected === selected) return;
   panel.historyObserver?.disconnect();
   panel.dataset.selected = selected;
+  const ownerPanel = document.getElementById("owner-earnings-panel");
+  ownerPanel?.resizeObserver?.disconnect();
+  function showStatus(html) {
+    panel.innerHTML = html;
+    if (ownerPanel) ownerPanel.innerHTML = html;
+  }
   const switches = panel.closest(".market-history").querySelectorAll("[data-history-mode]");
   for (const button of switches) {
     button.disabled = true;
     button.onclick = null;
   }
   if (!stock || !/^[0-9A-Z]{6}$/.test(ticker)) {
-    panel.innerHTML = '<p class="empty-state">가치평가 표에서 종목을 선택하세요.</p>';
+    showStatus('<p class="empty-state">가치평가 표에서 종목을 선택하세요.</p>');
     return;
   }
   if (!["CFS", "OFS"].includes(stock.valuationMetrics?.basis)) {
-    panel.innerHTML = '<p class="empty-state">비교할 수 있는 공시 기준이 확인되지 않았습니다.</p>';
+    showStatus('<p class="empty-state">비교할 수 있는 공시 기준이 확인되지 않았습니다.</p>');
     return;
   }
-  panel.innerHTML = '<p class="history-foot" role="status">과거 재무제표를 불러오는 중입니다.</p>';
+  showStatus('<p class="history-foot" role="status">과거 재무제표를 불러오는 중입니다.</p>');
   let peer = null;
   loadHistory(ticker).then(data => {
     if (panel.dataset.selected !== selected) return;
     const metrics = stock.valuationMetrics || {};
     if (!data || (metrics.corp_code && data.corp && metrics.corp_code !== data.corp)
         || (metrics.basis && metrics.basis !== data.basis)) {
-      panel.innerHTML = '<p class="empty-state">같은 기업·회계 기준으로 비교할 수 있는 공시가 없습니다.</p>';
+      showStatus('<p class="empty-state">같은 기업·회계 기준으로 비교할 수 있는 공시가 없습니다.</p>');
       return;
     }
     const hasQ = Object.keys(data.quarters).length > 0;
@@ -392,12 +470,29 @@ function renderMarketHistory(stock) {
       }
     }
     draw();
+    if (ownerPanel) {
+      ownerPanel.innerHTML = ownerEarningsMarkup(data, stock.name);
+      const scroll = ownerPanel.querySelector(".owner-scroll");
+      if (scroll) {
+        // Fit whole years beside the frozen labels, including when the tab was hidden.
+        ownerPanel.resizeObserver = new ResizeObserver(() => {
+          if (!scroll.clientWidth) return;
+          const labelWidth = scroll.querySelector("th").offsetWidth;
+          const visible = Math.max(1, Math.floor((scroll.clientWidth - labelWidth) / 70));
+          scroll.style.setProperty("--visible", visible);
+          scroll.scrollLeft = scroll.scrollWidth;
+        });
+        ownerPanel.resizeObserver.observe(scroll);
+      }
+    }
   }).catch(() => {
     if (panel.dataset.selected !== selected) return;
-    panel.innerHTML = '<p class="history-foot" role="alert">재무 이력을 불러오지 못했습니다. <button type="button">다시 시도</button></p>';
-    panel.querySelector("button").onclick = () => {
+    showStatus('<p class="history-foot" role="alert">재무 이력을 불러오지 못했습니다. <button type="button">다시 시도</button></p>');
+    const retry = () => {
       delete panel.dataset.selected;
       renderMarketHistory(stock);
     };
+    panel.querySelector("button").onclick = retry;
+    if (ownerPanel) ownerPanel.querySelector("button").onclick = retry;
   });
 }
