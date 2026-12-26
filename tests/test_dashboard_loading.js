@@ -21,7 +21,7 @@ vm.createContext(context);
 vm.runInContext(script + "\nglobalThis.stateRef = state;", context);
 for (const name of ["updateLastUpdated", "bindControls", "bindPrioritySortHeaders", "bindTableSortHeaders",
   "loadWorkspaceData", "renderBrokerReports", "renderMarketHistory", "renderMarketExpectations",
-  "renderDurationPanel", "renderPositionRiskPanel", "renderFairValuePanel", "renderValuationOverview"]) {
+  "renderValuationOverview"]) {
   context[name] = () => {};
 }
 const state = context.stateRef;

@@ -10,7 +10,7 @@ class SnapshotDate extends Date {
 const context = { console, Intl, Date: SnapshotDate };
 vm.createContext(context);
 const script = fs.readFileSync("script.js", "utf8").split("\nbindFeatureControls();")[0];
-vm.runInContext(script + "\nglobalThis.api = { applyValuationMetrics, requiredValuationPeriod, inferRoeRange, getFilteredStocks, state, enrichStock, renderTable, renderFairValuePanel, renderPositionRiskPanel, loadStocks, prepareValuationStocks, getValuationRows, VALUATION_PAGE_SIZE };", context);
+vm.runInContext(script + "\nglobalThis.api = { applyValuationMetrics, requiredValuationPeriod, inferRoeRange, getFilteredStocks, state, enrichStock, renderTable, loadStocks, prepareValuationStocks, getValuationRows, VALUATION_PAGE_SIZE };", context);
 const api = context.api;
 for (const [stamp, expected] of [
   ["2026-01-01", "2025-09-30"], ["2026-04-15", "2025-12-31"],
@@ -69,11 +69,9 @@ assert.match(html, /2025-10-01~2026-09-30 TTM/);
 assert.doesNotMatch(html, /효성화학/);
 assert.match(elements.get("valuation-exclusion-details").innerHTML, /자본잠식/);
 assert.doesNotMatch(elements.get("valuation-exclusion-details").innerHTML, /최근 자본잠식/);
-const unavailable = api.enrichStock(api.applyValuationMetrics({code:"000001"}, null));
-api.renderFairValuePanel(unavailable);
-api.renderPositionRiskPanel(unavailable);
-assert.match(elements.get("fair-value-panel").innerHTML, /산출 제외/);
-assert.match(elements.get("position-risk-panel").innerHTML, /산출 제외/);
+const unavailable = api.enrichStock(api.applyValuationMetrics({code:"000001",name:"미확인"}, null));
+api.renderTable([unavailable], []);
+assert.match(elements.get("roe-table-body").innerHTML, /산출 제외/);
 // The full quote universe is browsable even when a valuation cannot be calculated.
 api.prepareValuationStocks();
 const all = api.getValuationRows();

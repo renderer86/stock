@@ -8,7 +8,7 @@ class SnapshotDate extends Date {
 const context = { console, Intl, Date: SnapshotDate };
 vm.createContext(context);
 const script = fs.readFileSync(process.argv[2] || "script.js", "utf8").split("\nbindFeatureControls();")[0];
-vm.runInContext(script + "\nglobalThis.api = { marketImpliedN, marketImpliedDurationResult, applyValuationMetrics, state, enrichStock, renderTable, renderDurationPanel, renderFairValuePanel };", context);
+vm.runInContext(script + "\nglobalThis.api = { marketImpliedN, marketImpliedDurationResult, applyValuationMetrics, state, enrichStock, renderTable };", context);
 const api = context.api;
 
 // The same inverse must reconstruct PBR on either side of book value.
@@ -63,15 +63,11 @@ assert.ok(Math.abs(belowBook.fairPriceBase - expectedFairPrice) < 1e-9);
 assert.equal(belowBook.fairPriceBase, aboveBook.fairPriceBase);
 assert.ok(Math.abs(belowBook.expectedReturnBase - ((1.15 / (0.8 ** (1 / 7))) - 1) * 100) < 1e-9);
 api.renderTable([belowBook], [belowBook]);
-api.renderDurationPanel(belowBook);
-api.renderFairValuePanel(belowBook);
-for (const id of ["roe-table-body", "duration-panel", "fair-value-panel"]) {
-  assert.doesNotMatch(elements.get(id).innerHTML, /1년 고정/);
-  assert.match(elements.get(id).innerHTML, /장부가치보다 낮은 현재가/);
-}
+assert.doesNotMatch(elements.get("roe-table-body").innerHTML, /1년 고정/);
+assert.match(elements.get("roe-table-body").innerHTML, /장부가치보다 낮은 현재가/);
 const incompatible = api.enrichStock({ ...dartStock, roe: 5 });
-api.renderDurationPanel(incompatible);
-assert.match(elements.get("duration-panel").innerHTML, /역산 불가/);
+api.renderTable([incompatible], [incompatible]);
+assert.match(elements.get("roe-table-body").innerHTML, /설명 불가/);
 assert.equal(api.enrichStock({ ...belowBook, valuationEligible: false }).marketImpliedN, null);
 for (const stock of api.state.rawStocks.filter(stock => stock.valuationEligible)) {
   const n = api.enrichStock(stock).marketImpliedN;

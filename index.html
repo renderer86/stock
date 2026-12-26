@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="style.css?v=20261226-owner">
-  <script defer src="assets/market-history.js?v=20261226-owner"></script>
-  <script defer src="script.js?v=20261226-disclosures"></script>
+  <link rel="stylesheet" href="style.css?v=20261226-compact">
+  <script defer src="assets/market-history.js?v=20261226-compact"></script>
+  <script defer src="script.js?v=20261226-compact"></script>
 </head>
 <body>
   <a class="skip-link" href="#dashboard-main">본문으로 이동</a>
@@ -236,10 +236,10 @@
 
         <details class="screen-method"><summary>가치평가 표 읽는 법과 데이터 기준</summary>
         <p class="section-description">표의 예상 ROE와 N은 기준 시나리오에 적용한 값입니다. 기간 차이는 예상 N에서 필요 N을, 요구 대비는 연 기대수익률에서 요구수익률을 뺀 값입니다. 괴리율과 수익률 아래의 작은 숫자는 세 시나리오의 최솟값과 최댓값입니다.</p>
-        <p class="section-description">ROE·ROA는 최근 12개월(TTM), 결산 시에는 연간 실적을 사용합니다. ROE는 지배주주 순이익을 같은 기간의 기초·기말 평균 지배주주 자본으로 나눈 값입니다. 기준 시나리오는 음수도 포함해 실적 ROE를 그대로 사용합니다. 보수·낙관 시나리오는 실적 ROE와 검증된 과거 ROE 중 최솟값·최댓값을 사용합니다. ROE 보정치를 설정하면 세 값에 동일하게 더합니다.</p>
+        <p class="section-description">ROE·ROA는 최근 12개월(TTM), 결산 시에는 연간 실적을 사용합니다. ROE는 지배주주 순이익을 같은 기간의 기초·기말 평균 지배주주 자본으로 나눈 값입니다. 기준 시나리오는 음수도 포함해 실적 ROE를 그대로 사용합니다. 보수·낙관 시나리오는 실적 ROE와 검증된 과거 ROE 중 최솟값·최댓값을 사용합니다.</p>
         <p class="section-description">적정가 = BPS × [(1 + ROE) ÷ (1 + 요구수익률)]ᴺ입니다. 필요 N은 적정가가 현재가와 같아지는 기간입니다. ROE가 요구수익률보다 낮으면 N이 길수록 평가액이 줄어듭니다. 이때 PBR이 1배 미만이면 가치 감소 기간을 표시하고, 1배를 넘으면 현재가를 설명할 수 없습니다. 종목을 선택하면 계산 근거가 나옵니다.</p>
-        <p class="section-description">PBR·적정가는 최신 자본을, PER는 최근 12개월 이익을 사용합니다. 우선주를 포함한 현재 총 상장주식수로 계산한 근사치이며, 정확한 주식수가 없는 종목은 천 주 단위 주식수를 사용합니다. PER는 공시된 가중평균 주당순이익 기준과 다를 수 있습니다. N과 장기 재무 이력의 기준기간은 상세 화면에 별도로 표시합니다.</p>
-        <p class="section-description">현재가·시가총액·상장주식수는 네이버 전 종목 시세로 매일 갱신합니다. 적자·중단영업이익·최근 자본잠식 이력은 유의 사항으로 표시합니다. 최신 DART 실적이나 유효한 자본 자료가 없으면 사유를 표시합니다. ETF·ETN 등 기업 재무평가 대상이 아닌 상품도 목록에는 포함됩니다. ROE·ROA 기준은 아래 필터 및 기본 가정에서 조정할 수 있습니다.</p>
+        <p class="section-description">PBR·적정가는 최신 자본을, PER는 최근 12개월 이익을 사용합니다. 우선주를 포함한 현재 총 상장주식수로 계산한 근사치이며, 정확한 주식수가 없는 종목은 천 주 단위 주식수를 사용합니다. PER는 공시된 가중평균 주당순이익 기준과 다를 수 있습니다. 장기 재무 이력의 기준기간은 상세 화면에 별도로 표시합니다.</p>
+        <p class="section-description">현재가·시가총액·상장주식수는 네이버 전 종목 시세로 매일 갱신합니다. 적자·중단영업이익·최근 자본잠식 이력은 유의 사항으로 표시합니다. 최신 DART 실적이나 유효한 자본 자료가 없으면 사유를 표시합니다. ETF·ETN 등 기업 재무평가 대상이 아닌 상품도 목록에는 포함됩니다.</p>
         </details>
         <details class="screen-method"><summary id="valuation-exclusion-summary">제외 사유 확인 중</summary><div class="section-description" id="valuation-exclusion-details"></div></details>
         <div class="valuation-comparison-tools" id="valuation-tools">
@@ -362,9 +362,6 @@
             <button type="button" data-calculation="market-history-title">과거 실적·CCC</button>
             <button type="button" data-calculation="owner-earnings-title">오너 어닝</button>
             <button type="button" data-calculation="annual-history-title">10년 재무</button>
-            <button type="button" data-calculation="duration-title">ROE 지속기간</button>
-            <button type="button" data-calculation="fair-value-title">적정가 범위</button>
-            <button type="button" data-calculation="position-risk-title">수익률·투자 비중</button>
           </nav>
         </section>
 
@@ -421,102 +418,6 @@
 
           <div id="selected-stock-summary" class="selected-stock-summary"></div>
         </div>
-
-        <div class="panel calc-panel">
-          <div class="calc-head">
-            <span class="calc-tag">A</span>
-            <div>
-              <h3 id="duration-title" tabindex="-1">ROE 지속기간 비교</h3>
-              <p>상단의 기준 시나리오에서 필요한 기간을 계산하고, 과거 실적 기반 추정치와 비교합니다.</p>
-            </div>
-          </div>
-          <div id="duration-panel" class="calc-body"></div>
-        </div>
-
-        <div class="panel calc-panel">
-          <div class="calc-head">
-            <span class="calc-tag">B</span>
-            <div>
-              <h3 id="fair-value-title" tabindex="-1">적정가와 괴리율 범위</h3>
-              <p>상단에서 비교한 보수·기준·낙관 가정에 따른 적정가와 현재가의 차이를 확인합니다.</p>
-            </div>
-          </div>
-          <div id="fair-value-panel" class="calc-body"></div>
-        </div>
-
-        <div class="panel calc-panel">
-          <div class="calc-head">
-            <span class="calc-tag">C</span>
-            <div>
-              <h3 id="position-risk-title" tabindex="-1">기대수익률과 투자 비중</h3>
-              <p>상단의 시나리오별 ROE·N으로 장기 수익률을 살펴보고, 실패 시 손실과 계좌 손실예산으로 비중 상한을 정합니다.</p>
-            </div>
-          </div>
-          <div id="position-risk-panel" class="calc-body"></div>
-        </div>
-        </div>
-      </section>
-
-      <section class="panel control-panel">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">3. Filters & Settings</p>
-            <h2>필터 및 기본 가정</h2>
-          </div>
-        </div>
-
-        <div class="controls-grid">
-          <label class="control-card">
-            <span class="control-label">ROE 기준선</span>
-            <small>기준선 변경 시 ROE·ROA 필터가 적용됩니다.</small>
-            <select id="roe-threshold-select">
-              <option value="10">10%</option>
-              <option value="15">15%</option>
-              <option value="20">20%</option>
-            </select>
-          </label>
-
-          <label class="control-card">
-            <span class="control-label">ROA 기준선</span>
-            <select id="roa-threshold-select">
-              <option value="7">7%</option>
-              <option value="8">8%</option>
-              <option value="10">10%</option>
-            </select>
-          </label>
-
-          <label class="control-card">
-            <span class="control-label">금융업 ROA 예외</span>
-            <input id="financial-roa-exempt-input" type="checkbox" checked>
-            <small>은행·증권·보험 등 이름 키워드 기준</small>
-          </label>
-
-          <label class="control-card">
-            <span class="control-label">공통 요구수익률</span>
-            <input id="discount-range" type="range" min="5" max="15" step="0.5" value="10">
-            <strong id="discount-value">10.0%</strong>
-          </label>
-
-          <label class="control-card">
-            <span class="control-label">자동 초깃값 N 보정치</span>
-            <input id="duration-range" type="range" min="-3" max="3" step="1" value="0">
-            <strong id="duration-value">0년</strong>
-            <small>전체 표의 자동 추정 기간을 조정합니다.</small>
-          </label>
-
-          <label class="control-card">
-            <span class="control-label">자동 초깃값 ROE 보정치 (%p)</span>
-            <input id="assumed-roe-input" type="number" min="-10" max="10" step="0.5" value="0">
-            <small>전체 표의 자동 추정 ROE를 조정합니다.</small>
-          </label>
-
-          <label class="control-card">
-            <span class="control-label">섹터 필터</span>
-            <select id="sector-select" disabled>
-              <option value="all">전체</option>
-            </select>
-            <small>현재 데이터셋에는 섹터 정보가 없어 추후 연결 예정</small>
-          </label>
         </div>
       </section>
       </div>

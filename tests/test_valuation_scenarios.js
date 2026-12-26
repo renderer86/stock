@@ -22,7 +22,7 @@ const context = { console, Intl, document: { getElementById: element, querySelec
   } };
 vm.createContext(context);
 vm.runInContext(fs.readFileSync("script.js", "utf8").split("\nbindFeatureControls();")[0]
-  + "\nglobalThis.api = { state, enrichStock, comparisonStock, beginValuationComparison, loadValuationScenarios, renderFairValuePanel, renderValuationOverview, renderTable, renderPortfolioBoard, matchesValuationComparison };", context);
+  + "\nglobalThis.api = { state, enrichStock, comparisonStock, beginValuationComparison, renderValuationOverview, renderTable, renderPortfolioBoard, matchesValuationComparison };", context);
 const a = context.api;
 const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} != ${expected}`);
 const bps = 56259.91169380103;
@@ -34,17 +34,12 @@ a.state.financialNByCode.set(quote.code, { estimate: { conservative_years: 1, ba
 const automatic = a.enrichStock(quote);
 const original = JSON.stringify(automatic);
 
-// Previously saved assumptions remain readable but never drive new calculations.
-assert.equal(a.state.previousScenarios.get("00088K").base.durationYears, 6);
+// Previously saved assumptions never drive new calculations.
 assert.equal(automatic.scenarioMode, "automatic");
 close(automatic.fairPriceBase, 82530.6368603091);
 assert.equal(automatic.expectedReturnBase.toFixed(2), "-54.93");
-a.renderFairValuePanel(automatic);
-assert.doesNotMatch(element("fair-value-panel").innerHTML, /<img src=x|valuation-scenario-form/);
-assert.match(element("fair-value-panel").innerHTML, /&lt;img src=x/);
-assert.match(element("fair-value-panel").innerHTML, /계약 감소/);
-
 a.renderValuationOverview(automatic);
+assert.doesNotMatch(element("valuation-overview-prices").innerHTML, /<img src=x|계약 감소/);
 const preview = a.beginValuationComparison(automatic);
 preview.inputs.base.assumedRoe = "30";
 preview.inputs.base.durationYears = "10";
@@ -102,8 +97,6 @@ const stress = a.comparisonStock(automatic);
 assert.equal(stress.requiredNBase, null);
 assert.equal(stress.fairPriceLow, stress.fairPriceBase);
 close(stress.gapRateHigh, Math.max(stress.gapRateBase, stress.gapRateConservative, stress.gapRateOptimistic));
-a.renderFairValuePanel(stress);
-assert.match(element("fair-value-panel").innerHTML, /적정가 순서가 다릅니다/);
 for (const [field, bad] of [["assumedRoe", ""], ["assumedRoe", "Infinity"],
   ["assumedRoe", [12]], ["durationYears", 0], ["durationYears", 31], ["durationYears", "Infinity"]]) {
   preview.inputs.base = { ...legacy.base, [field]: bad };
@@ -157,8 +150,4 @@ assert.match(board, /주식 90.0%/);
 assert.match(board, /현금 10.0%/);
 assert.doesNotMatch(board, /수익률|수렴 기간|적정가/);
 assert.deepEqual(writes, []);
-context.localStorage.getItem = () => "not-json";
-assert.equal(a.loadValuationScenarios().size, 0);
-context.localStorage.getItem = () => JSON.stringify({ [quote.code]: { ...legacy, base: { durationYears: 5 } } });
-assert.equal(a.loadValuationScenarios().size, 0);
-console.log("Scenario comparison, duration and return thresholds, reset, read-only legacy data and portfolio isolation passed.");
+console.log("Scenario comparison, duration and return thresholds, reset, legacy data isolation and portfolio isolation passed.");
