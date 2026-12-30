@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주간 아파트 가격동향 · 한국부동산원</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#152a45;font:15px/1.55 system-ui,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:4vh auto;padding:0 22px}
+header,nav,.row,.summary,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{margin:3px 0 0;font-size:clamp(22px,4vw,32px);letter-spacing:-1.5px}
+small,footer,.row{color:#53677e;font-size:13px}
+article{background:white;border:1px solid #dde5ee;margin:20px 0 12px;border-radius:18px;padding:24px;box-shadow:0 6px 24px #14284906}
+select,button{color:inherit;background:white;font:inherit;cursor:pointer;padding:8px 12px;border:1px solid #d7e0eb;border-radius:8px}
+select{max-width:100%;min-width:175px;font-weight:650}
+nav{margin-bottom:22px}
+nav div{display:flex;background:#f2f5f9;padding:3px;border-radius:10px}
+button{font-size:14px;background:transparent;border:none;padding:7px 13px}
+button[aria-pressed=true]{background:#162f52;color:white}
+.summary{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 20px}
+section{border-radius:12px;padding:14px 20px;background:#eff5ff;color:#165ad6}
+section+section{background:#fff5eb;color:#b95509}
+strong{font-size:clamp(22px,3vw,31px);letter-spacing:-.6px;display:block}
+b:before{content:"";width:18px;height:3px;background:currentColor;vertical-align:middle;margin-right:8px;display:inline-block;border-radius:4px}
+svg{display:block;width:100%;height:clamp(245px,40vh,420px);touch-action:pan-y;cursor:crosshair}
+text{font:12px system-ui;fill:#596e85}
+footer{justify-content:flex-start;gap:4px 15px}a{color:inherit}
+.controls,.dates,.policyBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.controls select{min-width:126px;max-width:210px}
+nav{margin-bottom:16px}
+.dates{justify-content:flex-end;margin-bottom:16px}
+input{font:inherit;border:1px solid #d7e0eb;border-radius:8px;padding:6px;color:inherit;max-width:100%}
+[hidden]{display:none!important}
+.policyBar{border-top:1px solid #e3eaf2;padding-top:14px;margin-top:10px;font-size:14px}
+.policyBar span{font-weight:700;margin-right:6px}
+.policyBar button{background:#f3f6fa}
+.policyBar button[aria-pressed=true]{background:#fcead4;color:#874810}
+#policies{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 6px}
+#policies a{font-size:13px;color:#455b77;text-decoration:none;display:flex;gap:6px;align-items:baseline}
+#policies a:hover{text-decoration:underline}
+#policies em{font-style:normal;color:#9c4a0b;font-weight:bold}
+#policies time{color:#5b6b80}
+h2{font-size:19px;margin:0}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+#grid button{border:1px solid #dce4ee;text-align:left;border-radius:12px;padding:12px;min-width:0}
+#grid button:hover{border-color:#829fce}
+#grid button[aria-pressed=true]{background:#f3f7ff;border-color:#3262ad;color:#16365c}
+#grid svg{height:104px;cursor:pointer;touch-action:auto;margin-top:10px}
+#grid .row{color:inherit;gap:4px;font-weight:650}
+#grid .prices{display:flex;gap:9px;font-size:12px;flex-wrap:wrap}
+.sale{color:#165ad6}.jeonse{color:#b95509}
+@media(max-width:850px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.controls{display:grid;grid-template-columns:1fr 1fr;width:100%}.controls select{min-width:0;width:100%;padding:7px}#grid{gap:6px}#grid button{padding:8px}#grid svg{height:82px}#grid .prices{gap:4px;font-size:11px}.policyBar{gap:4px}.dates{font-size:12px}nav div{max-width:100%;flex-wrap:wrap}}
+@media(max-width:600px){main{margin:18px auto;padding:0 10px}article{padding:13px;margin-top:12px}section{padding:10px}section small{display:block}button{padding:6px 9px;font-size:13px}nav{margin-bottom:14px}select{min-width:138px}footer,.row{font-size:12px}}
+</style>
+<main>
+<header><div><small id="asof"></small><h1>주간 아파트 가격동향</h1></div>
+<div class="controls"><select aria-label="전국 및 시도" id="group"></select><select aria-label="세부 지역" id="area"></select></div></header>
+<article id="detail">
+<nav>
+<div id="type"><button value="sale">매매</button><button value="jeonse">전세</button><button value="both">겹쳐보기</button></div>
+<div id="mode"><button value="week_pct">주간 변동률</button><button value="index">가격지수</button><button value="52w_pct">52주 변동률</button></div>
+<div id="range"><button value="2">2년</button><button value="3">3년</button><button value="5">5년</button><button value="10">10년</button><button value="0">전체</button><button value="custom">기간 설정</button></div>
+</nav>
+<div id="dates" class="dates" hidden><input aria-label="시작일" type="date" id="start">–<input aria-label="종료일" type="date" id="end"></div>
+<h2 id="title"></h2>
+<div class="row"><span id="period"></span><span id="selected"></span></div>
+<div class="summary">
+<section><b>매매</b><strong id="sale"></strong><small id="saleInfo"></small></section>
+<section><b>전세</b><strong id="jeonse"></strong><small id="jeonseInfo"></small></section>
+</div>
+<svg id="plot" role="img" aria-label="매매와 전세 추이, 좌우 방향키로 조사일 선택" tabindex="0"></svg>
+<div id="policy" class="policyBar"><span>정책 발표일</span><button value="off">숨기기</button><button value="main">대표 정책</button><button value="all">등록 정책 전체</button></div>
+<div id="policies"></div>
+<small id="policyNote"></small>
+</article>
+<article>
+<div class="row"><h2 id="gridTitle"></h2><span id="gridDate"></span></div>
+<small>지역을 선택하면 위 차트에서 자세히 볼 수 있습니다. 세로축 범위는 지역마다 다릅니다.</small>
+<div id="grid"></div>
+</article>
+<footer><a href="https://www.reb.or.kr/r-one/portal/bbs/rpt/selectBulletinPage.do?bbsCd=RPT&amp;seq=3140">한국부동산원 주간아파트가격동향조사 ↗</a><span id="base"></span><span>휴일로 조사가 없던 주는 건너뜁니다.</span></footer>
+</main>
+<script id="data" type="application/json">__WEEKLY_DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const {regions,dates,index_base_date}=JSON.parse($('data').textContent);
+const area=$('area'), group=$('group'), plot=$('plot');
+const times=dates.map(d=>Date.parse(d)), last=dates.length-1;
+const dot=d=>d.replaceAll('-','.');
+const color={sale:'#225fd7',jeonse:'#e57a1b'};
+const metrics={week_pct:'주간 변동률',index:'가격지수','52w_pct':'52주 변동률'};
+const state={type:'both',mode:'week_pct',range:'2',policy:'main'};
+const active=Object.keys(regions).filter(name=>['sale','jeonse'].every(k=>regions[name][k+'_week_pct'][last]!=null));
+const groups=active.filter(name=>!name.includes(' '));
+const details=name=>active.filter(n=>n.startsWith(name+' '));
+const provinces=groups.filter(name=>details(name).length||name==='세종');
+const fmt=(v,key)=>v==null?'—':key==='index'?v.toFixed(2):(v>=0.005?'+':'')+(Math.abs(v)<.005?0:v).toFixed(2)+'%';
+const seriesKey=k=>k+'_'+state.mode;
+let first=0,end=last,chosen=last,kinds=[],series,x,y,chartTop;
+$('asof').textContent='한국부동산원  ·  '+dot(dates[last])+' 기준';
+$('base').textContent='지수 기준일 '+dot(index_base_date)+' = 100';
+for(const name of groups)group.add(new Option(name,name));
+for(const input of [$('start'),$('end')]){
+  input.min=dates[0];
+  input.max=dates[last];
+}
+function setGroup(name,region=name){
+  group.value=name;
+  area.replaceChildren(new Option(name+' 전체',name));
+  for(const sub of details(name))area.add(new Option(sub.slice(name.length+1),sub));
+  area.value=region;
+  area.disabled=area.options.length===1;
+}
+setGroup('서울');
+group.onchange=()=>{setGroup(group.value);draw()};
+area.onchange=()=>draw();
+function setDates(){
+  $('dates').hidden=state.range!=='custom';
+  if(state.range!=='custom'){
+    end=last;
+    first=state.range==='0'?0:Math.max(0,last-Number(state.range)*52);
+    $('start').value=dates[first];
+    $('end').value=dates[end];
+  }else{
+    const lo=$('start').value,hi=$('end').value;
+    const a=dates.findIndex(d=>d>=lo),b=dates.findLastIndex(d=>d<=hi);
+    const error=!lo||!hi||a<0||a>b?'조사일을 하나 이상 포함하는 기간을 지정해 주세요.':'';
+    $('end').setCustomValidity(error);
+    if(error){$('end').reportValidity();return false}
+    first=a;end=b;
+  }
+  return true;
+}
+$('dates').onchange=()=>draw();
+for(const id of Object.keys(state)){
+  $(id).onclick=e=>{
+    if(e.target.tagName!=='BUTTON')return;
+    state[id]=e.target.value;
+    draw();
+  };
+}
+
+// 통계 시계열과 별도로 관리하는 발표일 목록. 마지막 열은 대표 정책 번호다.
+const events=[
+ ['2025-02-13','서울 토지거래허가구역 일부 해제','https://mediahub.seoul.go.kr/archives/2013415',1],
+ ['2025-03-19','강남 3구·용산구 토지거래허가구역 확대','https://www.korea.kr/briefing/pressReleaseView.do?newsId=156679661'],
+ ['2025-06-27','가계부채 관리 강화','https://www.fsc.go.kr/no010101/84824',2],
+ ['2025-09-07','수도권 주택공급 확대','https://www.korea.kr/briefing/policyBriefingView.do?newsId=156721813',3],
+ ['2025-10-15','주택시장 안정화 대책','https://www.korea.kr/briefing/policyBriefingView.do?newsId=156722073',4],
+ ['2026-01-29','도심 주택공급 확대·신속화','https://www.korea.kr/briefing/policyBriefingView.do?newsId=156742030'],
+ ['2026-02-12','다주택자 양도세 중과 유예 종료 보완안','https://www.korea.kr/news/policyNewsView.do?newsId=148959488',5],
+ ['2026-08-03','주택 보유세 개편안','https://www.korea.kr/news/policyNewsView.do?newsId=148969278',6],
+ ['2026-08-13','주택 신속공급 방안','https://www.korea.kr/briefing/policyBriefingView.do?newsId=156774369',7]
+];
+function policyLines(scale,bottom){
+  $('policies').replaceChildren();
+  const visible=events.filter(([date,,,n])=>date>=dates[first] && date<=dates[end] &&
+    (state.policy==='all'||(state.policy==='main'&&n)));
+  $('policyNote').textContent=state.policy==='off'?'':visible.length?
+    '정책명을 선택하면 공식 발표 자료가 열립니다. 발표일과 시행일은 다를 수 있습니다.':
+    '선택 기간에 등록된 정책이 없습니다.';
+  let svg='';
+  const rows=[];
+  visible.forEach(([day,title,url,number],index)=>{
+    const label=state.policy==='main'?number:index+1;
+    const px=scale(Date.parse(day));
+    let row=rows.findIndex(prev=>px-prev>22);
+    if(row<0)row=rows.length;
+    rows[row]=px;
+    const cy=12+22*row;
+    svg+='<path d="M'+px+' '+(cy+9)+'V'+bottom+'" stroke="#c38b56" stroke-dasharray="3 5" opacity=".72"/>';
+    svg+='<circle cx="'+px+'" cy="'+cy+'" r="9" fill="#fceddb"/><text x="'+px+'" y="'+(cy+4)+'" text-anchor="middle" style="fill:#94490d">'+label+'</text>';
+    const a=document.createElement('a');
+    a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+    a.innerHTML='<em>'+label+'</em><time>'+dot(day.slice(2))+'</time>'+title;
+    $('policies').append(a);
+  });
+  chartTop=12+rows.length*22;
+  return svg;
+}
+function show(i){
+  chosen=i;
+  $('selected').textContent=dot(dates[i])+' 조사';
+  let cursor='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+chartTop+'" y2="'+(plot.clientHeight-32)+'" stroke="#91a2b8" stroke-dasharray="3 4"/>';
+  for(const kind of kinds){
+    const value=series[seriesKey(kind)][i];
+    $(kind).textContent=fmt(value,state.mode);
+    $(kind+'Info').textContent=Object.keys(metrics).filter(k=>k!==state.mode)
+      .map(k=>metrics[k].replace(' 변동률','')+' '+fmt(series[kind+'_'+k][i],k)).join('  ·  ');
+    if(value!=null)cursor+='<circle cx="'+x(i)+'" cy="'+y(value)+'" r="4.5" fill="'+color[kind]+'" stroke="white" stroke-width="1.5"/>';
+  }
+  $('cursor').innerHTML=cursor;
+}
+function valuesFor(region){
+  const vals=kinds.flatMap(k=>region[seriesKey(k)].slice(first,end+1)).filter(v=>v!=null);
+  if(vals.length&&state.mode!=='index')vals.push(0);
+  return vals;
+}
+function lines(region,sx,sy,width){
+  return kinds.map(kind=>{
+    const values=region[seriesKey(kind)];
+    let d='',cmd='M';
+    for(let i=first;i<=end;i++){
+      if(values[i]==null){cmd='M';continue}
+      const point=sx(i).toFixed(2)+' '+sy(values[i]).toFixed(2);
+      d+=cmd+point;
+      if(cmd==='M'&&(i===end||values[i+1]==null))d+='l0.01 0';
+      cmd='L';
+    }
+    return '<path d="'+d+'" fill="none" stroke="'+color[kind]+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+  }).join('');
+}
+function drawGrid(){
+  const parent=group.value;
+  const children=details(parent);
+  const names=parent==='전국'?['전국','수도권','지방',...provinces]:
+    parent==='서울'?[parent,...children.filter(n=>n.endsWith('구'))]:
+    parent==='수도권'?[parent,'서울','경기','인천']:
+    parent==='지방'?[parent,...provinces.filter(n=>!['서울','경기','인천'].includes(n))]:
+    children.length?[parent,...children]:[parent,...groups.filter(n=>n!==parent)];
+  $('gridTitle').textContent=parent+' 지역 비교 · '+names.length+'곳';
+  $('gridDate').textContent=dot(dates[end])+' 기준 · '+metrics[state.mode];
+  $('grid').replaceChildren();
+  for(const name of names){
+    const region=regions[name],vals=valuesFor(region);
+    const card=document.createElement('button');
+    card.setAttribute('aria-pressed',area.value===name);
+    const label=name.startsWith(parent+' ')?name.slice(parent.length+1):name;
+    const head=document.createElement('div');
+    head.className='row';
+    head.textContent=label;
+    const prices=document.createElement('div');
+    prices.className='prices';
+    prices.innerHTML=kinds.map(k=>'<span class="'+k+'">'+(k==='sale'?'매매 ':'전세 ')+fmt(region[seriesKey(k)][end],state.mode)+'</span>').join('');
+    head.append(prices);card.append(head);
+    let svg='<text x="150" y="54" text-anchor="middle">해당 기간 자료 없음</text>';
+    if(vals.length){
+      const low=Math.min(...vals),high=Math.max(...vals);
+      const sx=i=>first===end?150:4+292*(times[i]-times[first])/(times[end]-times[first]);
+      const sy=v=>low===high?50:94-88*(v-low)/(high-low);
+      svg=state.mode==='index'?'':'<path d="M3 '+sy(0)+'H297" stroke="#bfcadc" stroke-dasharray="3 4"/>';
+      svg+=lines(region,sx,sy,1.55);
+    }
+    card.insertAdjacentHTML('beforeend','<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">'+svg+'</svg>');
+    card.onclick=()=>{
+      setGroup(groups.includes(name)?name:parent,name);
+      draw();
+      window.scrollTo({top:0,behavior:'instant'});
+    };
+    $('grid').append(card);
+  }
+}
+function draw(){
+  if(!setDates())return;
+  series=regions[area.value];
+  kinds=state.type==='both'?['sale','jeonse']:[state.type];
+  for(const k of ['sale','jeonse'])$(k).parentElement.hidden=!kinds.includes(k);
+  document.querySelector('.summary').style.gridTemplateColumns=kinds.length===1?'1fr':'1fr 1fr';
+  for(const id of Object.keys(state)){
+    for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===state[id]);
+  }
+  $('title').textContent=area.value+' · '+metrics[state.mode];
+  $('period').textContent=dot(dates[first])+' – '+dot(dates[end]);
+  drawGrid();
+  const left=54,right=plot.clientWidth-14,bottom=plot.clientHeight-32;
+  const scale=t=>first===end?(left+right)/2:left+(right-left)*(t-times[first])/(times[end]-times[first]);
+  x=i=>scale(times[i]);
+  let svg=policyLines(scale,bottom);
+  const vals=valuesFor(series);
+  if(!vals.length){
+    plot.innerHTML=svg+'<g id="cursor"/><text x="50%" y="50%" text-anchor="middle">해당 기간 자료 없음</text>';
+    show(end);return;
+  }
+  const lo=Math.min(...vals),hi=Math.max(...vals),rough=Math.max((hi-lo)/5,.01);
+  const factor=10**Math.floor(Math.log10(rough));
+  const step=[1,2,2.5,5,10].find(k=>k*factor>=rough)*factor;
+  const low=Math.floor(lo/step),high=Math.max(low+1,Math.ceil(hi/step));
+  y=v=>bottom-(bottom-chartTop)*(v/step-low)/(high-low);
+  for(let k=low;k<=high;k++){
+    const py=y(k*step);
+    svg+='<path d="M'+left+' '+py+'H'+right+'" stroke="'+(k?'#e5eaf1':'#99a9bc')+'"/>';
+    svg+='<text x="'+(left-9)+'" y="'+(py+4)+'" text-anchor="end">'+Number((k*step).toFixed(3))+(state.mode==='index'?'':'%')+'</text>';
+  }
+  const ticks=Math.min(Math.max(1,Math.floor((right-left)/105)),end-first);
+  for(let j=0;j<=ticks;j++){
+    const i=first+Math.round((end-first)*j/(ticks||1));
+    const anchor=!ticks?'middle':j===0?'start':j===ticks?'end':'middle';
+    svg+='<text x="'+x(i)+'" y="'+(bottom+26)+'" text-anchor="'+anchor+'">'+dot(dates[i].slice(2))+'</text>';
+  }
+  plot.innerHTML=svg+lines(series,x,y,2.4)+'<g id="cursor"/>';
+  show(end);
+}
+plot.onpointermove=plot.onpointerdown=e=>{
+  const px=e.clientX-plot.getBoundingClientRect().left;
+  let i=first;
+  while(i<end&&px>(x(i)+x(i+1))/2)i++;
+  show(i);
+};
+plot.onpointerleave=()=>show(end);
+plot.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    show(Math.max(first,Math.min(end,chosen+(e.key==='ArrowRight'?1:-1))));
+  }
+};
+window.addEventListener('resize',draw);
+draw();
+</script>
+</html>

@@ -6229,6 +6229,8 @@ function initResponsiveTables() {
 
 function bindSiteModes() {
   const analysisLink = document.getElementById("analysis-mode-link");
+  const estateLink = document.getElementById("estate-mode-link");
+  const estateMain = document.getElementById("estate-main");
   const reportLink = document.getElementById("report-mode-link");
   const reportMain = document.getElementById("report-main");
   const analysisOnly = document.querySelectorAll("[data-analysis-only]");
@@ -6239,23 +6241,43 @@ function bindSiteModes() {
     const route = location.hash.slice(1);
     const reportSlug = route.startsWith("reports/") ? route.slice("reports/".length) : null;
     const showReport = route === "reports" || Object.hasOwn(PUBLISHED_REPORTS, reportSlug);
-    const wasReport = !reportMain.hidden;
-    if (showReport !== wasReport) {
-      if (showReport && document.body.classList.contains("market-map-modal-open")) {
+    const showEstate = route === "estate" || route.startsWith("estate/");
+    const active = showEstate ? estateLink : showReport ? reportLink : analysisLink;
+    if (!active.hasAttribute("aria-current")) {
+      if ((showReport || showEstate) && document.body.classList.contains("market-map-modal-open")) {
         closeMarketMapModal({ render: false });
         closePortfolioModal();
         closeScreenPendingModal({ returnFocus: false });
-        reportLink.focus({ preventScroll: true });
+        active.focus({ preventScroll: true });
       }
       reportMain.hidden = !showReport;
-      analysisOnly.forEach((element) => { element.hidden = showReport; });
+      estateMain.hidden = !showEstate;
+      analysisOnly.forEach((element) => { element.hidden = showReport || showEstate; });
       document.body.classList.toggle("report-mode", showReport);
-      const [active, inactive] = showReport ? [reportLink, analysisLink] : [analysisLink, reportLink];
+      document.body.classList.toggle("estate-mode", showEstate);
+      for (const link of [analysisLink, estateLink, reportLink]) link.removeAttribute("aria-current");
       active.setAttribute("aria-current", "page");
-      inactive.removeAttribute("aria-current");
-      skipLink.hash = showReport ? reportMain.id : "dashboard-main";
+      skipLink.hash = showEstate ? route : showReport ? reportMain.id : "dashboard-main";
       window.scrollTo(0, 0);
     }
+    if (showEstate) {
+      skipLink.hash = route;
+      skipLink.onclick = event => {
+        event.preventDefault();
+        estateMain.setAttribute("tabindex", "-1");
+        estateMain.focus();
+      };
+      document.title = "부동산 | 최재혁 방식 가치평가";
+      if (!estateMain.shadowRoot) estateMain.textContent = "부동산 화면을 준비하고 있습니다.";
+      import("./assets/estate.js?v=20261230").then(({ openEstate }) => {
+        if (!estateMain.hidden && location.hash === "#" + route) openEstate(estateMain, route.split("/")[1]);
+      }).catch(error => {
+        console.error(error);
+        estateMain.textContent = "부동산 화면을 불러올 수 없습니다. 새로고침해 주세요.";
+      });
+      return;
+    }
+    skipLink.onclick = null;
     if (showReport) {
       document.dispatchEvent(new CustomEvent("report-mode-open", { detail: { slug: reportSlug } }));
       return;

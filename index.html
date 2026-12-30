@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="style.css?v=20261230-ttm">
+  <link rel="stylesheet" href="style.css?v=20261230-estate">
   <script defer src="assets/market-history.js?v=20261227-dart-da"></script>
-  <script defer src="script.js?v=20261230-ttm"></script>
+  <script defer src="script.js?v=20261230-estate"></script>
 </head>
 <body>
   <a class="skip-link" href="#dashboard-main">본문으로 이동</a>
@@ -20,7 +20,8 @@
         <div class="site-title-row">
           <h1>최재혁 방식 가치평가</h1>
           <nav class="site-modes" aria-label="사이트 모드">
-            <a id="analysis-mode-link" href="#priority" aria-current="page">종합 분석</a>
+            <a id="analysis-mode-link" href="#priority" aria-current="page">주식 분석</a>
+            <a id="estate-mode-link" href="#estate">부동산</a>
             <a id="report-mode-link" href="#reports">주식 리포트</a>
           </nav>
         </div>
@@ -845,6 +846,7 @@
       </div>
     </main>
 
+    <main id="estate-main" aria-label="부동산" tabindex="-1" hidden></main>
     <main id="report-main" class="report-main" aria-labelledby="report-title" tabindex="-1" hidden>
       <header class="report-heading">
         <h2 id="report-title">주식 리포트</h2>

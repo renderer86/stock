@@ -5275,6 +5275,18 @@ body {
   color: var(--accent);
 }
 
+#estate-mode-link { color: #087262; }
+#estate-mode-link:hover { background: #e6f6f1; }
+#estate-mode-link[aria-current] { background: #087262; color: white; }
+.estate-mode .intro { display: none; }
+.estate-mode .topbar { grid-template-columns: 1fr; }
+body.estate-mode { padding-bottom: env(safe-area-inset-bottom, 0px); }
+#estate-main { width: min(1160px, 100%); margin: 0 auto; }
+#estate-main[hidden] { display: none !important; }
+@media (max-width: 400px) {
+  .site-modes a { padding-inline: 7px; }
+}
+
 #report-mode-link {
   gap: 6px;
   color: var(--report-accent);

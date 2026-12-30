@@ -9,6 +9,10 @@ on:
       - "style.css"
       - "script.js"
       - "scripts/build_dashboard_views.py"
+      - "scripts/real_estate_weekly.html"
+      - "data/real_estate_weekly.json"
+      - "data/apt_trades.json"
+      - "data/apt_months/**"
       - "assets/**"
       - "data/naver_news.json"
       - "data/naver_research.json"
@@ -30,6 +34,7 @@ on:
   workflow_run:
     workflows:
       - "Update dashboard news"
+      - "Update apartment data"
     types:
       - completed
   workflow_dispatch:

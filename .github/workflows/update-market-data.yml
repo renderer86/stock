@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "*.py"
+      - "!crawler_real_estate_weekly.py"
+      - "!crawler_apt_trades.py"
       - "requirements.txt"
   schedule:
     # Monday 08:30 KST: rates only (Sunday is not a U.S. trading session).
