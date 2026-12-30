@@ -53,6 +53,21 @@ for (const change of [{ basis: "OFS" }, { corp_code: "different" }, { ttm: { ...
   assert.equal(marketTrailingPeriod(fixture, { ...sourceHistory, ...change }).cash, undefined);
 }
 assert.equal(marketTrailingPeriod({ ...fixture, method: "annual" }, { ...sourceHistory, annual: [{ end, cash: 200 }] }).cash, 200);
+// Lotte Tour Development, 2025Q4–2026Q3. Valuation uses the owners' share,
+// while the quarterly performance table includes non-controlling interests.
+const lotte = {
+  basis: "CFS", period_end: end, net_income: 44198135189, owners_net_income: 44335843965,
+  financials: { basis: "CFS", period_end: end, revenue_ttm: 726198912594,
+    operating_income_ttm: 155743434526, operating_income_ytd: 111511502834 }
+};
+const actual = marketTrailingPeriod(lotte);
+assert.equal(actual.operating_income, 155743434526);
+assert.equal(actual.net_income, 44198135189);
+assert.equal(actual.income, 44335843965);
+close(actual.margin, 44335843965 / 726198912594);
+for (const change of [{ basis: "OFS" }, { period_end: "2025-09-30" }, { operating_income_ttm: null }]) {
+  assert.equal(marketTrailingPeriod({ ...lotte, financials: { ...lotte.financials, ...change } }).operating_income, null);
+}
 const earnings = reverseDiscountedEarnings(cap, lastIncome, 10, 3, trailing.margin, shares);
 close(earnings.growthPct, 10.444220447126163);
 close(earnings.incomePV + earnings.terminalPV, cap);

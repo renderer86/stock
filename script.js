@@ -3919,9 +3919,9 @@ function reverseFcfe(cap, base, discountPct, perpetualPct) {
 
 function marketTrailingPeriod(metrics, history) {
   const end = metrics.period_end;
-  const financials = metrics.financials;
-  const revenue = end && financials?.period_end === end && financials.basis === metrics.basis
-    ? financials.revenue_ttm : null;
+  const financials = end && metrics.financials?.period_end === end && metrics.financials.basis === metrics.basis
+    ? metrics.financials : null;
+  const revenue = financials?.revenue_ttm ?? null;
   const income = metrics.owners_net_income;
   const margin = Number.isFinite(revenue) && revenue > 0 && Number.isFinite(income) && income > 0
     ? income / revenue : null;
@@ -3929,6 +3929,7 @@ function marketTrailingPeriod(metrics, history) {
   const flows = matching && (metrics.method === "annual"
     ? history.annual?.find(row => row.end === end) : history.ttm);
   return { ...(flows?.end === end ? flows : {}), label: "TTM", end, revenue, income, margin,
+    operating_income: financials?.operating_income_ttm ?? null, net_income: metrics.net_income,
     equity: metrics.owners_equity };
 }
 
@@ -4035,7 +4036,11 @@ function renderMarketExpectations(stock) {
   const amount = n => Number.isFinite(n) ? formatNumber(n / 1e8, 1) : "—";
   const multiple = n => Number.isFinite(n) ? `${formatNumber(n, 2)}배` : "—";
   const won = n => Number.isFinite(n) ? `${amount(n)}억 원` : "—";
-  const basis = metrics.basis === "CFS" ? "연결 · 지배주주 기준" : metrics.basis === "OFS" ? "별도 기준" : "기준 미확인";
+  const consolidated = metrics.basis === "CFS";
+  const basis = consolidated ? "연결 · 지배주주 기준" : metrics.basis === "OFS" ? "별도 기준" : "기준 미확인";
+  const incomeLabel = consolidated ? "지배주주 순이익" : "순이익";
+  const ttmPeriod = metrics.period_start && metrics.period_end
+    ? escapeHtml(`${metrics.period_start} ~ ${metrics.period_end}`) : "최근 공시된 4개 분기";
   const unavailable = !stock.valuationEligible ? valuationQualityLabel(stock)
     : !cap ? "유효한 현재가 또는 시가총액 부족" : !(equity > 0) ? "기준 자기자본 부족" : "";
   let appliedMargin = ttm.margin;
@@ -4070,8 +4075,10 @@ function renderMarketExpectations(stock) {
             ${rows[0].eps !== null ? line("필요 EPS (원)", "eps", formatInteger) : ""}
           ` : `
             ${line("매출액", "revenue")}
-            ${line("순이익", "income")}
-            ${line("기말 자기자본", "equity")}
+            ${forecast ? "" : line("영업이익", "operating_income")}
+            ${consolidated && !forecast ? line("연결 순이익", "net_income") : ""}
+            ${line(incomeLabel, "income")}
+            ${line(consolidated ? "지배주주 자본" : "기말 자기자본", "equity")}
             ${line("PBR", "pbr", multiple)}
           `}
         </tbody>
@@ -4081,12 +4088,12 @@ function renderMarketExpectations(stock) {
   container.innerHTML = `
     <div class="forecast-guide" id="forecast-guide" popover="manual" role="tooltip" hidden>
       <strong>향후 3년 계산 기준</strong>
-      <div class="forecast-guide-period">TTM · ${escapeHtml(metrics.period_start && metrics.period_end ? metrics.period_start + " ~ " + metrics.period_end : "최근 공시된 4개 분기")}</div>
+      <div class="forecast-guide-period">TTM · ${ttmPeriod}</div>
       <table>
         <thead><tr><th scope="col">항목</th><th scope="col">적용 기준</th></tr></thead>
         <tbody>
           <tr><th scope="row">기준 매출</th><td>최근 4개 분기 매출 합계 (TTM)</td></tr>
-          <tr><th scope="row">기준 순이익</th><td>최근 4개 분기 순이익 합계 (TTM)</td></tr>
+          <tr><th scope="row">기준 순이익</th><td>최근 4개 분기 ${incomeLabel} 합계 (TTM)</td></tr>
           <tr><th scope="row">순이익률</th><td>TTM 순이익 ÷ TTM 매출 · 직접 조정 가능</td></tr>
           <tr><th scope="row">자기자본</th><td>가장 최근 공시된 분기 말 잔액</td></tr>
           <tr><th scope="row">영업현금흐름</th><td>최근 4개 분기 합계 (TTM)</td></tr>
@@ -4110,9 +4117,9 @@ function renderMarketExpectations(stock) {
       <p class="expectation-note">순이익 전액을 주주에게 돌아갈 돈으로 가정한 약식 계산입니다. 투자액을 반영한 현금흐름은 아래 FCFE에서 확인하세요.</p>` : ""}
     <div class="expectation-grid">
       <div>
-        <h3>최근 3년${initial ? "과 TTM" : ""} <span>DART 공시</span></h3>
+        <h3>최근 3년${initial ? "과 TTM" : ""} <span>DART 공시${initial ? ` · TTM ${ttmPeriod}` : ""}</span></h3>
         ${table(actuals, false)}
-        ${initial ? '<p class="expectation-note">TTM 열의 자기자본은 최근 분기 말, PBR은 현재 시세 기준입니다.</p>' : ""}
+        ${initial ? `<p class="expectation-note">TTM은 전망치를 제외한 최근 4개 분기 실적입니다. ${consolidated ? "연결 순이익은 비지배주주 몫을 포함하며, 주가 역산에는 지배주주 순이익을 씁니다. " : ""}TTM 열의 자본은 최근 분기 말, PBR은 현재 시세 기준입니다.</p>` : ""}
       </div>
       <div class="expectation-future">
         <h3>${forecastGuideButton()} <span>시세 기준일부터 12개월씩 · 현재가 역산</span></h3>
@@ -4121,7 +4128,7 @@ function renderMarketExpectations(stock) {
     </div>
     ${initial ? `
       <div class="expectation-assumptions expectation-earnings">
-        <div><span>기준 순이익 · ${escapeHtml(valuationPeriodLabel(stock))}</span><strong>${won(metrics.owners_net_income)}</strong></div>
+        <div><span>기준 ${incomeLabel} · ${escapeHtml(valuationPeriodLabel(stock))}</span><strong>${won(metrics.owners_net_income)}</strong></div>
         <div><span>필요 순이익 연평균 성장률</span><strong data-income-growth></strong></div>
         <div><span>4년 차 이후 가치 비중</span><strong data-income-terminal></strong></div>
         <label><span>매출 역산용 순이익률</span>

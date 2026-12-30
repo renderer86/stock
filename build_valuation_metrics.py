@@ -477,6 +477,7 @@ def valuation_history(reports, annual_candidates, ticker, basis, corp_code,
                 or component_identity_issues(amounts) or component_identity_issues(amounts, capital_only=True)):
             continue
         item = {"end": end, "revenue": amounts.get("revenue"),
+                "operating_income": amounts.get("operating_income"), "net_income": amounts.get("net_income"),
                 "income": amounts.get("owners_net_income"), "equity": amounts.get("owners_equity")}
         # The annual panel has separate cash-flow statements. Do not mix a
         # different consolidation basis or count a missing CAPEX line as zero.
@@ -666,6 +667,7 @@ def build_metrics(panel, market, interim, store, as_of, corp_lookup=None, *, his
                 "revenue_ytd": selected["current"].get("revenue"),
                 "revenue_ttm": income.get("revenue"),
                 "operating_income_ytd": selected["current"].get("operating_income"),
+                "operating_income_ttm": income.get("operating_income"),
                 "revenue_yoy_pct": growth("revenue"),
                 "operating_income_yoy_pct": growth("operating_income"),
             }

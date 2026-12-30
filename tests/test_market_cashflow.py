@@ -28,7 +28,7 @@ class MarketCashflowTests(unittest.TestCase):
     def test_annual_only_owner_basis_and_no_false_zero(self):
         end = "2025-12-31"
         report = {"basis": "CFS", "report_code": "11011", "fiscal_year": 2025, "period_end": end,
-                  "current": {"net_income": 150, "owners_net_income": 100, "revenue": 700}}
+                  "current": {"net_income": 150, "owners_net_income": 100, "revenue": 700, "operating_income": 200}}
         observation = {"corp_code": "corp", "detail_basis": "CFS", "detail_status": "complete",
                        "currency": "KRW", "report_code": "11011",
                        "detail_accounts": {"operating_cash_flow": 90, "capex_ppe": 30, "lease_principal_paid": 5}}
@@ -39,6 +39,8 @@ class MarketCashflowTests(unittest.TestCase):
 
         self.assertEqual(len(extract()), 1)
         self.assertEqual(extract()[0]["income"], 100)
+        self.assertEqual(extract()[0]["net_income"], 150)
+        self.assertEqual(extract()[0]["operating_income"], 200)
         self.assertNotIn("fcf", extract()[0])
         observation["detail_accounts"]["capex_intangibles"] = 0
         self.assertEqual(extract()[0]["fcf"], 55)
