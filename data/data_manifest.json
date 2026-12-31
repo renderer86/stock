@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T01:04:14.734242+00:00",
+  "generated_at_utc": "2026-12-31T04:04:19.370803+00:00",
   "file_count": 43,
   "files": [
     {
@@ -157,7 +157,7 @@
         "Nasdaq screener and Yahoo Finance snapshot"
       ],
       "count": 3600,
-      "data_date": "2026-12-30T15:28:20.968906+00:00"
+      "data_date": "2026-12-31T04:04:17.212593+00:00"
     },
     {
       "file": "data/market_history_receipts.json",
@@ -168,10 +168,10 @@
     },
     {
       "file": "data/market_indices.json",
-      "bytes": 644962,
+      "bytes": 644974,
       "source": "Yahoo Finance Chart + Naver Finance index daily",
       "count": 8,
-      "data_date": "2026-12-30T15:23:50.912801+00:00"
+      "data_date": "2026-12-31T03:46:19.087985+00:00"
     },
     {
       "file": "data/market_sum.json",
@@ -241,17 +241,17 @@
     },
     {
       "file": "data/treasury_yields.json",
-      "bytes": 7461,
+      "bytes": 7475,
       "source": null,
       "count": null,
-      "data_date": "2026-12-30T05:49:49Z"
+      "data_date": "2026-12-31T03:46:18Z"
     },
     {
       "file": "data/us_finnhub.json",
-      "bytes": 18427413,
+      "bytes": 18427446,
       "source": "Finnhub API",
       "count": 100,
-      "data_date": "2026-12-30T06:03:45.843259+00:00"
+      "data_date": "2026-12-31T04:04:15.230334+00:00"
     },
     {
       "file": "data/us_finra_short_interest.json",
@@ -262,10 +262,10 @@
     },
     {
       "file": "data/us_finra_short_volume.json",
-      "bytes": 4428509,
+      "bytes": 4465272,
       "source": "FINRA Reg SHO Daily Short Sale Volume",
-      "count": 15390,
-      "data_date": "2026-12-29"
+      "count": 15545,
+      "data_date": "2026-12-30"
     },
     {
       "file": "data/us_market_snapshot.json",
@@ -279,10 +279,10 @@
     },
     {
       "file": "data/us_sec_filings.json",
-      "bytes": 618640,
+      "bytes": 611863,
       "source": "SEC EDGAR Full-Text Search and company ticker mapping",
       "count": 200,
-      "data_date": "2026-12-30T05:56:19.630419+00:00"
+      "data_date": "2026-12-31T03:56:34.150127+00:00"
     },
     {
       "file": "data/valuation_gap_progress.json",
