@@ -79,8 +79,37 @@ close(alternate.future[0].income, earnings.future[0].income);
 close(alternate.future[0].revenue, earnings.future[0].income / 0.0585);
 assert.equal(alternate.future[0].eps, null);
 assert.equal(reverseDiscountedEarnings(cap, lastIncome, 10, 3, null, shares).future[0].revenue, null);
-assert.equal(reverseDiscountedEarnings(cap, 0, 10, 3, 0.05, shares), null);
-assert.equal(reverseDiscountedEarnings(cap, -50, 10, 3, 0.05, shares), null);
+assert.equal(earnings.annualImprovement, null);
+for (const missing of [null, undefined, NaN, Infinity, -Infinity]) {
+  assert.equal(reverseDiscountedEarnings(cap, missing, 10, 3, 0.05, shares), null);
+}
+assert.equal(reverseDiscountedEarnings(cap, -50, 3, 3, 0.05, shares), null);
+// Price a known recovery path forward, then recover the annual increase.
+for (const base of [0, -150, -200, -250]) {
+  const path = [1, 2, 3].map(year => base + year * 100);
+  const value = presentValue(path, 0.12, 0.02);
+  const result = reverseDiscountedEarnings(value, base, 12, 2, 0.05, 10);
+  close(result.annualImprovement, 100);
+  assert.equal(result.growthPct, null);
+  close(result.incomePV + result.terminalPV, value);
+  result.future.forEach((row, i) => {
+    close(row.income, path[i]);
+    close(row.eps, path[i] / 10);
+    if (path[i] > 0) close(row.revenue, path[i] / 0.05);
+    else assert.equal(row.revenue, null);
+  });
+}
+// L&F (066970) at 75,400 won. A margin assumption affects only profitable years' sales.
+const lfShares = 40688021, lfCap = 75400 * lfShares;
+const lf = reverseDiscountedEarnings(lfCap, -238598441606, 10, 3, null, lfShares);
+const lfWithMargin = reverseDiscountedEarnings(lfCap, -238598441606, 10, 3, 0.05, lfShares);
+close(lf.annualImprovement, 165844443915.47);
+assert.equal(lf.future.find(row => row.income > 0).year, 2);
+close(presentValue(lf.future.map(row => row.eps), 0.1, 0.03), 75400);
+assert.ok(lf.future.every(row => row.revenue === null));
+close(lfWithMargin.annualImprovement, lf.annualImprovement);
+assert.equal(lfWithMargin.future[0].revenue, null);
+close(lfWithMargin.future[1].revenue, lf.future[1].income / 0.05);
 assert.equal(reverseDiscountedEarnings(cap, lastIncome, 3, 3, 0.05, shares), null);
 assert.ok(reverseDiscountedEarnings(cap, lastIncome, 10, 2).growthPct > earnings.growthPct);
 assert.ok(reverseDiscountedEarnings(cap, lastIncome, 11, 3).growthPct > earnings.growthPct);
@@ -118,10 +147,11 @@ const skipped = marketAnnualHistory(metrics["214450"], { ...history, annual: his
 assert.equal(skipped.length, 3);
 assert.equal(skipped[1].income, undefined);
 assert.equal(marketAnnualHistory(metrics["214450"], { ...history, basis: "OFS" }, []).length, 0);
-let count = 0;
+let count = 0, recoveries = 0;
+const periods = new Map();
 for (const stock of quotes) {
   const m = stock.valuationMetrics;
-  if (!m?.eligible) continue;
+  if (!context.applyValuationMetrics(stock, { metrics }, periods).valuationEligible) continue;
   const cap = issuerMarketCap(stock, quotes);
   if (!cap) continue;
   const rows = marketAnnualHistory(m, histories[m.financial_ticker], []);
@@ -129,14 +159,15 @@ for (const stock of quotes) {
   const res = reverseThreeYearEarnings(cap, m.owners_equity, 10, 1, m.roe_pct, rows, period.margin);
   close(res.future[2].equity / 1.1 ** 3, cap);
   const discounted = reverseDiscountedEarnings(cap, m.owners_net_income, 10, 3, res.margin);
-  if (m.owners_net_income > 0) {
-    close(presentValue(discounted.future.map(row => row.income), 0.1, 0.03), cap);
-  } else {
-    assert.equal(discounted, null);
+  close(presentValue(discounted.future.map(row => row.income), 0.1, 0.03), cap);
+  if (m.owners_net_income <= 0) {
+    assert.ok(discounted.annualImprovement > 0);
+    assert.ok(discounted.future[2].income > 0);
+    recoveries++;
   }
   const cf = reverseFcfe(cap, cashflowScenario(period, []).base, 10, 2);
   close(cf.required.reduce((s, f, i) => s + f / 1.1 ** (i + 1), cf.terminalPV), cap);
   count++;
 }
 assert.ok(count > 0);
-console.log(`Market expectations passed for ${count} eligible quoted securities.`);
+console.log(`Market expectations passed for ${count} quoted securities including ${recoveries} recoveries.`);

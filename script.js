@@ -3873,17 +3873,15 @@ function averageThreeYears(annual, key) {
     ? annual.reduce((total, row) => total + row[key], 0) / 3 : null;
 }
 
-// Solve for one constant growth rate over years 1-3. Terminal value starts
-// with year 4. Only the discounting math is shared between earnings and FCFE.
-function reverseDiscountedSeries(cap, base, discountPct, perpetualPct, allowSteadyGrowth = false) {
+// Discount years 1–3 and the year-4 perpetuity. Earnings and FCFE use
+// different assumptions when the starting amount cannot be compounded.
+function reverseDiscountedSeries(cap, base, discountPct, perpetualPct, kind) {
   if (![cap, discountPct, perpetualPct].every(Number.isFinite)
       || cap <= 0 || perpetualPct <= -100 || discountPct <= perpetualPct) return null;
   const r = discountPct / 100, g = perpetualPct / 100;
   const terminalFactor = (1 + g) / (r - g);
-  const normalized = Number.isFinite(base) && base > 0;
-  if (!normalized && !allowSteadyGrowth) return null;
-  let growth = 1 + g;
-  if (normalized) {
+  let required, growthPct = null, annualImprovement = null;
+  if (Number.isFinite(base) && base > 0) {
     // x is the growth factor divided by the discount factor.
     const ratio = cap / base;
     let lo = 0, hi = Math.cbrt(ratio / (1 + terminalFactor));
@@ -3892,29 +3890,41 @@ function reverseDiscountedSeries(cap, base, discountPct, perpetualPct, allowStea
       if (x + x ** 2 + x ** 3 * (1 + terminalFactor) < ratio) lo = x;
       else hi = x;
     }
-    growth = (lo + hi) / 2 * (1 + r);
+    const growth = (lo + hi) / 2 * (1 + r);
+    growthPct = (growth - 1) * 100;
+    const first = base * growth;
+    required = [first, first * growth, first * growth ** 2];
+  } else if (kind === "fcfe") {
+    // Keep the steady-growth benchmark even when historical FCFE is missing.
+    const first = cap * (r - g);
+    required = [first, first * (1 + g), first * (1 + g) ** 2];
+  } else {
+    if (!Number.isFinite(base)) return null;
+    // Solve cap = sum(w_t * (base + t * annualImprovement)).
+    // The year-3 weight includes the present value of the perpetuity.
+    const w1 = 1 / (1 + r), w2 = w1 ** 2, w3 = (1 + terminalFactor) * w1 ** 3;
+    annualImprovement = (cap - base * (w1 + w2 + w3)) / (w1 + 2 * w2 + 3 * w3);
+    required = [1, 2, 3].map(year => base + year * annualImprovement);
   }
-  // Without a positive base, only a steady-growth benchmark is available.
-  const first = normalized ? base * growth : cap * (r - g);
-  const required = [first, first * growth, first * growth ** 2];
   const terminalPV = required[2] * terminalFactor / (1 + r) ** 3;
-  return { required, terminalPV, growthPct: normalized ? (growth - 1) * 100 : null };
+  return { required, terminalPV, growthPct, annualImprovement };
 }
 
 function reverseDiscountedEarnings(cap, income, discountPct, perpetualPct, margin, shares) {
-  const model = reverseDiscountedSeries(cap, income, discountPct, perpetualPct);
+  const model = reverseDiscountedSeries(cap, income, discountPct, perpetualPct, "earnings");
   if (!model) return null;
   const future = model.required.map((value, i) => ({
     year: i + 1, income: value,
     eps: Number.isFinite(shares) && shares > 0 ? value / shares : null,
-    revenue: Number.isFinite(margin) && margin > 0 ? value / margin : null
+    revenue: value > 0 && Number.isFinite(margin) && margin > 0 ? value / margin : null
   }));
   const incomePV = future.reduce((sum, row) => sum + row.income / (1 + discountPct / 100) ** row.year, 0);
-  return { future, growthPct: model.growthPct, incomePV, terminalPV: model.terminalPV };
+  return { future, growthPct: model.growthPct, annualImprovement: model.annualImprovement,
+    incomePV, terminalPV: model.terminalPV };
 }
 
 function reverseFcfe(cap, base, discountPct, perpetualPct) {
-  return reverseDiscountedSeries(cap, base, discountPct, perpetualPct, true);
+  return reverseDiscountedSeries(cap, base, discountPct, perpetualPct, "fcfe");
 }
 
 function marketTrailingPeriod(metrics, history) {
@@ -4032,6 +4042,7 @@ function renderMarketExpectations(stock) {
   const perpetual = state.perpetualGrowthByCode.get(ticker) ?? 3;
   const history = historicalEarnings(annual);
   const ttm = marketTrailingPeriod(metrics, state.valuationHistory[ticker]);
+  const recovery = Number.isFinite(ttm.income) && ttm.income <= 0;
   const shares = metrics.share_count_includes_preferred ? null : stock.listed_shares_exact;
   const amount = n => Number.isFinite(n) ? formatNumber(n / 1e8, 1) : "—";
   const multiple = n => Number.isFinite(n) ? `${formatNumber(n, 2)}배` : "—";
@@ -4094,7 +4105,8 @@ function renderMarketExpectations(stock) {
         <tbody>
           <tr><th scope="row">기준 매출</th><td>최근 4개 분기 매출 합계 (TTM)</td></tr>
           <tr><th scope="row">기준 순이익</th><td>최근 4개 분기 ${incomeLabel} 합계 (TTM)</td></tr>
-          <tr><th scope="row">순이익률</th><td>TTM 순이익 ÷ TTM 매출 · 직접 조정 가능</td></tr>
+          <tr><th scope="row">필요 순이익</th><td>${recovery ? "매년 같은 금액씩 순이익 개선" : "매년 같은 비율로 순이익 성장"}</td></tr>
+          <tr><th scope="row">순이익률</th><td>${recovery ? "흑자 연도에 적용할 순이익률 직접 입력" : "TTM 순이익 ÷ TTM 매출 · 직접 조정 가능"}</td></tr>
           <tr><th scope="row">자기자본</th><td>가장 최근 공시된 분기 말 잔액</td></tr>
           <tr><th scope="row">영업현금흐름</th><td>최근 4개 분기 합계 (TTM)</td></tr>
           <tr><th scope="row">설비투자</th><td>TTM 투자액과 최근 3년 평균 비교</td></tr>
@@ -4129,18 +4141,19 @@ function renderMarketExpectations(stock) {
     ${initial ? `
       <div class="expectation-assumptions expectation-earnings">
         <div><span>기준 ${incomeLabel} · ${escapeHtml(valuationPeriodLabel(stock))}</span><strong>${won(metrics.owners_net_income)}</strong></div>
-        <div><span>필요 순이익 연평균 성장률</span><strong data-income-growth></strong></div>
+        <div><span>${recovery ? "매년 필요한 순이익 개선액" : "필요 순이익 연평균 성장률"}</span><strong data-income-growth></strong></div>
         <div><span>4년 차 이후 가치 비중</span><strong data-income-terminal></strong></div>
         <label><span>매출 역산용 순이익률</span>
-          <span class="expectation-input"><input data-net-margin type="number" inputmode="decimal" min="0" step="any" aria-label="매출 역산용 순이익률" placeholder="${ttm.margin ? (ttm.margin * 100).toFixed(2) : "미확인"}" value="${state.netMarginByCode.get(ticker) ?? ""}">%</span>
+          <span class="expectation-input"><input data-net-margin type="number" inputmode="decimal" min="0" step="any" aria-label="매출 역산용 순이익률" placeholder="${ttm.margin ? (ttm.margin * 100).toFixed(2) : "직접 입력"}" value="${state.netMarginByCode.get(ticker) ?? ""}">%</span>
         </label>
       </div>
       <p class="expectation-note" data-margin-note role="status"></p>
       <details class="expectation-method">
         <summary>필요 순이익과 매출을 역산하는 방법</summary>
-        <p>최근 12개월 순이익에서 출발해 3년간 매년 같은 비율로 성장한다고 가정합니다. 1~3년 차 순이익과 4년 차 이후 계속가치를 할인한 합계가 현재 시가총액과 같아지는 성장률을 찾습니다.</p>
+        <p>1~3년 차 순이익과 4년 차 이후 계속가치를 할인한 합계가 현재 시가총액과 같아지도록 계산합니다. TTM 순이익이 양수면 매년 같은 비율로 성장하고, 0 이하면 매년 같은 금액만큼 개선된다고 가정합니다.</p>
+        ${recovery ? "<p>각 연도 필요 순이익 = TTM 순이익 + 연차 × 연간 개선액. 적자도 그대로 할인하며, 처음으로 순이익이 양수가 되는 해를 흑자전환 시점으로 표시합니다.</p>" : ""}
         <p>3년 말 계속가치 = 3년 차 순이익 × (1 + 영구성장률) ÷ (할인율 − 영구성장률). 할인율과 영구성장률은 아래 FCFE 역산에도 적용합니다. 기말 자기자본이나 매각대금을 중복해 더하지 않습니다.</p>
-        <p>필요 매출액 = 필요 순이익 ÷ 가정한 순이익률. 기본 순이익률은 같은 기간의 TTM 순이익을 TTM 매출로 나눈 값입니다. 최근 4개 분기 실적은 직전 연간 실적에 올해 누적을 더하고 전년 동기 누적을 뺀 값입니다. 일회성 손익이나 낮은 순이익률은 필요 매출을 크게 바꿀 수 있습니다.</p>
+        <p>필요 매출액 = 필요 순이익 ÷ 가정한 순이익률. TTM 순이익률이 양수일 때만 기본값으로 사용합니다. 필요 순이익이 0 이하인 해에는 매출을 표시하지 않습니다. 최근 4개 분기 실적은 직전 연간 실적에 올해 누적을 더하고 전년 동기 누적을 뺀 값입니다. 일회성 손익이나 낮은 순이익률은 필요 매출을 크게 바꿀 수 있습니다.</p>
         <p>1년 차는 시세 기준일부터 향후 12개월입니다. 2년 차는 13~24개월, 3년 차는 25~36개월의 실적입니다. 주당순이익(EPS)은 현재 상장주식 수 기준이며 우선주를 합산한 경우 생략합니다.</p>
       </details>
       <div class="expectation-target-head"><h3>3년 후 내재 PBR · 현재 ROE 유지 및 이익 전액 유보 가정</h3></div>
@@ -4207,17 +4220,23 @@ function renderMarketExpectations(stock) {
     appliedMargin = !valid ? null : custom ? marginField.valueAsNumber / 100 : ttm.margin;
     const result = reverseDiscountedEarnings(cap, metrics.owners_net_income, discount, g, appliedMargin, shares);
     const comparison = history.margin ? ` · 최근 3년 합산 ${formatPercent(history.margin * 100, 2)}` : "";
-    const defaultMargin = ttm.margin ? formatPercent(ttm.margin * 100, 2) : "산출 불가";
+    const defaultMargin = Number.isFinite(ttm.income) && ttm.revenue > 0
+      ? formatPercent(ttm.income / ttm.revenue * 100, 2) : "산출 불가";
     const message = !valid ? "순이익률은 0보다 큰 숫자를 입력하세요."
+      : recovery ? (custom ? "입력한 순이익률로 흑자 연도의 필요 매출액만 계산합니다."
+        : "흑자 연도의 필요 매출액을 보려면 예상 순이익률을 입력하세요.")
       : custom ? `직접 입력한 순이익률 적용 · 비우면 TTM 기준으로 돌아갑니다.`
       : ttm.margin ? "TTM 순이익률 적용 · 직접 입력하면 필요 매출액만 바뀝니다."
       : "TTM 순이익률을 구할 수 없어 매출 역산을 보류했습니다. 순이익률을 직접 입력할 수 있습니다.";
     container.querySelector("[data-margin-note]").textContent = `${message} (TTM ${defaultMargin}${comparison})`;
-    container.querySelector("[data-income-growth]").textContent = result ? formatPercent(result.growthPct, 2) : "—";
+    container.querySelector("[data-income-growth]").textContent = !result ? "—"
+      : recovery ? won(result.annualImprovement) : formatPercent(result.growthPct, 2);
     container.querySelector("[data-income-terminal]").textContent = result ? formatPercent(result.terminalPV / cap * 100) : "—";
+    const firstProfit = recovery && result?.future.find(row => row.income > 0);
     output.innerHTML = result ? table(result.future, true, "earnings") +
+      (firstProfit ? `<p class="expectation-note">매년 순이익이 ${won(result.annualImprovement)}씩 개선되면 <strong>${firstProfit.year}년 차에 흑자전환</strong>합니다.</p>` : "") +
       `<div class="expectation-margin">현재가치 기준 · 3년 순이익 ${won(result.incomePV)} + 계속가치 ${won(result.terminalPV)}</div>`
-      : `<div class="annual-matrix-empty">${discount <= g ? "영구성장률은 할인율보다 낮아야 합니다." : "기준 순이익이 없거나 0 이하라 성장률을 역산할 수 없습니다."}</div>`;
+      : `<div class="annual-matrix-empty">${discount <= g ? "영구성장률은 할인율보다 낮아야 합니다." : "기준 순이익을 확인할 수 없어 실적 역산을 보류했습니다."}</div>`;
   }
   growth.addEventListener("change", updateEarnings);
   marginField.addEventListener("input", () => { updateEarnings(); updatePbr(); });
