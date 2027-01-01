@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T23:38:33.381139+00:00",
+  "generated_at_utc": "2027-01-01T04:08:32.573650+00:00",
   "file_count": 43,
   "files": [
     {
@@ -157,7 +157,7 @@
         "Nasdaq screener and Yahoo Finance snapshot"
       ],
       "count": 3600,
-      "data_date": "2026-12-31T15:38:00.293977+00:00"
+      "data_date": "2027-01-01T04:08:30.007732+00:00"
     },
     {
       "file": "data/market_history_receipts.json",
@@ -168,10 +168,10 @@
     },
     {
       "file": "data/market_indices.json",
-      "bytes": 644974,
+      "bytes": 644972,
       "source": "Yahoo Finance Chart + Naver Finance index daily",
       "count": 8,
-      "data_date": "2026-12-31T15:33:41.033929+00:00"
+      "data_date": "2027-01-01T03:53:32.010872+00:00"
     },
     {
       "file": "data/market_sum.json",
@@ -248,10 +248,10 @@
     },
     {
       "file": "data/us_finnhub.json",
-      "bytes": 18427446,
+      "bytes": 18359921,
       "source": "Finnhub API",
       "count": 100,
-      "data_date": "2026-12-31T04:04:15.230334+00:00"
+      "data_date": "2027-01-01T04:08:27.648491+00:00"
     },
     {
       "file": "data/us_finra_short_interest.json",
@@ -262,10 +262,10 @@
     },
     {
       "file": "data/us_finra_short_volume.json",
-      "bytes": 4465272,
+      "bytes": 4430273,
       "source": "FINRA Reg SHO Daily Short Sale Volume",
-      "count": 15545,
-      "data_date": "2026-12-30"
+      "count": 15388,
+      "data_date": "2026-12-31"
     },
     {
       "file": "data/us_market_snapshot.json",
@@ -279,10 +279,10 @@
     },
     {
       "file": "data/us_sec_filings.json",
-      "bytes": 611863,
+      "bytes": 606304,
       "source": "SEC EDGAR Full-Text Search and company ticker mapping",
       "count": 200,
-      "data_date": "2026-12-31T03:56:34.150127+00:00"
+      "data_date": "2027-01-01T04:00:50.420050+00:00"
     },
     {
       "file": "data/valuation_gap_progress.json",
