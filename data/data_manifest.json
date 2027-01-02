@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T23:40:15.204731+00:00",
+  "generated_at_utc": "2027-01-02T03:50:56.958905+00:00",
   "file_count": 43,
   "files": [
     {
@@ -157,7 +157,7 @@
         "Nasdaq screener and Yahoo Finance snapshot"
       ],
       "count": 3600,
-      "data_date": "2027-01-01T16:02:18.932909+00:00"
+      "data_date": "2027-01-02T03:50:55.107814+00:00"
     },
     {
       "file": "data/market_history_receipts.json",
@@ -168,10 +168,10 @@
     },
     {
       "file": "data/market_indices.json",
-      "bytes": 644972,
+      "bytes": 644991,
       "source": "Yahoo Finance Chart + Naver Finance index daily",
       "count": 8,
-      "data_date": "2027-01-01T15:57:32.965196+00:00"
+      "data_date": "2027-01-02T03:36:56.885055+00:00"
     },
     {
       "file": "data/market_sum.json",
@@ -248,10 +248,10 @@
     },
     {
       "file": "data/us_finnhub.json",
-      "bytes": 18359921,
+      "bytes": 18427561,
       "source": "Finnhub API",
       "count": 100,
-      "data_date": "2027-01-01T04:08:27.648491+00:00"
+      "data_date": "2027-01-02T03:50:53.462366+00:00"
     },
     {
       "file": "data/us_finra_short_interest.json",
@@ -279,10 +279,10 @@
     },
     {
       "file": "data/us_sec_filings.json",
-      "bytes": 606304,
+      "bytes": 590619,
       "source": "SEC EDGAR Full-Text Search and company ticker mapping",
       "count": 200,
-      "data_date": "2027-01-01T04:00:50.420050+00:00"
+      "data_date": "2027-01-02T03:43:13.778957+00:00"
     },
     {
       "file": "data/valuation_gap_progress.json",
